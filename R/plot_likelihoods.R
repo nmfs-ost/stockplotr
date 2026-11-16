@@ -39,8 +39,6 @@ plot_likelihoods <- function(
     dat,
     by_fleet=FALSE,
     summarise_fleets=FALSE,
-    facet = NULL,
-    group = NULL,
     make_rda = FALSE,
     figures_dir = getwd(),
     interactive = TRUE,
