@@ -42,6 +42,9 @@ plot_likelihoods <- function(
     make_rda = FALSE,
     figures_dir = getwd(),
     interactive = TRUE,
+    geom="bar",
+    group=NULL,
+    facet=NULL,
     ...
 ){
     check_data(dat)
