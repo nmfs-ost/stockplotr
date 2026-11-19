@@ -45,6 +45,7 @@ plot_likelihoods <- function(
     geom="bar",
     group=NULL,
     facet=NULL,
+    model=NULL,
     ...
 ){
     check_data(dat)
