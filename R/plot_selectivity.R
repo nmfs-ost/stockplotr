@@ -11,6 +11,15 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
+#' Consecutive calendar years with exactly matching estimates at every age or
+#' length are plotted once per model and indexing combination. The `block`
+#' column labels each run by its year or year range. Missing years or changes
+#' in the available ages or lengths start a new block.
+#' If any block assignments are supplied, the entire block column (including
+#' missing values) is preserved without automatic blocking or year collapsing.
+#' Blocks are detected before calling [process_data()] with `group = "block"`
+#' for automatic grouping and facet detection. Its grouping metadata is used,
+#' but the locally blocked rows are retained to preserve distinct time blocks.
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'
@@ -32,6 +41,7 @@
 plot_selectivity <- function(
   dat,
   # type = "age",
+  geom="line",
   unit_label = NULL,
   group = NULL,
   facet = NULL,
@@ -58,6 +68,98 @@ plot_selectivity <- function(
     allow_multiple_models = TRUE
   )
 
+  # Check if there is >1 label
+  if (length(unique(prepared_data$label)) > 1) {
+    prepared_data <- prepared_data |>
+      # always select the first label if TRUE
+      dplyr::filter(label == unique(label)[1])
+  }
+
+  type <- if ("length_bins" %in% names(prepared_data) &&
+    any(!is.na(prepared_data$length_bins))) "length" else "age"
+  bin <- if (type == "length") "length_bins" else "age"
+  block_indexes <- setdiff(
+    unique(c(group, facet, check_grouping(prepared_data))),
+    c("none", "year", "age", "length_bins", "block")
+  )
+  block_groups <- unique(c("label", "model", block_indexes))
+  prepared_data <- prepared_data |>
+    # dplyr::select(
+    #   dplyr::all_of(c(
+    #     block_groups, "year", bin, "estimate", "estimate_lower", "estimate_upper"
+    #   )),
+    #   dplyr::any_of("unit")
+    # ) |>
+    dplyr::mutate(
+      year = as.numeric(year),
+      dplyr::across(dplyr::all_of(bin), as.numeric),
+      dplyr::across(dplyr::all_of(block_indexes), as.character)
+    ) |>
+    dplyr::filter(!is.na(year), !is.na(.data[[bin]])) |>
+    dplyr::arrange(year, .data[[bin]])
+  if (nrow(prepared_data) == 0) {
+    cli::cli_abort("No selectivity estimates with non-missing years and {bin} were found.")
+  }
+  selectivity_years <- range(prepared_data$year)
+
+  if (!"block" %in% names(prepared_data) || all(is.na(prepared_data$block))) {
+    year_blocks <- prepared_data |>
+      dplyr::summarise(
+        curve = list(dplyr::pick(dplyr::all_of(c(bin, "estimate")))),
+        .by = dplyr::all_of(c(block_groups, "year"))
+      ) |>
+      dplyr::group_by(dplyr::across(dplyr::all_of(block_groups))) |>
+      dplyr::arrange(year, .by_group = TRUE) |>
+      dplyr::mutate(
+        block = dplyr::consecutive_id(curve),
+        block = cumsum(
+          block != dplyr::lag(block, default = 0L) |
+            year != dplyr::lag(year, default = dplyr::first(year) - 1) + 1
+        )
+      ) |>
+      dplyr::group_by(dplyr::across(dplyr::all_of(c(block_groups, "block")))) |>
+      dplyr::mutate(
+        block = if (min(year) == max(year)) {
+          as.character(min(year))
+        } else {
+          paste(min(year), max(year), sep = "-")
+        }
+      ) |>
+      dplyr::ungroup() |>
+      dplyr::select(-curve)
+
+    prepared_data <- prepared_data |>
+      dplyr::select(-dplyr::any_of("block")) |>
+      dplyr::left_join(year_blocks, by = c(block_groups, "year")) |>
+      dplyr::group_by(dplyr::across(dplyr::all_of(c(block_groups, "block")))) |>
+      dplyr::filter(year == min(year)) |>
+      dplyr::ungroup()
+  }
+  prepared_data <- prepared_data |>
+    dplyr::mutate(
+      block = as.character(block),
+      group_var = block
+    )
+  
+  
+  processed_data <- process_data(
+    dat = prepared_data,
+    group = "block",
+    facet = facet
+  )
+  groups <- processed_data[[2]]
+  facets <- setdiff(
+    unique(c(group, facet, groups, processed_data[[3]])),
+    c("none", "year", "age", "length_bins", "block")
+  )
+  # Detection may discard blocks internally; preserve their original grouping.
+  if (dplyr::n_distinct(prepared_data$block) > 1L ||
+    any(groups %in% c("year", "age", "length_bins"))) {
+    groups <- "block"
+  }
+  prepared_data <- prepared_data |>
+    dplyr::mutate(group_var = if (is.null(groups)) "1" else .data[[groups]])
+
   if (is.null(unit_label)) {
     if (!any(grepl("length", prepared_data$label))) {
       unit_label <- "years"
@@ -67,67 +169,29 @@ plot_selectivity <- function(
     }
   }
 
-  # process data
-  processed_data <- process_data(
-    dat = prepared_data,
-    group = "year",
-    facet = c(group, facet)
-  )
-
-  if ("length_bins" %in% colnames(processed_data[[1]])) {
-    prepared_data <- processed_data[[1]] |>
-      dplyr::mutate(length_bins = as.numeric(length_bins))
-    type <- "length"
-  } else {
-    prepared_data <- processed_data[[1]] |>
-      dplyr::mutate(age = as.numeric(age))
-    type <- "age"
-  }
-
-  groups <- processed_data[[2]]
-  facets <- processed_data[[3]]
-
-  if (any(facets == "age" | facets == "length_bins" | facets == "year")) {
-    facets <- facets[!grepl("length_bins|age|year", facets)]
-  }
-
-  if (groups == "age" | groups == "length_bins" | groups == "year") {
-    groups <- facets[1]
-    facets <- facets[-1]
-    prepared_data <- prepared_data |>
-      dplyr::mutate(group_var = .data[[groups]])
-    if (groups == "") {
-      groups <- NULL
-    }
-  }
-
-  # Check if there is >1 label
-  if (length(unique(prepared_data$label)) > 1) {
-    prepared_data <- prepared_data |>
-      # always select the first label if TRUE
-      dplyr::filter(label == unique(label)[1])
-  }
-
   # Plot
   # TODO: left off here. Need to show fleets, models, other groupings
-  final <- plot_timeseries(
-    dat = prepared_data |> dplyr::filter(year == max(prepared_data$year, na.rm = TRUE)),
-    x = ifelse(type == "length",
-      "length_bins",
-      "age"
-    ),
-    y = "estimate",
-    geom = "line",
-    xlab = ifelse(type == "length",
-      glue::glue("Length ({unit_label})"),
-      "Age"
-    ),
-    ylab = "Selectivity",
-    group = groups,
-    facet = facets,
-    ...
-  ) +
-    theme_noaa()
+  if(geom=="line"){
+    final <- plot_timeseries(
+      dat = prepared_data, # |> dplyr::filter(year == max(prepared_data$year, na.rm = TRUE)),
+      x = ifelse(type == "length",
+        "length_bins",
+        "age"
+      ),
+      y = "estimate",
+      geom = "line",
+      xlab = ifelse(type == "length",
+        glue::glue("Length ({unit_label})"),
+        "Age"
+      ),
+      ylab = "Selectivity",
+      group = groups,
+      facet = facets,
+      ...
+    ) +
+      theme_noaa()
+  }
+
   final
 
 
@@ -143,9 +207,9 @@ plot_selectivity <- function(
 
     selectivity.x <- unit_label
 
-    selectivity.start.year <- min(prepared_data$year)
+    selectivity.start.year <- min(selectivity_years)
 
-    selectivity.end.year <- max(prepared_data$year)
+    selectivity.end.year <- max(selectivity_years)
 
     selectivity.x.min <- ifelse(type == "age",
       min(prepared_data$age),

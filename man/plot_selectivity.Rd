@@ -81,6 +81,15 @@ The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object
 containing associated caption and alternative text for the figure.
+Consecutive calendar years with exactly matching estimates at every age or
+length are plotted once per model and indexing combination. The \code{block}
+column labels each run by its year or year range. Missing years or changes
+in the available ages or lengths start a new block.
+If any block assignments are supplied, the entire block column (including
+missing values) is preserved without automatic blocking or year collapsing.
+Blocks are detected before calling \code{\link[=process_data]{process_data()}} with \code{group = "block"}
+for automatic grouping and facet detection. Its grouping metadata is used,
+but the locally blocked rows are retained to preserve distinct time blocks.
 }
 \examples{
 plot_selectivity(
