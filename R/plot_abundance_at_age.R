@@ -38,7 +38,7 @@
 #' @param model Character vector. (Optional) Model name found in `dat$model`.
 #' If selecting >1 model, place them in a vector like c("model1", "model2").
 #'
-#' Default: "All" (all models). Set to NULL for interactive selection when available.
+#' Default: "all" (all models). Set to NULL for interactive selection when available.
 #' @param interactive A logical value indicating if the environment is interactive.
 #'
 #' Default: `FALSE`
@@ -85,7 +85,7 @@ plot_abundance_at_age <- function(
   scale_amount = 1,
   proportional = TRUE,
   module = NULL,
-  model = "All",
+  model = "all",
   interactive = TRUE,
   make_rda = FALSE,
   figures_dir = getwd()

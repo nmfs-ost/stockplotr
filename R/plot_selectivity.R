@@ -37,7 +37,7 @@ plot_selectivity <- function(
   facet = NULL,
   interactive = TRUE,
   module = NULL,
-  model = "All",
+  model = "all",
   make_rda = FALSE,
   figures_dir = getwd(),
   ...

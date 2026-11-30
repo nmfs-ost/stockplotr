@@ -36,7 +36,7 @@ Default: NULL
 If the interactive and >1 module_name is found, user will select the
 module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 
-\item{model}{Character vector. Model names to retain, or "All" to retain
+\item{model}{Character vector. Model names to retain, or "all" to retain
 all models when multiple models are allowed. If NULL, selection is interactive
 when possible and otherwise defaults to all models when allowed, or the first.
 

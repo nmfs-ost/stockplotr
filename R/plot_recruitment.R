@@ -42,7 +42,7 @@ plot_recruitment <- function(
   # relative = FALSE,
   interactive = TRUE,
   module = NULL,
-  model = "All",
+  model = "all",
   make_rda = FALSE,
   figures_dir = getwd()
 ) {

@@ -79,7 +79,9 @@ in this ordered list: "landings_weight",  "landings_numbers", "landings_expected
 Default: NULL}
 
 \item{model}{Character. Model name found in \code{dat$model}. If NULL, one model
-is selected interactively when possible, or the first available model is used.}
+is selected interactively when possible, or the first available model is used.
+Only one model is may be specified at a time. If "all", only the first available
+model will be selected.}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,

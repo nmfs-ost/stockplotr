@@ -43,7 +43,7 @@ plot_stock_recruitment <- function(
   interactive = TRUE,
   era = NULL,
   module = NULL,
-  model = "All",
+  model = "all",
   scale_amount = 1,
   make_rda = FALSE,
   figures_dir = getwd()

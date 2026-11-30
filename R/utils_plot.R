@@ -658,7 +658,7 @@ cap_first_letter <- function(s) {
 #' @inheritParams plot_spawning_biomass
 #' @param label_name String. Name of the label used to filter
 #' the data.
-#' @param model Character vector. Model names to retain, or "All" to retain
+#' @param model Character vector. Model names to retain, or "all" to retain
 #' all models when multiple models are allowed. If NULL, selection is interactive
 #' when possible and otherwise defaults to all models when allowed, or the first.
 #'
@@ -1218,10 +1218,10 @@ add_reference_line <- function(
 #' @param column_name String. Name of the column to allow interactive filtering for.
 #'
 #' @param column_value Character vector. Values of the column to filter by. For
-#' models, "All" retains all models when multiple selection is allowed. If NULL,
+#' models, "all" retains all models when multiple selection is allowed. If NULL,
 #' selection is interactive when possible, defaulting to all models when multiple
 #' selection is allowed and the first value otherwise. In the interactive model
-#' menu, selecting specific models overrides the preselected "All" option.
+#' menu, selecting specific models overrides the preselected "all" option.
 #'
 #' Default: NULL
 #'
@@ -1260,23 +1260,23 @@ filter_interactive <- function(
   if (length(selected) > 1) {
     available_names <- unique(dat[[column_name]])
     if (!is.null(column_value)) {
-      if ((length(column_value) > 1 || (column_name == "model" && "All" %in% column_value)) && !allow_multiple_selection) {
+      if ((length(column_value) > 1 || (column_name == "model" && "all" %in% column_value)) && !allow_multiple_selection) {
         cli::cli_alert_danger("Multiple {pretty_columns[column_name]}s provided, but only 1 allowed. Defaulting to first available {pretty_columns[column_name]} name: {available_names[1]}.")
         column_value <- available_names[1]
       }
-      selected <- if (default_all && "All" %in% column_value) available_names else column_value
+      selected <- if (default_all && "all" %in% column_value) available_names else column_value
       plot_dat <- dat |> dplyr::filter(.data[[column_name]] %in% selected)
     } else {
       cli::cli_alert_warning("Multiple {pretty_columns[column_name]}s found in data. \n")
 
       options <- as.character(available_names)
-      if (default_all) options <- c("All", options)
+      if (default_all) options <- c("all", options)
 
       if (interactive()) {
         if (interactive) {
           selection <- utils::select.list(
             options,
-            preselect = if (default_all) "All" else NULL,
+            preselect = if (default_all) "all" else NULL,
             multiple = allow_multiple_selection,
             title = glue::glue("Select one of the following {pretty_columns[column_name]} names")
           )
@@ -1286,10 +1286,10 @@ filter_interactive <- function(
             selection
           }
 
-          selected <- if (default_all && identical(question1, "All")) {
+          selected <- if (default_all && identical(question1, "all")) {
             available_names
           } else if (default_all) {
-            intersect(available_names, setdiff(question1, "All"))
+            intersect(available_names, setdiff(question1, "all"))
           } else {
             intersect(available_names, question1)
           }

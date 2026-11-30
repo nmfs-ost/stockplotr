@@ -11,7 +11,7 @@ plot_index(
   facet = NULL,
   interactive = TRUE,
   module = NULL,
-  model = "All",
+  model = "all",
   focus = NULL,
   interval = 0.95,
   log = FALSE,
@@ -56,7 +56,7 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 \item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
 If selecting >1 model, place them in a vector like c("model1", "model2").
 
-Default: "All" (all models). Set to NULL for interactive selection when available.}
+Default: "all" (all models). Set to NULL for interactive selection when available.}
 
 \item{focus}{Character vector. Column name or names used to filter data.
 (i.e. select names of fleets to zoom into the plot). Default = NULL}

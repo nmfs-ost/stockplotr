@@ -19,10 +19,10 @@ returned from \link[stockplotr]{convert_output}.}
 \item{column_name}{String. Name of the column to allow interactive filtering for.}
 
 \item{column_value}{Character vector. Values of the column to filter by. For
-models, "All" retains all models when multiple selection is allowed. If NULL,
+models, "all" retains all models when multiple selection is allowed. If NULL,
 selection is interactive when possible, defaulting to all models when multiple
 selection is allowed and the first value otherwise. In the interactive model
-menu, selecting specific models overrides the preselected "All" option.
+menu, selecting specific models overrides the preselected "all" option.
 
 Default: NULL}
 
