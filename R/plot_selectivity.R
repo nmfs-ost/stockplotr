@@ -217,6 +217,23 @@ plot_selectivity <- function(
       ggplot2::coord_cartesian(expand=0)+
       theme_noaa()
 
+  }else if(geom=="ridge"){
+
+    ggplot2::ggplot(prepared_data)+
+      ggridges::geom_density_ridges(
+        ggplot2::aes(
+          x = age,
+          y = as.factor(year),
+          height = estimate,
+          fill=block,
+          color=block
+        ),
+        alpha=0.5,
+        stat="identity"
+      )+
+      ggplot2::facet_grid(sex~fleet, scales="free_y")+
+      theme_noaa()
+
   }
 
   final
