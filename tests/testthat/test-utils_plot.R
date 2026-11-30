@@ -95,10 +95,10 @@ test_that("model defaults retain all models in interactive and non-interactive m
     expect_setequal(unique(filtered$group_var), c("model_one", "model_two"))
     expect_setequal(get("selected_model", envir = .GlobalEnv), c("model_one", "model_two"))
   }
-  expect_equal(choices_seen, c("All", "model_one", "model_two"))
-  expect_equal(preselect_seen, "All")
+  expect_equal(choices_seen, c("all", "model_one", "model_two"))
+  expect_equal(preselect_seen, "all")
 
-  selection <- "All"
+  selection <- "all"
   filtered <- filter_data(
     dat = dat, label_name = "^biomass$", geom = "line", interactive = TRUE
   )
@@ -110,7 +110,7 @@ test_that("model defaults retain all models in interactive and non-interactive m
   )
   expect_equal(unique(filtered$model), "model_two")
 
-  selection <- c("All", "model_two")
+  selection <- c("all", "model_two")
   filtered <- filter_data(
     dat = dat, label_name = "^biomass$", geom = "line", interactive = TRUE
   )
@@ -124,10 +124,10 @@ test_that("model defaults retain all models in interactive and non-interactive m
   expect_equal(unique(filtered$model), "model_two")
 })
 
-test_that("specific interactive model selections override All", {
+test_that("specific interactive model selections override all", {
   testthat::local_mocked_bindings(interactive = function() TRUE, .package = "base")
   testthat::local_mocked_bindings(
-    select.list = function(...) c("All", "model_two", "model_three"),
+    select.list = function(...) c("all", "model_two", "model_three"),
     .package = "utils"
   )
   dat <- tibble::tibble(model = c("model_one", "model_two", "model_three", "model_four"))
@@ -147,16 +147,21 @@ test_that("model defaults retain all models when the environment is non-interact
   }
 })
 
-test_that("All selects every model but remains a literal module name", {
+test_that("all selects every model but remains a literal module name", {
   dat <- make_utils_plot_multimodel_data()
-  selected <- stockplotr:::filter_interactive(dat, "model", column_value = "All")
+  selected <- stockplotr:::filter_interactive(dat, "model", column_value = "all")
   expect_identical(selected$plot_data, dat)
   expect_equal(selected$selected, c("model_one", "model_two"))
 
-  modules <- tibble::tibble(module_name = c("All", "OTHER"))
-  selected <- stockplotr:::filter_interactive(modules, "module_name", column_value = "All")
-  expect_equal(selected$plot_data$module_name, "All")
+  models <- tibble::tibble(model = c("All", "OTHER"))
+  selected <- stockplotr:::filter_interactive(models, "model", column_value = "All")
+  expect_equal(selected$plot_data$model, "All")
   expect_equal(selected$selected, "All")
+
+  modules <- tibble::tibble(module_name = c("all", "All", "OTHER"))
+  selected <- stockplotr:::filter_interactive(modules, "module_name", column_value = "all")
+  expect_equal(selected$plot_data$module_name, "all")
+  expect_equal(selected$selected, "all")
 })
 
 test_that("single-model selection and module selection retain their defaults", {

@@ -67,7 +67,7 @@ test_that("plot_spawning_biomass plots all models by default", {
 test_that("interactive model selection limits the plot", {
   testthat::local_mocked_bindings(interactive = function() TRUE, .package = "base")
   testthat::local_mocked_bindings(
-    select.list = function(...) c("All", "model2"),
+    select.list = function(...) c("all", "model2"),
     .package = "utils"
   )
   dat <- dplyr::bind_rows(
