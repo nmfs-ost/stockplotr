@@ -140,7 +140,7 @@ test_that("selectivity metadata detection preserves multiple indexing facets", {
       uncertainty = NA_real_,
       uncertainty_label = NA_character_,
       estimate = 1,
-      block = as.character(year),
+      block = NA_character_,
       initial = year
     )
 
@@ -203,4 +203,51 @@ test_that("a single selectivity block supports no detected grouping", {
   expect_equal(curves$block, "2000-2001")
   expect_equal(curves$group_var, "1")
   expect_no_error(ggplot2::ggplot_build(plot))
+})
+
+test_that("supplied selectivity blocks bypass automatic blocking", {
+  dat <- tidyr::expand_grid(year = 2000:2003, age = 0:1) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year <= 2001, "early", "late")
+    )
+
+  plot <- plot_selectivity(dat, interactive = FALSE)
+  curves <- plot$layers[[2]]$data
+  columns <- c("year", "age", "estimate", "block")
+
+  expect_equal(
+    dplyr::select(curves, dplyr::all_of(columns)),
+    dplyr::select(dat, dplyr::all_of(columns))
+  )
+  expect_equal(curves$group_var, curves$block)
+  expect_no_error(ggplot2::ggplot_build(plot))
+})
+
+test_that("partially supplied selectivity blocks are preserved", {
+  dat <- tidyr::expand_grid(year = 2000:2001, age = 0:1) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year == 2000, "early", NA_character_)
+    )
+
+  plot <- plot_selectivity(dat, interactive = FALSE)
+  curves <- plot$layers[[2]]$data
+  columns <- c("year", "age", "estimate", "block")
+
+  expect_equal(
+    dplyr::select(curves, dplyr::all_of(columns)),
+    dplyr::select(dat, dplyr::all_of(columns))
+  )
+  expect_equal(curves$group_var, curves$block)
 })
