@@ -230,15 +230,17 @@ columns are as follows:</p>
 “Biomass”, “Spawners”, “Recruitment”, “Fmort”, “Index”, and
 “Catch”.</li>
 <li>
-<strong>Primary</strong>: Whether the category is a primary time
-series category (“Y” or “N”). The following categories can be primary:
-“Fmort”, “Recruitment”, “Catch”, and either “Biomass” OR “Spawners”.
-This function will automatically set the Primary column to “Y” for the
-applicable time series in each of these categories, and ask the user to
-confirm which time series should be primary if both “Biomass” and
-“Spawners” are present. More time series can be added to the template
-after running <code><a href="../reference/extract_sis_data.html">extract_sis_data()</a></code>; please see the <a href="#provide-additional-time-series-data">Provide additional time
-series data</a> section below for more information.</li>
+<strong>Primary</strong>: Whether the category is a “primary” time
+series category (“Y” or “N”). Primary time series are used for internal
+QA/QC and are displayed on Stock SMART. The following categories can be
+primary: “Fmort”, “Recruitment”, “Catch”, and either “Biomass” OR
+“Spawners”. This function will automatically set the Primary column to
+“Y” for the applicable time series in each of these categories, and ask
+the user to confirm which time series should be primary if both
+“Biomass” and “Spawners” are present. More time series can be added to
+the template after running <code><a href="../reference/extract_sis_data.html">extract_sis_data()</a></code>; please see
+the <a href="#provide-additional-time-series-data">Provide additional
+time series data</a> section below for more information.</li>
 <li>
 <strong>Description</strong>: Brief description that should align
 with the units in sis_assmt_template.csv (e.g., Description for “Fmort”
