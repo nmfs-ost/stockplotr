@@ -449,6 +449,91 @@ plot_aa <- function(
   plot
 }
 
+
+plot_heatmap <- function(
+  dat,
+  x = "year",
+  y = "age",
+  z = "estimate",
+  xlab = "Year",
+  ylab = "Age",
+  facet = NULL,
+  show_contour = FALSE,
+  ...
+){
+
+  # Caclaulate x-axis breaks
+  x_n_breaks <- axis_breaks(dat[[x]])
+  # Calculate y-axis breaks
+  y_n_breaks <- axis_breaks(dat[[y]])
+
+  plot <- ggplot2::ggplot()+
+    ggplot2::geom_tile(
+      data = dat,
+      ggplot2::aes(
+        x = .data[[x]],
+        y = .data[[y]],
+        color = .data[[z]],
+        fill = .data[[z]],
+      )
+    ) +
+    ggplot2::labs(
+      x = xlab,
+      y = ylab
+    ) + 
+    # Add axis breaks
+    ggplot2::scale_x_continuous(
+      breaks = x_n_breaks,
+      guide = ggplot2::guide_axis(minor.ticks = TRUE)
+    ) +
+    ggplot2::scale_y_continuous(
+      breaks = y_n_breaks,
+      guide = ggplot2::guide_axis(minor.ticks = TRUE)
+    ) +
+    # ggplot2::coord_cartesian(expand = FALSE)
+    # add noaa theme
+    theme_noaa()
+
+  if (length(facet) > 0) {
+    if (length(unique(dat$model)) > 1) facet <- c(facet, "model")
+    facet <- unique(gsub(" ", "_", facet))
+  }
+
+  if(show_contour){
+    contour_data <- dat |>
+      dplyr::group_by(dplyr::across(dplyr::all_of(facet))) |>
+      dplyr::mutate(.contour_group = dplyr::cur_group_id()) |>
+      dplyr::ungroup()
+    plot  <- plot + ggplot2::geom_contour(
+      data = contour_data,
+      ggplot2::aes(
+        x = .data[[x]],
+        y = .data[[y]],
+        z = .data[[z]],
+        group = .data[[".contour_group"]]
+      ),
+      color=c("green", "orange", "red"), 
+      breaks=c(0.1, max(contour_data[[z]])/2, max(contour_data[[z]])*0.99)
+    )
+  }
+
+  # Facet plot if groups are present
+  if (length(facet) > 0) {
+    # If facet is a vector, paste together with +
+    facet <- paste("~ ", paste(facet, collapse = " + "))
+    facet_formula <- stats::reformulate(facet)
+    # facet_formula <- stats::reformulate(facet)
+    plot <- plot + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
+      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
+      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
+      # Combine into "Variable: Value" format
+      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
+    })
+  }
+
+  plot
+}
+
 #------------------------------------------------------------------------------
 
 # Average age line
