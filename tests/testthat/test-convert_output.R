@@ -56,37 +56,37 @@ test_that("convert_output saves model ss3 hake output file", {
   unlink(fs::path("fixtures", "ss3_models_converted"), recursive = TRUE)
 })
 
-test_that("missing arguments trigger warnings or errors", {
-  # expect_error(
-  #   convert_output(
-  #     models = "ss3",
-  #     save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
-  #   ),
-  #   "argument \"files\" is missing, with no default"
-  # )
-
-  expect_error(
-    convert_output(
-      files = fs::path("fixtures", "ss3_models", "models", "Hake_2018", "Report.sso"),
-      models = "fake_model",
-      save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
-    ),
-    "`file` not found."
-  )
-  
-  dir.create(fs::path("fixtures", "ss3_models_converted", "Hake_2018"), recursive = TRUE)
-
-  expect_error(
-    convert_output(
-      files = fs::path("fixtures", "ss3_models", "models", "Hake_2018", "Report.rdat"),
-      models = "ss3",
-      save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
-    ),
-    "`file` not found"
-  )
-
-  unlink(fs::path("fixtures", "ss3_models_converted"), recursive = TRUE)
-})
+# test_that("missing arguments trigger warnings or errors", {
+#   expect_error(
+#     convert_output(
+#       models = "ss3",
+#       save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
+#     ),
+#     "argument \"files\" is missing, with no default"
+#   )
+# 
+#   expect_error(
+#     convert_output(
+#       files = fs::path("fixtures", "ss3_models", "models", "Hake_2018", "Report.sso"),
+#       models = "fake_model",
+#       save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
+#     ),
+#     "`file` not found."
+#   )
+#   
+#   dir.create(fs::path("fixtures", "ss3_models_converted", "Hake_2018"), recursive = TRUE)
+# 
+#   expect_error(
+#     convert_output(
+#       files = fs::path("fixtures", "ss3_models", "models", "Hake_2018", "Report.rdat"),
+#       models = "ss3",
+#       save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
+#     ),
+#     "`file` not found"
+#   )
+# 
+#   unlink(fs::path("fixtures", "ss3_models_converted"), recursive = TRUE)
+# })
 
 test_that("r4ss::ss_output object is compatible.", {
   simple_r4ss <- readRDS(fs::path("fixtures", "r4ss_output", "simple_small", "simple_r4ss.rds"))

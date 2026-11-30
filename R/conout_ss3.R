@@ -1008,7 +1008,7 @@ conout_ss3 <- function(
               ) |>
               dplyr::mutate(
                 variable = stringr::str_trim(variable),
-                val = type.convert(stringr::str_trim(val), as.is = TRUE) # Automatically parses numeric types
+                val = utils::type.convert(stringr::str_trim(val), as.is = TRUE) # Automatically parses numeric types
               ) |>
               tidyr::pivot_wider(
                 names_from = variable,

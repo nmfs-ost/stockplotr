@@ -1315,13 +1315,6 @@ filter_interactive <- function(
 #' @param y String. Column name of data used to plot on the y-axis
 #'
 #' Default: "estimate"
-#'
-#' @param geom String. Type of geom to use for plotting found in ggplot2 (e.g. "point",
-#' "line", etc.).
-#'
-#' Default: "line"
-#'
-#' Options: "point" and "area"
 #' @param xlab String. X-axis label
 #'
 #' Default: "Year"
@@ -1339,6 +1332,7 @@ filter_interactive <- function(
 #' (e.g. "year", "area", etc.)
 #'
 #' Default: NULL
+#' @param n_length_bins Integer. Number of length bins for the density plot.
 #' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
 #'
 #'
@@ -1354,11 +1348,10 @@ filter_interactive <- function(
 #' plot_density(dat,
 #'   x = "year",
 #'   y = "estimate",
-#'   geom = "line",
 #'   xlab = "Year",
 #'   ylab = "Biomass",
-#'   group = "fleet",
-#'   facet = "area"
+#'   facet = "area",
+#'   n_length_bins = 20
 #' )
 #' }
 plot_density <- function(

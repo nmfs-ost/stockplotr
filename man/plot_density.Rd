@@ -41,14 +41,9 @@ Default: NULL}
 
 Default: NULL}
 
+\item{n_length_bins}{Integer. Number of length bins for the density plot.}
+
 \item{...}{Inherited arguments from internal functions from ggplot2::geom_xx}
-
-\item{geom}{String. Type of geom to use for plotting found in ggplot2 (e.g. "point",
-"line", etc.).
-
-Default: "line"
-
-Options: "point" and "area"}
 
 \item{group}{String. Single column that groups the data.
 Currently can only have one level of grouping.
@@ -72,11 +67,10 @@ restricted to one group where faceting can be any number of facets.
 plot_density(dat,
   x = "year",
   y = "estimate",
-  geom = "line",
   xlab = "Year",
   ylab = "Biomass",
-  group = "fleet",
-  facet = "area"
+  facet = "area",
+  n_length_bins = 20
 )
 }
 }
