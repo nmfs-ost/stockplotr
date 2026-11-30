@@ -223,60 +223,286 @@ produced from the Beaufort Assessment Model (BAM).</p>
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">vermilion_snapper</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">vermilion_snapper</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 35</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 36</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   label          estimate module_name fleet age   time  era    year month season</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> log_recruitme…  -<span style="color: #BB0000;">0.084</span><span style="color: #BB0000; text-decoration: underline;">7</span> parm.tvec   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> log_F_deviati…   0.472  parm.tvec   chl   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> log_F_deviati…   4.19   parm.tvec   cot   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> log_F_deviati…  <span style="color: #BB0000;">NA</span>      parm.tvec   ctw   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> log_F_deviati…   0.011<span style="text-decoration: underline;">4</span> parm.tvec   rhb   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> log_F_deviati…  -<span style="color: #BB0000;">2.00</span>   parm.tvec   rgn   <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    time   <span style="text-decoration: underline;">1</span>981 <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 25 more variables: subseason &lt;lgl&gt;, birthseas &lt;lgl&gt;, initial &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> start_year      <span style="text-decoration: underline;">1</span>946    parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> end_year        <span style="text-decoration: underline;">2</span>016    parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> recruitment_s…  <span style="text-decoration: underline;">1</span>976    parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> natural_morta…     0.22 parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> smsy2msstm         0.78 parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> smsy2msst75        0.75 parms       <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more variables: subseason &lt;lgl&gt;, birthseas &lt;lgl&gt;, initial &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   uncertainty &lt;dbl&gt;, uncertainty_label &lt;chr&gt;, likelihood &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   platoon &lt;lgl&gt;, area &lt;lgl&gt;, sex &lt;lgl&gt;, growth_pattern &lt;lgl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bio_pattern &lt;lgl&gt;, settlement &lt;lgl&gt;, morph &lt;lgl&gt;, beg_mid &lt;lgl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   type &lt;lgl&gt;, factor &lt;lgl&gt;, part &lt;lgl&gt;, kind &lt;lgl&gt;, nsim &lt;chr&gt;, bin &lt;lgl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   age_a &lt;chr&gt;, length_bins &lt;chr&gt;, count &lt;lgl&gt;, block &lt;lgl&gt;, unit &lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   age_a &lt;chr&gt;, length_bins &lt;dbl&gt;, count &lt;lgl&gt;, block &lt;chr&gt;, unit &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   model &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">vermilion_snapper</span><span class="op">$</span><span class="va">label</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "log_recruitment_deviations"   "log_F_deviations"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "log_F_deviations_discard"     "log.q.dev.rwq"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "abundance"                    "abundance_midyear"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "abundance_spawning"           "biomass"                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "fishing_mortality"            "total_mortality"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "landings_predicted_numbers"   "landings_predicted_weight"   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "d.age.pred.knum"              "d.age.pred.klb"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "length"                       "len.d.mm"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "wholewgt.lb"                  "wholewgt.d.lb"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "selectivity"                  "selectivity_discard"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "length_composition_expected"  "length_composition_predicted"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "lcomp.d.ob"                   "lcomp.d.pr"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "age_composition_observed"     "age_composition_predicted"   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "F_F_msy"                      "f.f30.ratio"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "fishing_mortality_full"       "fishing_mortality_discards"  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [31] "total_fishing_mortality"      "recruitment"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "spawning_biomass"             "sb_sb_msy"                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [35] "sb_msst"                      "ssb.ssbf30"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "ssb.msstf30"                  "b_b0"                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [39] "spr"                          "landings_weight"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "landings_numbers"             "discards_weight"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [43] "discards_numbers"             "index_observed"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "index_predicted"              "catchability"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [47] "catchability_rate"            "q_RW_log_dev"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "q_DD_mult"                    "q.dd.b.exploitable"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [51] "landings_observed"            "landings_predicted"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "discard_observed"             "discard_predicted"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [55] "length_composition"           "length_composition_discards" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "age_composition"              "lcomp_nfish"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [59] "lcomp_D_nfish"                "acomp_nfish"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "lcomp_neff"                   "lcomp_D_neff"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [63] "acomp_neff"                   "discard_weight"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "discard_numbers"              "Lw"                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [67] "Lw_total"                     "Ln"                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "Ln_total"                     "Dw"                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [71] "Dw_total"                     "Dn"                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [73] "Dn_total"                     "l.klb.proj"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [75] "d.knum.proj"                  "d.klb.proj"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] "start_year"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [2] "end_year"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [3] "recruitment_start_year"                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [4] "natural_mortality"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [5] "smsy2msstm"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [6] "smsy2msst75"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [7] "linf"                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [8] "K"                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [9] "t0"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [10] "len.cv.val"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [11] "a_weight_length"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [12] "b_weight_length"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] "spawning_time"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [14] "d.mort.chl"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [15] "d.mort.rhb"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [16] "d.mort.rgn"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [17] "q.chl"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [18] "q.rhb"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [19] "q.rgn"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [20] "q.sft"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [21] "q.stv"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [22] "catchability_rate"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [23] "catchability_beta"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [24] "q.dd.b0.exploitable"                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] "f.prop.chl"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [26] "f.prop.cot"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [27] "f.prop.ctw"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [28] "f.prop.rhb"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [29] "f.prop.rgn"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [30] "f.prop.chl.d"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [31] "f.prop.rhb.d"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [32] "f.prop.rgn.d"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [33] "terminal_fishing_mortality"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [34] "b0"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [35] "biomass_start_tear_b0"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [36] "ssb0"                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] "spawning_biomass_start_year_spawning_biomass0"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] "recruitment_start_year_R0"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [39] "bh.biascorr"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [40] "bh.phi0"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [41] "bh.r0"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [42] "bh.steep"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] "R_sigma_logdevs"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [44] "R_sigma_par"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [45] "recruitment_autocorrelation"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [46] "r0"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [47] "recruitment_unfished_bc"                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [48] "recruitment_lag"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] "msy_weight"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [50] "msy_numbers"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [51] "discard_msy_weight"                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [52] "discard_msy_numbers"                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [53] "fishing_mortality_msy"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [54] "spawning_biomass_msy"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] "msst"                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [56] "biomass_msy"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [57] "recruitment_msy"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [58] "spr_msy"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [59] "F_F_msy"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [60] "F_F_msy_mean"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] "spawning_biomass_spawning_biomass_msy"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [62] "spawning_biomass_msst"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [63] "f30"                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [64] "spawning_biomass_f30"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [65] "msst.f30"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [66] "biomass_f30"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [67] "r.f30"                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [68] "landings_f30_numbers"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [69] "l.f30.klb"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [70] "d.f30.knum"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [71] "d.f30.klb"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [72] "f"                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] "f40"                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [74] "recruitment_f30"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] "landings_f30"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [76] "fishing_mortality_end_fishing_mortality_f30_mean"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [77] "spawning_biomass_end_spawning_biomass_f30"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [78] "ssbend.msstf30"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [79] "log.r0"                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [80] "steepness"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [81] "rec.sigma"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [82] "r.autocorr"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [83] "log.dm.lenc"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [84] "log.dm.lenc.d"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] "log.dm.agec"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [86] "selpar.a50.1"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [87] "selpar.slope.1"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [88] "selpar.a50.2"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [89] "selpar.slope.2"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [90] "selpar.a502.1"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] "selpar.slope2.1"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [92] "selpar.a501.2"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [93] "selpar.a502.2"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [94] "selpar.slope2.2"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [95] "selpar.a50.3"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [96] "selpar.slope.3"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] "selpar.a502.3"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [98] "selpar.slope2.3"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [99] "selpar.a50.4"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [100] "selpar.slope.4"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [101] "selpar.a502.4"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [102] "selpar.slope2.4"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [103] "selpar.a501"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [104] "selpar.slope1"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [105] "selpar.a502"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [106] "selpar.slope2"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [107] "selpar.a501.1"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [108] "log.q.cpue"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [109] "m.constant"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [110] "log.avg.f.l"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [111] "log.avg.f.d"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [112] "log_recruitment_deviations"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [113] "log_F_deviations"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [114] "log_F_deviations_discard"                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [115] "log.q.dev.rwq"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [116] "log_abundance_deviations"                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [117] "sdnr.u.chl"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [118] "sdnr.u.rhb"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [119] "sdnr.u.rgn"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [120] "sdnr.u.sft"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [121] "sdnr.u.stv"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [122] "lk_total"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [123] "lk_unwgt_data"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [124] "lk.l.chl"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [125] "lk.l.cot"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [126] "lk.l.ctw"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [127] "lk.l.rhb"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [128] "lk.l.rgn"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [129] "lk.d.chl"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [130] "lk.d.rhb"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [131] "lk.d.rgn"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [132] "lk.u.chl"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [133] "lk.u.rhb"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [134] "lk.u.rgn"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [135] "lk.u.sft"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [136] "lk.u.stv"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [137] "lk.lenc.chl"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [138] "lk.lenc.cot"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [139] "lk.lenc.rhb.d"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [140] "lk.lenc.chl.d"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [141] "lk.lenc.sft"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [142] "lk.agec.chl"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [143] "lk.agec.rhb"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [144] "lk.agec.rgn"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [145] "lk.agec.stv"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [146] "lk.nage.init"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [147] "lk_SRfit"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [148] "lk_SRearly"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [149] "lk_SRend"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [150] "lk.fullf"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [151] "lk.ftune"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [152] "lk.u.rhb.rwq"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [153] "lk.u.chl.rwq"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [154] "lk_priors"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [155] "gradient_max"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [156] "landings_weight"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [157] "discards_weight"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [158] "w.u.chl"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [159] "w.u.rhb"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [160] "w.u.rgn"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [161] "w.u.sft"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [162] "w.u.stv"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [163] "w.nage.init"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [164] "w_R"                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [165] "w_R_init"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [166] "w_R_end"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [167] "w.f.early.phases"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [168] "w.ftune.early.phases"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [169] "var.rwq"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [170] "abundance"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [171] "abundance_midyear"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [172] "abundance_spawning"                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [173] "biomass"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [174] "fishing_mortality"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [175] "total_mortality"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [176] "landings_predicted_numbers"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [177] "landings_predicted_weight"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [178] "d.age.pred.knum"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [179] "d.age.pred.klb"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [180] "length"                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [181] "len.d.mm"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [182] "wholewgt.lb"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [183] "wholewgt.d.lb"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [184] "selectivity_weighted_landing"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [185] "selectivity_weighted_discard"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [186] "selelectivity_weighted"                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [187] "selectivity"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [188] "selectivity_discard"                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [189] "length_composition_expected"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [190] "length_composition_predicted"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [191] "lcomp.d.ob"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [192] "lcomp.d.pr"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [193] "age_composition_observed"                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [194] "age_composition_predicted"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [195] "f.f30.ratio"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [196] "fishing_mortality_full"                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [197] "fishing_mortality_discards"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [198] "total_fishing_mortality"                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [199] "recruitment"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [200] "spawning_biomass"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [201] "sb_sb_msy"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [202] "sb_msst"                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [203] "ssb.ssbf30"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [204] "ssb.msstf30"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [205] "b_b0"                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [206] "spr"                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [207] "landings_numbers"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [208] "discards_numbers"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [209] "index_observed"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [210] "index_predicted"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [211] "catchability"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [212] "q_RW_log_dev"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [213] "q_DD_mult"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [214] "q.dd.b.exploitable"                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [215] "landings_observed"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [216] "landings_predicted"                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [217] "discard_observed"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [218] "discard_predicted"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [219] "length_composition"                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [220] "length_composition_discards"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [221] "age_composition"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [222] "lcomp_nfish"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [223] "lcomp_D_nfish"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [224] "acomp_nfish"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [225] "lcomp_neff"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [226] "lcomp_D_neff"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [227] "acomp_neff"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [228] "discard_weight"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [229] "discard_numbers"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [230] "length_cv"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [231] "length_sd"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [232] "weight"                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [233] "wgt_mt"                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [234] "wholewgt.wgted.l.klb"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [235] "wholewgt.wgted.d.klb"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [236] "proportion_female"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [237] "prop.male"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [238] "mature_female"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [239] "mat.male"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [240] "reprod"                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [241] "F_initial"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [242] "Z_initial"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [243] "Nage_eq_init"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [244] "log.nage.init.dev"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [245] "l.eq.wholeklb"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [246] "l.eq.knum"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [247] "d.eq.wholeklb"                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [248] "fishing_mortality_spr"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [249] "ypr.lb.whole"                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [250] "Lw"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [251] "Lw_total"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [252] "Ln"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [253] "Ln_total"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [254] "Dw"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [255] "Dw_total"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [256] "Dn"                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [257] "Dn_total"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [258] "age_to_length_conversion"                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [259] "lenprob.d"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [260] "age.error"                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [261] "l.klb.proj"                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [262] "d.knum.proj"                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [263] "d.klb.proj"                                      </span>
 </code></pre></div>
     </div>
   </div>
