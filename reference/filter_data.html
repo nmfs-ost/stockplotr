@@ -145,11 +145,10 @@ module_name in the console. @seealso <code>filter_data()</code></p></dd>
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
-<dd><p>Character vector. (Optional) Model name found in <code>dat$model</code>.
-If selecting &gt;1 model, place them in a vector like c("model1", "model2").</p>
-<p>Default: NULL</p>
-<p>If the interactive and &gt;1 model is found, user will select the
-model in the console. @seealso <code>filter_data()</code></p></dd>
+<dd><p>Character vector. Model names to retain, or "all" to retain
+all models when multiple models are allowed. If NULL, selection is interactive
+when possible and otherwise defaults to all models when allowed, or the first.</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-era">era<a class="anchor" aria-label="anchor" href="#arg-era"></a></dt>
@@ -190,7 +189,9 @@ in "thousands of 1000s of lbs")</p>
 
 
 <dt id="arg-allow-multiple-models">allow_multiple_models<a class="anchor" aria-label="anchor" href="#arg-allow-multiple-models"></a></dt>
-<dd><p>Logical. Whether to allow multiple models.</p>
+<dd><p>Logical. Whether to allow multiple models.
+When FALSE and <code>model</code> is NULL, one model is selected interactively or the
+first is used in non-interactive mode.</p>
 <p>Default: TRUE</p></dd>
 
 </dl></div>

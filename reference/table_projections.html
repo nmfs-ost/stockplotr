@@ -152,11 +152,8 @@ module_name in the console. @seealso <code><a href="filter_data.html">filter_dat
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
-<dd><p>Character vector. (Optional) Model name found in <code>dat$model</code>.
-If selecting &gt;1 model, place them in a vector like c("model1", "model2").</p>
-<p>Default: NULL</p>
-<p>If the interactive and &gt;1 model is found, user will select the
-model in the console. @seealso <code><a href="filter_data.html">filter_data()</a></code></p></dd>
+<dd><p>Character. Model name found in <code>dat$model</code>. If NULL, one model
+is selected interactively when possible, or the first available model is used.</p></dd>
 
 
 <dt id="arg-make-rda">make_rda<a class="anchor" aria-label="anchor" href="#arg-make-rda"></a></dt>

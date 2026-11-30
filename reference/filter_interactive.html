@@ -130,8 +130,11 @@ returned from <a href="convert_output.html">convert_output</a>.</p></dd>
 
 
 <dt id="arg-column-value">column_value<a class="anchor" aria-label="anchor" href="#arg-column-value"></a></dt>
-<dd><p>String. Value of the column to filter by. If NULL, interactive
-selection will be enabled.</p>
+<dd><p>Character vector. Values of the column to filter by. For
+models, "all" retains all models when multiple selection is allowed. If NULL,
+selection is interactive when possible, defaulting to all models when multiple
+selection is allowed and the first value otherwise. In the interactive model
+menu, selecting specific models overrides the preselected "all" option.</p>
 <p>Default: NULL</p></dd>
 
 
@@ -142,7 +145,7 @@ selection will be enabled.</p>
 
 <dt id="arg-allow-multiple-selection">allow_multiple_selection<a class="anchor" aria-label="anchor" href="#arg-allow-multiple-selection"></a></dt>
 <dd><p>Logical. Whether to allow the selection of multiple inputs.</p>
-<p>Default: FALSE</p></dd>
+<p>Default: TRUE</p></dd>
 
 </dl></div>
     <div id="value">
