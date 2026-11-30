@@ -172,6 +172,7 @@ plot_discard(
 plot_discard(
   dat = stockplotr::vermilion_snapper,
   facet = "fleet",
+  module = "t.series",
   interactive = FALSE
 )
 # Observed discards of each fleet as stacked bars
@@ -179,6 +180,7 @@ plot_discard(
   dat = stockplotr::vermilion_snapper,
   geom = "bar",
   position = "stack",
+  module = "t.series",
   interactive = FALSE
 )
 }

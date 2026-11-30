@@ -26,6 +26,9 @@ globvar <- c(
   "n", "observation", "selectivity_block", "log_sd", "fleet_code",
   "q_block", "species", "indices_observed", "indices_predicted",
   "catch_h", "catch", "catch_predicted", "age0_length1", "sample_size",
-  "dim_info", "label_init", "unit_label"
+  "dim_info", "label_init", "unit_label",
+  "age_a", "age_transition_index", "age_transition_name", "length.at.age", "max_yr",
+  "pairs", "ref_line", "scale_amount", "selected_model", "slice_label", "term_year",
+  "variable", "vjust"
 )
 if (getRversion() >= "2.15.1") utils::globalVariables(globvar)
