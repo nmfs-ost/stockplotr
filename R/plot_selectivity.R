@@ -50,6 +50,7 @@ plot_selectivity <- function(
   model = "all",
   make_rda = FALSE,
   figures_dir = getwd(),
+  show_contour = FALSE,
   ...
 ) {
   check_data(dat)
@@ -58,7 +59,7 @@ plot_selectivity <- function(
   prepared_data <- filter_data(
     dat = dat,
     label_name = "selectivity",
-    geom = "line",
+    geom = geom,
     era = NULL,
     group = group,
     facet = facet,
@@ -192,10 +193,28 @@ plot_selectivity <- function(
     ) +
       theme_noaa()
   }else if(geom=="heatmap"){
+
+    final <- plot_heatmap(
+      dat = prepared_data,
+      y = ifelse(type == "length",
+        "length_bins",
+        "age"
+      ),
+      x = "year",
+      z = "estimate",
+      xlab = "Year",
+      ylab = ifelse(type == "length",
+        glue::glue("Length ({unit_label})"),
+        "Age"
+      ),
       facet = facets,
+      show_contour = show_contour,
       ...
     ) +
+      ggplot2::guides(fill = ggplot2::guide_colorbar("Selectivity"), color="none") +
+      ggplot2::coord_cartesian(expand=0)+
       theme_noaa()
+
   }
 
   final
@@ -276,3 +295,9 @@ plot_selectivity <- function(
 
   final
 }
+
+# dat1 <- convert_output(
+#   r4ss::SS_output(fs::path(getwd(), "tests", "testthat", "fixtures", "ss3_models", "models", "growth_timevary"))
+# )
+  
+# plot_selectivity(dat1, geom="heatmap", facet="fleet", show_contour = TRUE)
