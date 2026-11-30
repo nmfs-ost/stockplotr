@@ -75,21 +75,20 @@ plot_selectivity <- function(
       dplyr::filter(label == unique(label)[1])
   }
 
+  # Calculate selectivity blocks based on consecutive years of identcal
+  # selectivity-at-bin estimates across grouping variables (sex, fleet, growt, etc.)
+  # Written with the help of Copilot.
   type <- if ("length_bins" %in% names(prepared_data) &&
     any(!is.na(prepared_data$length_bins))) "length" else "age"
+  
   bin <- if (type == "length") "length_bins" else "age"
+  
   block_indexes <- setdiff(
     unique(c(group, facet, check_grouping(prepared_data))),
     c("none", "year", "age", "length_bins", "block")
   )
   block_groups <- unique(c("label", "model", block_indexes))
   prepared_data <- prepared_data |>
-    # dplyr::select(
-    #   dplyr::all_of(c(
-    #     block_groups, "year", bin, "estimate", "estimate_lower", "estimate_upper"
-    #   )),
-    #   dplyr::any_of("unit")
-    # ) |>
     dplyr::mutate(
       year = as.numeric(year),
       dplyr::across(dplyr::all_of(bin), as.numeric),
@@ -97,9 +96,11 @@ plot_selectivity <- function(
     ) |>
     dplyr::filter(!is.na(year), !is.na(.data[[bin]])) |>
     dplyr::arrange(year, .data[[bin]])
+  
   if (nrow(prepared_data) == 0) {
     cli::cli_abort("No selectivity estimates with non-missing years and {bin} were found.")
   }
+ 
   selectivity_years <- range(prepared_data$year)
 
   if (!"block" %in% names(prepared_data) || all(is.na(prepared_data$block))) {
@@ -132,7 +133,6 @@ plot_selectivity <- function(
       dplyr::select(-dplyr::any_of("block")) |>
       dplyr::left_join(year_blocks, by = c(block_groups, "year")) |>
       dplyr::group_by(dplyr::across(dplyr::all_of(c(block_groups, "block")))) |>
-      dplyr::filter(year == min(year)) |>
       dplyr::ungroup()
   }
   prepared_data <- prepared_data |>
@@ -152,6 +152,7 @@ plot_selectivity <- function(
     unique(c(group, facet, groups, processed_data[[3]])),
     c("none", "year", "age", "length_bins", "block")
   )
+
   # Detection may discard blocks internally; preserve their original grouping.
   if (dplyr::n_distinct(prepared_data$block) > 1L ||
     any(groups %in% c("year", "age", "length_bins"))) {
@@ -186,6 +187,11 @@ plot_selectivity <- function(
       ),
       ylab = "Selectivity",
       group = groups,
+      facet = facets
+      # ...
+    ) +
+      theme_noaa()
+  }else if(geom=="heatmap"){
       facet = facets,
       ...
     ) +
