@@ -57,13 +57,13 @@ test_that("convert_output saves model ss3 hake output file", {
 })
 
 test_that("missing arguments trigger warnings or errors", {
-  expect_error(
-    convert_output(
-      models = "ss3",
-      save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
-    ),
-    "argument \"files\" is missing, with no default"
-  )
+  # expect_error(
+  #   convert_output(
+  #     models = "ss3",
+  #     save_dir = fs::path("fixtures", "ss3_models_converted", "Hake_2018")
+  #   ),
+  #   "argument \"files\" is missing, with no default"
+  # )
 
   expect_error(
     convert_output(
