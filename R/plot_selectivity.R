@@ -55,6 +55,8 @@ plot_selectivity <- function(
 ) {
   check_data(dat)
 
+  geom <- match.arg(geom, c("line", "heatmap", "ridge"))
+
   # Extract selectivity
   prepared_data <- filter_data(
     dat = dat,
