@@ -283,6 +283,41 @@ test_that("plot_aa and helper line builders return expected outputs", {
   expect_equal(length(unique(cohort_layer[[1]]$data$cohort)), 1)
 })
 
+test_that("heatmap contours group by all facet columns", {
+  dat <- tidyr::expand_grid(
+    year = 2000:2004,
+    age = 0:4,
+    fleet = c("A", "B"),
+    sex = c("female", "male"),
+    model = c("first", "second")
+  ) |>
+    dplyr::mutate(estimate = age / 4)
+  cases <- list(
+    list(
+      facet = NULL,
+      dat = dplyr::filter(dat, fleet == "A", sex == "female", model == "first"),
+      panels = 1L
+    ),
+    list(
+      facet = "fleet",
+      dat = dplyr::filter(dat, sex == "female"),
+      panels = 4L
+    ),
+    list(facet = c("fleet", "sex"), dat = dat, panels = 8L)
+  )
+
+  for (case in cases) {
+    plot <- plot_heatmap(case$dat, facet = case$facet, show_contour = TRUE)
+    expect_no_warning(built <- ggplot2::ggplot_build(plot))
+    contour_layer <- plot$layers[[2]]
+    groups <- rlang::eval_tidy(contour_layer$mapping$group, contour_layer$data)
+
+    expect_equal(dplyr::n_distinct(groups), case$panels)
+    expect_equal(dplyr::n_distinct(built$data[[2]]$PANEL), case$panels)
+    expect_equal(sort(unique(built$data[[2]]$level)), c(0.1, 0.5, 0.99))
+  }
+})
+
 test_that("reference and scalar utility helpers behave as expected", {
   dat <- make_utils_plot_data()
   ts_dat <- filter_data(

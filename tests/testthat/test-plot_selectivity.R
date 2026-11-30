@@ -77,12 +77,29 @@ test_that("selectivity blocks compare complete curves within each model and flee
     dplyr::filter(model == "first", fleet == "A")
 
   expect_equal(unique(changed$block), c("2000-2001", "2002", "2003-2004"))
-  expect_equal(nrow(changed), 9L)
+  expect_equal(
+    changed |> dplyr::distinct(year, block),
+    tibble::tibble(
+      year = 2000:2004,
+      block = c("2000-2001", "2000-2001", "2002", "2003-2004", "2003-2004")
+    )
+  )
+  expect_equal(nrow(changed), 15L)
   expect_equal(changed$group_var, changed$block)
   unchanged <- curves |>
     dplyr::filter(model != "first" | fleet != "A")
   expect_equal(unique(unchanged$block), "2000-2004")
-  expect_equal(nrow(unchanged), 9L)
+  expect_equal(nrow(unchanged), 45L)
+  expect_setequal(unchanged$year, 2000:2004)
+  columns <- c("model", "fleet", "year", "age", "estimate")
+  expect_equal(
+    curves |>
+      dplyr::select(dplyr::all_of(columns)) |>
+      dplyr::arrange(model, fleet, year, age),
+    dat |>
+      dplyr::select(dplyr::all_of(columns)) |>
+      dplyr::arrange(model, fleet, year, age)
+  )
   expect_no_error(ggplot2::ggplot_build(plot))
 })
 
@@ -115,12 +132,26 @@ test_that("length blocks split at missing years and changed bin coverage", {
     unique(curves$block),
     c("2000-2001", "2002", "2004-2005", "2006")
   )
-  expect_equal(as.integer(table(curves$block)), c(3L, 2L, 3L, 3L))
+  expect_equal(as.integer(table(curves$block)), c(6L, 2L, 6L, 3L))
+  expect_equal(
+    curves |> dplyr::distinct(year, block),
+    tibble::tibble(
+      year = c(2000:2002, 2004:2006),
+      block = c("2000-2001", "2000-2001", "2002", "2004-2005", "2004-2005", "2006")
+    )
+  )
   expect_equal(
     curves$estimate[curves$block == "2006"],
     c(NA_real_, 1, 0.5)
   )
   expect_equal(as.character(plot$labels$x), "Length (cm)")
+
+  heatmap <- plot_selectivity(dat, geom = "heatmap", interactive = FALSE)
+  expect_equal(
+    heatmap$layers[[1]]$data |>
+      dplyr::select(year, length_bins, estimate, block),
+    curves |> dplyr::select(year, length_bins, estimate, block)
+  )
 })
 
 test_that("selectivity metadata detection preserves multiple indexing facets", {
@@ -154,7 +185,8 @@ test_that("selectivity metadata detection preserves multiple indexing facets", {
   layout <- ggplot2::ggplot_build(plot)$layout$layout
 
   expect_equal(unique(curves$block), "2000-2001")
-  expect_equal(nrow(curves), 8L)
+  expect_equal(nrow(curves), 16L)
+  expect_setequal(curves$year, 2000:2001)
   expect_equal(curves$group_var, curves$sex)
   expect_setequal(names(plot$facet$params$facets), c("fleet", "sex", "area"))
   expect_equal(nrow(layout), 8L)
@@ -200,8 +232,9 @@ test_that("a single selectivity block supports no detected grouping", {
   plot <- plot_selectivity(dat, interactive = FALSE)
   curves <- plot$layers[[2]]$data
 
-  expect_equal(curves$block, "2000-2001")
-  expect_equal(curves$group_var, "1")
+  expect_equal(curves$year, 2000:2001)
+  expect_equal(curves$block, rep("2000-2001", 2))
+  expect_equal(curves$group_var, rep("1", 2))
   expect_no_error(ggplot2::ggplot_build(plot))
 })
 
