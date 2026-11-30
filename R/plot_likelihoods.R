@@ -46,13 +46,12 @@ plot_likelihoods <- function(
     dat,
     by_fleet=FALSE,
     summarise_fleets=FALSE,
-    make_rda = FALSE,
-    figures_dir = getwd(),
-    interactive = TRUE,
-    geom="bar",
     group=NULL,
     facet=NULL,
     model=NULL,
+    interactive = TRUE,
+    make_rda = FALSE,
+    figures_dir = getwd(),
     ...
 ){
     check_data(dat)
@@ -67,7 +66,7 @@ plot_likelihoods <- function(
     prepared_data <- filter_data(
         dat = dat,
         label_name = "",
-        geom=geom,
+        geom="bar",
         era=NULL,
         group=group,
         facet=facet,
