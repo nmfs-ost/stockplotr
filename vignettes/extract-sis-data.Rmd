@@ -85,6 +85,8 @@ As the main purpose of this function is to automate the extraction of data into 
 * **Index**: `stockplotr::plot_index()`
 * **Catch**: `stockplotr::table_total_catch()`
 
+If you have created figures and tables using a subset of data, and your rda and key_quantities.csv files represent that subsetted data, the data extracted with `extract_sis_data()` will also be subsetted. To extract data from the full dataset, create new figures and tables and rerun `extract_sis_data()`.
+
 ## Provide the path to the `key_quantities.csv` file
 
 If you've exported at least one `stockplotr` figure or table, you should have a "key_quantities.csv" file. Data in this file will also be extracted as follows:

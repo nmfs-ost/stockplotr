@@ -35,6 +35,11 @@ to SIS via \code{asar::export_to_sis()}.
 \details{
 See the "Automating data extraction for SIS" vignette for a
 detailed overview of the workflow and requirements for this function.
+
+Note that if you have created figures and tables using a subset of data, and your rda and
+key_quantities.csv files represent that subsetted data, the data extracted with this
+function will also be subsetted. To extract data from the full dataset,
+create new figures and tables and rerun this function.
 }
 \examples{
 \dontrun{
