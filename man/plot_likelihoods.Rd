@@ -8,13 +8,13 @@ plot_likelihoods(
   dat,
   by_fleet = FALSE,
   summarise_fleets = FALSE,
-  make_rda = FALSE,
-  figures_dir = getwd(),
-  interactive = TRUE,
-  geom = "bar",
+  remove_zeros = TRUE,
   group = NULL,
   facet = NULL,
   model = NULL,
+  interactive = TRUE,
+  make_rda = FALSE,
+  figures_dir = getwd(),
   ...
 )
 }
@@ -36,27 +36,11 @@ fleet specific likelihoods. Only applied when \code{by_fleet=TRUE}.
 
 Default: FALSE}
 
-\item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
-make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
-the rda will be exported to the folder indicated in the argument "figures_dir".
+\item{remove_zeros}{Logical, whether to remove likelihood components that
+are 0. This simplifies the plots by removing likelihood components that
+are not contributing to the likelihood.
 
-Default: \code{FALSE}.}
-
-\item{figures_dir}{Path. Path to the "figures" folder.
-
-Default: \code{getwd()}
-
-The folder is created within the path if it does not exist.}
-
-\item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
-
-Default: \code{FALSE}}
-
-\item{geom}{String. Geom used for the plot.
-
-Default: "line".
-
-Options: "line", "point", or "area"}
+Default: TRUE}
 
 \item{group}{String. Single column that groups the data.
 
@@ -76,6 +60,22 @@ Default: NULL
 
 If the interactive and >1 model is found, user will select the
 model in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
+
+\item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
+
+Default: \code{FALSE}}
+
+\item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
+make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
+the rda will be exported to the folder indicated in the argument "figures_dir".
+
+Default: \code{FALSE}.}
+
+\item{figures_dir}{Path. Path to the "figures" folder.
+
+Default: \code{getwd()}
+
+The folder is created within the path if it does not exist.}
 
 \item{...}{Arguments called from \link[ggplot2]{geom_line} or \link[ggplot2]{geom_point}}
 }

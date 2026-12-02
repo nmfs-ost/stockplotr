@@ -18,6 +18,12 @@
 #' 
 #' Default: FALSE
 #' 
+#' @param remove_zeros Logical, whether to remove likelihood components that
+#' are 0. This simplifies the plots by removing likelihood components that
+#' are not contributing to the likelihood.
+#' 
+#' Default: TRUE
+#' 
 #' @return A plot showing the value of likelihood components, optionally
 #' across fleets.
 #' 
@@ -46,6 +52,7 @@ plot_likelihoods <- function(
     dat,
     by_fleet=FALSE,
     summarise_fleets=FALSE,
+    remove_zeros = TRUE,
     group=NULL,
     facet=NULL,
     model=NULL,
@@ -110,7 +117,9 @@ plot_likelihoods <- function(
         facet = facet
     )
 
-    plot_data <- processing[[1]] |> dplyr::filter(!is.na(estimate), estimate!=0)
+    plot_data <- processing[[1]] |> dplyr::filter(!is.na(estimate))
+    if(remove_zeros)
+      plot_data <- plot_data |> dplyr::filter(estimate != 0)
 
     if(by_fleet && summarise_fleets){
         plot_data <- plot_data |> 
