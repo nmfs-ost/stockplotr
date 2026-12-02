@@ -995,23 +995,23 @@ conout_ss3 <- function(
           #### info ####
         } else if (parm_sel %in% info) {
           if (parm_sel %in% c("likelihoods_used", "likelihoods_laplace")) {
-            df1 <- extract#[-1, ]
-            # make row the header names for first df
-            # colnames(df1) <- df1[1, ]
-            # Remove first row containing column names
-            df2 <- df1 |>
-              tibble::rownames_to_column("Component") |>
-              dplyr::rename(label = Component) |>
-              tidyr::pivot_longer(
-                cols = -label,
-                names_to = "type",
-                values_to = "estimate"
-              ) |>
-              dplyr::mutate(module_name="likelihoods")
-            # match to out_new
-            df2[setdiff(tolower(names(out_new)), tolower(names(df2)))] <- NA
+            # df1 <- extract#[-1, ]
+            # # make row the header names for first df
+            # # colnames(df1) <- df1[1, ]
+            # # Remove first row containing column names
+            # df2 <- df1 |>
+            #   tibble::rownames_to_column("Component") |>
+            #   dplyr::rename(label = Component) |>
+            #   tidyr::pivot_longer(
+            #     cols = -label,
+            #     names_to = "type",
+            #     values_to = "estimate"
+            #   ) |>
+            #   dplyr::mutate(module_name="likelihoods")
+            # # match to out_new
+            # df2[setdiff(tolower(names(out_new)), tolower(names(df2)))] <- NA
 
-            out_list[[parm_sel]] <- df2
+            # out_list[[parm_sel]] <- df2
           } else if(parm_sel == "likelihoods_by_fleet"){
             df1 <- extract
             df2 <- df1 |>
