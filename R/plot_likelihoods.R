@@ -56,12 +56,15 @@ plot_likelihoods <- function(
 ){
     check_data(dat)
 
-    likelihood_type <- "values"
     if(by_fleet){
-        cli::cli_alert_info("Plotting likelihood components by fleet.")
-        likelihood_type <- "like"
-        facet <- "fleet"
+      cli::cli_alert_info("Plotting likelihood components by fleet.")
+      facet <- "fleet"
+      group_by <- c("model", "fleet")
+    }else{
+      group_by <- c("model")
     }
+
+    bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
 
     prepared_data <- filter_data(
         dat = dat,
@@ -71,29 +74,38 @@ plot_likelihoods <- function(
         group=group,
         facet=facet,
         model=model,
-        module="likelihoods",
+        module="like",
         scale_amount=1,
         interactive=TRUE
-    ) |> dplyr::filter(!grepl("laplace_obj_fun", label))
+    ) |> dplyr::filter(
+      !grepl("laplace_obj_fun", label), # get ride of SS3 lapalce objective function component
+      !grepl(paste(bam_throw_away, collapse="|"), label) # get rid of weird BAM components
+    )
 
-    if(!by_fleet){
-        prepared_data <- prepared_data |> 
-            dplyr::filter(is.na(fleet))
-    }else{
-        prepared_data <- prepared_data |>
-            dplyr::filter(!is.na(fleet))
+    prepared_data2 <- prepared_data |> 
+      dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
+      dplyr::summarise(
+          estimate = sum(estimate, na.rm=TRUE)
+      ) |>
+      dplyr::mutate(
+        label="total",
+      ) |>
+      dplyr::bind_rows(prepared_data) |>
+      # This ensures that likelihood components that are not directly
+      # attributed to a fleet get a human readable name ("None")
+      dplyr::mutate(
+        fleet = dplyr::case_when(
+          is.na(fleet) ~ "None",
+          TRUE ~ fleet
+        )
+      )
 
-        prepared_data <- prepared_data |> dplyr::group_by(fleet, type, model) |>
-            dplyr::summarise(
-                estimate = sum(estimate)
-            ) |>
-            dplyr::mutate(label="total") |>
-            dplyr::bind_rows(prepared_data)
-
-    }
+    # get all of the columns back
+    prepared_data2[setdiff(tolower(names(prepared_data)), tolower(names(prepared_data2)))] <- NA
+    prepared_data <- prepared_data2
 
     processing <- process_data(
-        dat = prepared_data |> dplyr::filter(type==likelihood_type),
+        dat = prepared_data,
         group = group,
         facet = facet
     )
@@ -120,7 +132,7 @@ plot_likelihoods <- function(
             ggplot2::aes(
                 y=label, 
                 x=estimate, 
-                fill=if(length(unique(plot_data$model))>1){
+                fill=if(length(unique(model))>1){
                     .data[["model"]]
                 }else{
                     .data[["label"]]
