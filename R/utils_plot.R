@@ -1252,7 +1252,7 @@ filter_interactive <- function(
         cli::cli_alert_danger("Multiple {pretty_columns[column_name]}s provided, but only 1 allowed. Defaulting to first available {pretty_columns[column_name]} name: {available_names[1]}.")
         column_value <- available_names[1]
       }
-      plot_dat <- dat |> dplyr::filter(.data[[column_name]] %in% column_value)
+      plot_dat <- dat |> dplyr::filter(grepl(paste0(column_value, collapse = "|"), .data[[column_name]]))
       selected <- column_value
     } else {
       cli::cli_alert_warning("Multiple {pretty_columns[column_name]}s found in data. \n")
@@ -1296,7 +1296,7 @@ filter_interactive <- function(
       if (length(selected) > 0) {
         plot_dat <- dat |>
           dplyr::filter(
-            .data[[column_name]] %in% selected
+            grepl(paste0(selected, collapse = "|"), .data[[column_name]])
           )
       }
     }
