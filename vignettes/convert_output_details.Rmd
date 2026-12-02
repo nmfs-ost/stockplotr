@@ -66,7 +66,6 @@ The data frame is structured in following the convention of FIMS but removing th
 | likelihood | if present, the likelihood value for the label; typically NA |
 | initial | the initial estimate input into the model associated with the label, if applicable |:Descriptions of column names found in a standardized model output made from `convert_output()`.{#tbl-cols}
 
-
 There are a variety of ways to stratify the stock. The current converter is built to recognize the following:
 
 <!---
@@ -114,7 +113,7 @@ The following code does NOT create separate columns when pkgdown site is built
 
 **Notes:**
 
- *NA is present in any of the above columns if there isn't an occurrence from the original assessment model output*
+  *NA is present in any of the above columns if there isn't an occurrence from the original assessment model output*
 
   *Era was removed as a factor from SS3 converted output files since this is something that could be assumed due to the set up of the data*
 
@@ -152,7 +151,7 @@ The final data frame does not manipulate column typing (character, numeric, etc.
   - uncertainty
   - initial
   - likelihood
-
+  
 In conclusion, the final data frame should be very long with repeating years and factors to represent each point of data from the output file. Some metrics such as estimated stock-recruitment curve, weight-length relationship or other similar parameters are not currently in this function. There are also a number of "keywords" found in the SS3 Report.sso file that are not in the converted output file. We plan to update this in the future, but we prioritized the converter to contain information for plotting.
 
 ## Standard naming in Functions
