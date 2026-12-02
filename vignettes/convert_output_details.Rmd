@@ -176,7 +176,14 @@ In conclusion, the final data frame should be very long with repeating years and
 [8] "age_composition_sample_size"
 - `plot_data_availability` = see function data_availability in the file plot_data_availability.R
 - `plot_discard` = "^discard" -- fits are ^discard_(observed|predicted)$"
-
+- `plot_spawning_biomass()`: "spawning_biomass_spawning_biomass_{ref_line}", "spawning_biomass_ratio", "^spawning_biomass$"
+- `plot_spr()`: "spr"
+- `plot_stock_recruitment()`: "recruitment"
+- `table_biomass_abundance_catch()`: "^biomass\$", "^abundance", "catch$", "landings_observed"
+- `table_index()`: "index_observed", "index_predicted"
+- `table_landings()`: "landings_observed", "landings_observed_weight", "landings_observed_numbers", "catch_predicted", "catch"
+- `table_projections()`: "^catch\$", "^landings_weight\$", "^spawning_biomass\$", "^fishing_mortality\$"
+- `table_total_catch()`: "^catch"
 
 ## Helpful Functions to Manipulate Data
 
