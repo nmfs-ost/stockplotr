@@ -1,0 +1,90 @@
+WHAM Parameter Name,Dimensions,Description,Keep
+L,n_years_model.n_regions,Extra mortality,
+selAA,,,N
+FAA_static,n_fleets.n_ages,Average fleet specific FAA across timeseries,N
+waa_catch_static,n_fleets.n_ages,Average fleet specific WAA acoss timeseries,N
+NAA_index,n_stocks.n_indices.n_years_model.n_ages,Predicted stock-specific NAA by index,Y
+index_Neff_out,n_years_model.n_indices,Annual effective sample size by index,Y
+waa_catch,n_fleets.n_years_model.n_ages,Fleet-specific annual WAA of catch,N
+pred_stock_caa,n_fleets.n_stocks.n_years_model.n_ages,Predicted stock specific annual CAA,Y
+trans_mu_base,n_stocks.n_ages.n_seasons.n_years_model.n_regions.n_regions,** movement parameters** - probably don’t need these,N
+N1,n_stocks.n_regions.n_ages,Initial NAA per stock per region,Y
+NAAPR0_static,n_stocks.n_ages.n_regions.n_regions,Stock specific unfished numbers-at-age-per-recruit (NAAPR) by region,Y
+log_SPR_FXSPR_static,n_stocks+1,Spawning biomass per recruit at FXSPR,Y
+log_index_resid,n_years_model.n_indices,Annual log residuals of indices,Y
+log_FXSPR_iter,n_years_model.n_iters,,N
+Log_F_total,n_years_model,Total fishing mortality,Y
+Log_FAA_tot,n_years_model.n_ages,Total annual fishing mortality at age,Y
+Nll_M,n_stocks.n_regions,Natural mortality NLL,Y
+Ecov_obs,n_years_Ecov.n_Ecov,,Y
+Log_YPR_FXSPR,n_stocks.n_fleets.n_years_model,Annual yield per recruit at FXSPR,Y
+Mu_static,n_stocks.n_ages.n_seasons.n_regions.n_regions,** movement parameters** - probably don’t need these,N
+Mature_static,n_stocks.n_ages,Average maturity at age,Y
+Log_FAA_XSPR,(n_fleets+n_regions+1).nages,Equilibrium FAA at XSPR,Y
+NAA_devs_1,n_stocks.n_regions.n_years_model.n_ages,Annual NAA deviations,Y
+YPR_srf_FXSPR_static,n_stocks.n_regions.n_fleets,,Y
+Log_M_static,n_stocks.n_regions.n_ages,Average mortality at age,Y
+Mature_all,n_stocks.n_years_model.n_ages,Annual maturity at age,Y
+Ecov_x,,,Y
+Frcayr_SSB_all,n_years_model.n_stocks,Annual fraction of year in which to calculate SSB,Y
+Pred_log_catch,n_years_model.n_fleets,Predicted catch,Y
+Pred_IAA,n_indices.n_years_model.n_ages,Predicted index at age,Y
+NAA,n_stocks.n_regions.n_years_model.n_ages,Numbers at age,Y
+Log_FAA_by_region,n_regions.n_years_model.n_ages,Annual fishing mortality at age by region,Y
+Log_SPR0,n_years_model.(n_stocks+1),Annual unfished spawner per recruit,Y
+FAA,n_fleets.n_years_model.n_ages,Fleet specific fishing mortality at age,Y
+Pred_NAA,n_stocks.n_regions.n_years_model.n_ages,Predicted numbers at age,Y
+Seasonal_Ps_terminal_year,n_stocks.n_seasons.n_ages.(n_regions+n_fleets+1).(n_regions+n_fleets+1),** movement parameters** - probably don’t need these,N
+Annual_Ps,n_stocks.n_years_model.n_ages.(n_regions+n_fleets+1).(n_regions+n_fleets+1),** movement parameters** - probably don’t need these,N
+Nll_sel,Scalar,Selectivity NLL,Y
+Nll_agg_catch,n_years_model.n_fleets,Annual aggregate catch NLL,Y
+QAA,n_years_model.n_ages,Catchability at age,Y
+Log_m,n_stocks.n_regions.n_years_model.n_ages,Annual natural mortality at age,Y
+NAAPR_FXSPR_static,n_stocks.n_ages.n_regions.n_regions,Equilibrium Numbers at age per recruit at FXSPR,Y
+Log_Y_FXSPR_static,,,Y
+Log_FXSPR_iter_static,n_iter,,Y
+FAA_by_region,n_regions.n_years_model.n_ages,Annual fishing mortality at age by region,Y
+Selpars,,,N
+Pred_log_indices,n_years_model.n_indices,Annual indices of abundance,Y
+Nll_Ecov_obs,n_years_Ecov.Enecov,Ecological covariate NLL,Y
+Log_YPR_FXSPR_static,n_stocks.(n_fleets+1),Average yield per recruit at FXSPR,Y
+Waa_ssb_static,n_stocks.n_ages,Average population WAA,N
+Annual_SPR0AA,n_years_model.n_stocks.n_ages.n_regions.n_regions,,Y
+Q,n_years_model.n_indices,Annual catchability coefficient,Y
+All_NAA,2.n_stocks.n_regions.n_years_model.n_ages,Numbers at age,Y
+Mu,n_stocks.n_ages.n_seasons.n_years_model.n_regions.n_regions,** movement parameters** - probably don’t need these,N
+Pred_N1,n_stocks.n_regions.n_ages,Predicted initial numbers at age,Y
+Log_FXSPR_static,3,Fishing mortality yield XSPR,Y
+Log_SSB_FXSPR,n_years_model.(n_stocks+1),Annual SSB at FXSPR,Y
+Log_FAA_XSPR,(n_fleets+n_regions+1).n_years_model.n_ages,Annual FAA at XSPR,Y
+Waa_ssb,n_stocks.n_years_model.n_ages,Annual population waa,N
+R_XSPR,n_years_model.n_stocks,Annual recruitment at XSPR,Y
+Sel_static,n_fleets.n_ages,Average selectivity-at-age by fleet,N
+Pred_CAA,n_fleets.n_years_model.n_ages,Predicted catch at age,Y
+Log_FXSPR,n_years_model,Fishing mortality resulting in XSPR,Y
+Log_Y_FXSPR,n_years_model.(n_fleets+n_regions+1),Annual fishing mortality resulting in XSPR,Y
+NAA_spawn,n_stocks.n_years.n_ages,Annual spawning numbers at age,Y
+NAA_devs,n_stocks.n_regions.n_years.n_ages,NAA deviations,Y
+Pred_catch_paa,n_fleets.n_years_model.n_ages,Predicted catch proportions at age,Y
+Pred_index_paa,n_indices.n_years_model.n_ages,Predicted index proportions at age,Y
+Fbar,n_years_model.(n_fleets+n_regions+1),Average fishing mortality,Y
+Nll_agg_indices,n_years_model.n_idinces,Index specific NLL,Y
+Log_catch_resid,n_years_model.n_fleets,Catch residuals,Y
+Nll,,Total NLL,Y
+Annual_SAA_spawn,n_stocks.n_years_model.n_ages.n_regions.n_regions,Annual survival at age of spawners,Y
+Nll_Excov_obs,,,Y
+Nll_NAA,n_stocks.n_regions,NAA NLL,Y
+Catch_Neff_out,n_years_model.n_fleets,Effective sample size of catch comps,Y
+Logit_q_mat,n_years_model.n_indices,,N
+Pred_catch,n_years_model.n_fleets,Predicted catch,Y
+Log_SSB_FXSPR_static,1.(n_stocks+1),Equilibrium SSB at FSXPR,Y
+Pred_stock_catch,n_fleets.n_stocks.n_years_model,Predicted catch by stock,Y
+Nll_catch_acomp,n_years_model.n_fleets,Catch age comp NLL,Y
+MAA,n_stocks.n_regions.n_years_model.n_ages,Natural mortality at age,Y
+SSB,n_years_model.n_stocks,Spawning biomass,Y
+Selpars_re_mats,,Random effects on selectivity parameters,N
+Nll_index_acomp,n_years_model.n_indices,Index age comps NLL,Y
+All_NAA_1,2.n_stocks.n_regions.n_years_model.n_ages,Initial numbers at age,Y
+Log_SPR_FXSPR,n_years_model.(n_stocks+1),Spawning biomass per recruit at FXSPR,Y
+Pred_indices,n_years_model.n_indices,Predicted indices of abundance,Y
+Log_SPR0_static,1.(n_stocks+1),Equilibrium unfished spawner per recruit,Y
