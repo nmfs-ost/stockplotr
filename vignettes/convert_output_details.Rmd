@@ -156,6 +156,12 @@ The final data frame does not manipulate column typing (character, numeric, etc.
   
 In conclusion, the final data frame should be very long with repeating years and factors to represent each point of data from the output file. Some metrics such as estimated stock-recruitment curve, weight-length relationship or other similar parameters are not currently in this function. There are also a number of "keywords" found in the SS3 Report.sso file that are not in the converted output file. We plan to update this in the future, but we prioritized the converter to contain information for plotting.
 
+## Standard naming in Functions
+
+
+
+- 
+
 ## Helpful Functions to Manipulate Data
 
 The following functions were used in the [`convert_output()`](https://github.com/nmfs-ost/stockplotr/blob/main/R/convert_output.R) function that could be helpful for users replicating it for other assessment models:
