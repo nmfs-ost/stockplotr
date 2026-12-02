@@ -160,7 +160,23 @@ In conclusion, the final data frame should be very long with repeating years and
 
 
 
-- 
+- `plot_abundance_at_age` = "abundance"
+- `plot_age_to_length_conversion` = "age_to_length_conversion"
+- `plot_biomass_at_age` = "biomass"
+- `plot_biomass` = "biomass_biomass_unfished|biomass_ratio", "^biomass$" -- depends on wanting relative values
+- `plot_catch_at_age` = "catch|landings" (whatever variation of this is available -- typically only one because we are looking at only catch with age)
+- `plot_composition`/`plot_composition_diagnostics` = 
+[1] "length_composition_observed"        
+[2] "length_composition_predicted"       
+[3] "length_composition_pearson_residual"
+[4] "length_composition_sample_size"     
+[5] "age_composition_observed"           
+[6] "age_composition_predicted"          
+[7] "age_composition_pearson_residual"   
+[8] "age_composition_sample_size"
+- `plot_data_availability` = see function data_availability in the file plot_data_availability.R
+- `plot_discard` = "^discard" -- fits are ^discard_(observed|predicted)$"
+
 
 ## Helpful Functions to Manipulate Data
 
