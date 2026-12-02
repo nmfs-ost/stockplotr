@@ -427,21 +427,21 @@ conout_rceattle <- function(
           tidyr::pivot_longer(cols=2:dplyr::last_col(), names_to="fleet", values_to="estimate") |>
           dplyr::mutate(type="like")
 
-        jnll_comp_df <- jnll_comp_fleet_df |>
-          dplyr::group_by(label) |>
-          dplyr::summarise(estimate = sum(estimate), .groups = "drop") |>
-          dplyr::mutate(type = "values")
+        # jnll_comp_df <- jnll_comp_fleet_df |>
+        #   dplyr::group_by(label) |>
+        #   dplyr::summarise(estimate = sum(estimate), .groups = "drop") |>
+        #   dplyr::mutate(type = "values")
 
         jnll_comp_fleet_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_fleet_df)))] <- NA
-        jnll_comp_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_df)))] <- NA
+        # jnll_comp_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_df)))] <- NA
         
         likelihoods_list[["jnll_comp_fleet"]] <- jnll_comp_fleet_df
-        likelihoods_list[["jnll_comp"]] <- jnll_comp_df
+        # likelihoods_list[["jnll_comp"]] <- jnll_comp_df
 
-        jnll_df <- data.frame(label="Total data", estimate=sum(jnll_comp_df$estimate), type="values")
-        jnll_df[setdiff(tolower(names(out_new)), tolower(names(jnll_df)))] <- NA
-
-        likelihoods_list[["jnll"]] <- jnll_df
+        # jnll_df <- data.frame(label="Total data", estimate=sum(jnll_comp_df$estimate), type="values")
+        # jnll_df[setdiff(tolower(names(out_new)), tolower(names(jnll_df)))] <- NA
+# 
+        # likelihoods_list[["jnll"]] <- jnll_df
 
       }
 
