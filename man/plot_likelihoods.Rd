@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_likelihoods.R
 \name{plot_likelihoods}
 \alias{plot_likelihoods}
-\title{Plot likelihood components}
+\title{Plot likelihood components as a horizontal bar chart}
 \usage{
 plot_likelihoods(
   dat,
@@ -56,10 +56,7 @@ Default: NULL}
 \item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
 If selecting >1 model, place them in a vector like c("model1", "model2").
 
-Default: NULL
-
-If the interactive and >1 model is found, user will select the
-model in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
+Default: "all" (all models). Set to NULL for interactive selection when available.}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
@@ -87,7 +84,6 @@ across fleets.
 Plot likelihood components as a horizontal bar chart.
 }
 \details{
-The current implementation only supports Stock Synthesis (SS3) models.
 The \code{example_data} dataset is not currently compatible.
 }
 \examples{
@@ -96,17 +92,17 @@ The \code{example_data} dataset is not currently compatible.
 # `example_data` not presently compatible
 dat <- convert_output(r4ss::SSgetoutput(dir = "path/to/model"))
 
-plot_likelhoods(
+plot_likelihoods(
   dat,
 )
-plot_likelhoods(
+plot_likelihoods(
   dat,
   by_fleet = TRUE
 )
-plot_likelhoods(
+plot_likelihoods(
   dat,
   by_fleet = TRUE,
-  summarise_fleets = TRUE
+  summarise_fleets = TRUE,
 )
 }
 }

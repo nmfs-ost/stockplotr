@@ -1,9 +1,8 @@
-#' Plot likelihood components
+#' Plot likelihood components as a horizontal bar chart
 #' 
 #' Plot likelihood components as a horizontal bar chart.
 #' 
-#' @details The current implementation only supports Stock Synthesis (SS3) models.
-#' The `example_data` dataset is not currently compatible.
+#' @details The `example_data` dataset is not currently compatible.
 #'
 #' @inheritParams plot_spawning_biomass
 #' 
@@ -35,17 +34,17 @@
 #' # `example_data` not presently compatible
 #' dat <- convert_output(r4ss::SSgetoutput(dir = "path/to/model"))
 #' 
-#' plot_likelhoods(
+#' plot_likelihoods(
 #'   dat,
 #' )
-#' plot_likelhoods(
+#' plot_likelihoods(
 #'   dat,
 #'   by_fleet = TRUE
 #' )
-#' plot_likelhoods(
+#' plot_likelihoods(
 #'   dat,
 #'   by_fleet = TRUE,
-#'   summarise_fleets = TRUE
+#'   summarise_fleets = TRUE,
 #' )
 #' }
 plot_likelihoods <- function(
