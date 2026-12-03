@@ -444,8 +444,7 @@ conout_rceattle <- function(
         jnll_comp_fleet_df <- jnll_comp_fleet |> 
           as.data.frame() |>
           tibble::rownames_to_column(var = "label") |>
-          tidyr::pivot_longer(cols=2:dplyr::last_col(), names_to="fleet", values_to="estimate") |>
-          dplyr::mutate(type="like")
+          tidyr::pivot_longer(cols=2:dplyr::last_col(), names_to="fleet", values_to="likelihood")
 
         # jnll_comp_df <- jnll_comp_fleet_df |>
         #   dplyr::group_by(label) |>

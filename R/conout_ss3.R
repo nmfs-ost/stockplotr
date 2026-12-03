@@ -1064,13 +1064,13 @@ conout_ss3 <- function(
           } else if(parm_sel == "likelihoods_by_fleet"){
             df1 <- extract
             df2 <- df1 |>
-              # dplyr::filter(!grepl("use|skip", Label)) |>
+              dplyr::filter(!grepl("use|skip|lambda", Label)) |>
               dplyr::rename(label=Label) |>
               dplyr::select(-ALL) |>
               tidyr::pivot_longer(
                 cols = -label,
                 names_to = "fleet",
-                values_to = "estimate"
+                values_to = "likelihood"
               ) |>
               tidyr::separate(col=label, into=c("label", "type"), sep="_(?=lambda|like|N)", remove=FALSE, extra="merge") |>
               dplyr::mutate(module_name="likelihoods")

@@ -288,6 +288,11 @@ conout_bam <- function(
               )
             )
         }
+
+        if(names(extract) == "like"){
+          df <- df|> dplyr::rename(likelihood = estimate)
+        }
+
         df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
         out_list[[names(extract)]] <- df
       }
