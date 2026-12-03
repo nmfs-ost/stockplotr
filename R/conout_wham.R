@@ -9,24 +9,86 @@ output_file <- file.path(had.dir, had.obj)
 haddock <- readRDS(output_file)
 
 # rep = report contain quantities and other stuff
-names(haddock$rep)
+# names(haddock$rep)
 
 # Dimensions
+# set dimensions of the output object before transforming
 inp <- haddock$input
+# n_project_years <- inp$data$n_years_proj
 
-n_years_model <- inp$data$n_years_model
-n_fleets <- inp$data$n_fleets
-n_indices
-n_stocks
-n_iter
-n_ages
-n_regions
-n_years_Ecov
-Encov
+dm_list <- list(
+  # n_years_model <- inp$data$n_years_model
+  n_years_model = paste0("year_", inp$years),
+  # n_fleets <- inp$data$n_fleets
+  n_fleets = inp$fleet_names,
+  # n_indices <- inp$data$n_indices
+  n_indices = inp$index_names,
+  # n_stocks <- inp$data$n_stocks
+  n_stocks = inp$stock_names,
+  # n_iter # can't find
+  # n_ages <- inp$data$n_ages
+  n_ages = paste0("age_", inp$ages.lab),
+  # n_regions <- inp$data$n_regions
+  n_regions = inp$region_names,
+  # n_years_Ecov <- inp$data$n_years_Ecov
+  n_years_Ecov = paste0("year_", inp$years_Ecov),
+  n_Ecov = paste0("ecov_", inp$data$n_Ecov),
+  Encov = inp$Ecov_names,
+  n_seasons = paste0("season_", seq_along(n_seasons))
+  # Scalar # can't find
+)
+if (any(grepl("\\+", dm_list$n_ages))) dm_list$n_ages <- stringr::str_replace_all(dm_list$n_ages, "[\\+]*", "")
 
+# Read in dimensions csv
+wham_dimensions <- read.csv("inst/resources/wham_object_dimensions.csv") |>
+  dplyr::mutate(param_name = tolower(param_name)) |>
+  dplyr::select("param_name", "Dimensions")
 
 # Output
 rep <- haddock$rep
+names(rep) <- tolower(names(rep))
+
+# Assign the dimensions of rep from the wham_dimensions dataframe and created objects from the input
+dim_order <- list()
+for (i in tolower(names(rep))) {
+  dim_info <- wham_dimensions[wham_dimensions$param_name == i, "Dimensions"]
+  if (length(dim_info) > 0) {
+    dim_info <- unlist(stringr::str_split(dim_info, stringr::fixed(".")))
+    dim_order[[i]] <- dim_info
+    # assign values to names in dimensions as list
+    # dim_list <- list()
+    # for (j in seq_along(dim_info)) {
+    #   dim_list[[dim_info[j]]] <- get(dim_info[j])
+    # }
+  } else {
+    dim_order[[i]] <- NULL
+    next
+  }
+}
+# assign dims and values to dims
+rep2 <- Map(function(arr, d_names) {
+  if (length(d_names) == 0 || any(d_names == "")) {
+    return(arr)
+  }
+  if (is.null(dim(arr))) {
+    names(arr) <- dim_list[[d_names]]
+  } else {
+    dimnames(arr) <- dim_list[d_names]
+  }
+  arr
+}, rep, dim_order)
+
+# debug: check the dim mismatch in above mapping
+for (nm in names(rep)) {
+  n_arr <- length(dim(rep[[nm]]))
+  n_ord <- length(dim_order[[nm]])
+  # condition to skip if dim_order is NULL or empty or ""
+  if (is.null(dim_order[[nm]]) || length(dim_order[[nm]]) == 0 || all(dim_order[[nm]] == "")) next
+  if (n_arr != n_ord) {
+    message(sprintf("Mismatch in '%s': array has %d dims, dim_order has %d (%s)",
+                    nm, n_arr, n_ord, paste(dim_order[[nm]], collapse = ", ")))
+  }
+}
 
 # Manipulating data set
 # conditional statement for age or year
@@ -39,7 +101,7 @@ rep <- haddock$rep
 # Export all output variable names
 # Break a part input names
 in_var_names <- c()
-for (i in 1:length(names(input))) {
+for (i in 1:length(names(inpu))) {
   # check if list
   if (is.list(input[[i]]) & !is.null(names(input[[i]]))) {
     # extract var name and add to vector
