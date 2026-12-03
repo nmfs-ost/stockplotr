@@ -18,7 +18,14 @@ packaged_likelihood_cases <- function() {
   list(
     ss3_simple = list(dat = stockplotr::ss3_simple),
     cod = list(dat = stockplotr::cod),
-    vermilion_snapper = list(dat = stockplotr::vermilion_snapper)
+    vermilion_snapper = list(dat = stockplotr::vermilion_snapper),
+    # fims = list(dat=dat_fims)
+    fims = list(
+      dat = convert_output(
+        readRDS(test_path("fixtures", "fims_output", "fims_estimates.rds")),
+        models = "fims"
+      )
+    )
   )
 }
 
@@ -28,6 +35,18 @@ likelihood_source <- function(dat) {
   bam_throw_away <- c(
     "w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max"
   )
+
+  # This is specifically for FIMS which stores likelihood data without
+  # a specific likelihood module.
+  if("likelihoods" %notin% unique(dat$module_name)){
+      dat <- dat |> dplyr::mutate(
+          module_name = dplyr::case_when(
+              !is.na(likelihood) ~ "likelihood",
+              TRUE ~ module_name
+          )
+      )
+  }
+
   dat |>
     dplyr::mutate(label = tolower(gsub(" ", "_", label))) |>
     dplyr::filter(
@@ -42,8 +61,8 @@ likelihood_source <- function(dat) {
 expected_components <- function(source) {
   source |>
     dplyr::mutate(fleet = dplyr::coalesce(fleet, "None")) |>
-    dplyr::filter(!is.na(estimate), estimate != 0) |>
-    dplyr::select(model, fleet, label, estimate)
+    dplyr::filter(!is.na(likelihood), likelihood != 0) |>
+    dplyr::select(model, fleet, label, likelihood)
 }
 
 # The "total" rows appended by plot_likelihoods(): components summed per
@@ -53,17 +72,17 @@ expected_totals <- function(source, by_fleet = FALSE) {
   source |>
     dplyr::mutate(fleet = dplyr::coalesce(fleet, "None")) |>
     dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
-    dplyr::summarise(estimate = sum(estimate, na.rm = TRUE), .groups = "drop") |>
+    dplyr::summarise(likelihood = sum(likelihood, na.rm = TRUE), .groups = "drop") |>
     dplyr::mutate(label = "total", fleet = if (by_fleet) fleet else "None") |>
-    dplyr::filter(!is.na(estimate), estimate != 0) |>
-    dplyr::select(model, fleet, label, estimate)
+    dplyr::filter(!is.na(likelihood), likelihood != 0) |>
+    dplyr::select(model, fleet, label, likelihood)
 }
 
 sorted_plot_data <- function(p) {
   p$data |>
     dplyr::ungroup() |>
-    dplyr::select(model, fleet, label, estimate) |>
-    dplyr::arrange(model, fleet, label, estimate)
+    dplyr::select(model, fleet, label, likelihood) |>
+    dplyr::arrange(model, fleet, label, likelihood)
 }
 
 test_that("plot_likelihoods plots total likelihood components from the packaged datasets", {
@@ -75,19 +94,21 @@ test_that("plot_likelihoods plots total likelihood components from the packaged 
       expected_components(source),
       expected_totals(source)
     ) |>
-      dplyr::arrange(model, fleet, label, estimate)
+      dplyr::group_by(model, fleet, label) |>
+      dplyr::summarise(likelihood = sum(likelihood, na.rm = TRUE), .groups = "drop") |>
+      dplyr::arrange(model, fleet, label, likelihood)
 
     expect_s3_class(p, "ggplot")
     expect_gt(nrow(expected), 1)
     expect_equal(sorted_plot_data(p), expected)
     expect_equal(
-      p$data$estimate[p$data$label == "total"],
-      sum(source$estimate, na.rm = TRUE)
+      p$data$likelihood[p$data$label == "total"],
+      sum(source$likelihood, na.rm = TRUE)
     )
 
     built <- ggplot2::ggplot_build(p)
     expect_equal(nrow(built$layout$layout), 1)
-    expect_equal(sort(built$data[[1]]$x), sort(expected$estimate))
+    expect_equal(sort(built$data[[1]]$x), sort(expected$likelihood))
     # A single model maps the fill to the likelihood component
     expect_setequal(
       built$plot$scales$get_scales("fill")$get_limits(),
@@ -105,7 +126,9 @@ test_that("plot_likelihoods facets fleet likelihood contributions from the packa
     components <- expected_components(source)
     totals <- expected_totals(source, by_fleet = TRUE)
     expected <- dplyr::bind_rows(components, totals) |>
-      dplyr::arrange(model, fleet, label, estimate)
+      dplyr::group_by(model, fleet, label) |>
+      dplyr::summarise(likelihood = sum(likelihood, na.rm = TRUE), .groups = "drop") |>
+      dplyr::arrange(model, fleet, label, likelihood)
 
     expect_s3_class(p, "ggplot")
     expect_gt(nrow(components), 0)
@@ -115,7 +138,7 @@ test_that("plot_likelihoods facets fleet likelihood contributions from the packa
     built <- ggplot2::ggplot_build(p)
     expect_setequal(built$layout$layout$fleet, expected$fleet)
     expect_equal(nrow(built$layout$layout), dplyr::n_distinct(expected$fleet))
-    expect_equal(sort(built$data[[1]]$x), sort(expected$estimate))
+    expect_equal(sort(built$data[[1]]$x), sort(expected$likelihood))
   }
 })
 
@@ -131,7 +154,7 @@ test_that("plot_likelihoods summarises packaged dataset fleets into a Total face
     )
     total_facet <- per_fleet |>
       dplyr::group_by(model, label) |>
-      dplyr::summarise(estimate = sum(estimate), .groups = "drop") |>
+      dplyr::summarise(likelihood = sum(likelihood), .groups = "drop") |>
       dplyr::mutate(fleet = "Total")
 
     plot_data <- p$data |> dplyr::ungroup()
@@ -142,7 +165,7 @@ test_that("plot_likelihoods summarises packaged dataset fleets into a Total face
       plot_data |>
         dplyr::filter(fleet == "Total") |>
         dplyr::mutate(fleet = as.character(fleet)) |>
-        dplyr::select(model, label, estimate, fleet) |>
+        dplyr::select(model, label, likelihood, fleet) |>
         dplyr::arrange(model, label),
       total_facet |> dplyr::arrange(model, label)
     )
@@ -152,14 +175,16 @@ test_that("plot_likelihoods summarises packaged dataset fleets into a Total face
     expect_equal(
       plot_data |>
         dplyr::filter(fleet != "Total" | is.na(fleet)) |>
-        dplyr::select(model, fleet, label, estimate) |>
-        dplyr::arrange(model, fleet, label, estimate),
+        dplyr::select(model, fleet, label, likelihood) |>
+        dplyr::arrange(model, fleet, label, likelihood),
       per_fleet |>
         dplyr::mutate(
           fleet = factor(fleet, levels = c("Total", unique(case$dat$fleet)))
         ) |>
-        dplyr::select(model, fleet, label, estimate) |>
-        dplyr::arrange(model, fleet, label, estimate)
+        dplyr::select(model, fleet, label, likelihood) |>
+        dplyr::group_by(model, fleet, label) |>
+        dplyr::summarise(likelihood = sum(likelihood, na.rm = TRUE), .groups = "drop") |>
+        dplyr::arrange(model, fleet, label, likelihood)
     )
 
     built <- ggplot2::ggplot_build(p)
@@ -181,7 +206,7 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
   ))
   totals <- expected_totals(source)
   expected <- dplyr::bind_rows(expected_components(source), totals) |>
-    dplyr::arrange(model, fleet, label, estimate)
+    dplyr::arrange(model, fleet, label, likelihood)
 
   expect_s3_class(p, "ggplot")
   expect_setequal(p$data$model, models)
@@ -190,7 +215,7 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
 
   built <- ggplot2::ggplot_build(p)
   expect_equal(nrow(built$layout$layout), 1)
-  expect_equal(sort(built$data[[1]]$x), sort(expected$estimate))
+  expect_equal(sort(built$data[[1]]$x), sort(expected$likelihood))
   # Multiple models map the fill to the model instead of the component
   expect_setequal(built$plot$scales$get_scales("fill")$get_limits(), models)
 
@@ -202,7 +227,7 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
     expected_components(source),
     fleet_totals
   ) |>
-    dplyr::arrange(model, fleet, label, estimate)
+    dplyr::arrange(model, fleet, label, likelihood)
 
   expect_s3_class(p_fleet, "ggplot")
   expect_equal(sorted_plot_data(p_fleet), expected_fleet)
