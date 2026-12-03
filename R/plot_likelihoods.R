@@ -23,6 +23,10 @@
 #' 
 #' Default: TRUE
 #' 
+#' @param show_values Logical, whether to display the likelihood values on the bars.
+#'
+#' Default: FALSE
+#' 
 #' @return A plot showing the value of likelihood components, optionally
 #' across fleets.
 #' 
@@ -39,7 +43,8 @@
 #' )
 #' plot_likelihoods(
 #'   dat,
-#'   by_fleet = TRUE
+#'   by_fleet = TRUE,
+#'   show_values = TRUE
 #' )
 #' plot_likelihoods(
 #'   dat,
@@ -52,6 +57,7 @@ plot_likelihoods <- function(
     by_fleet=FALSE,
     summarise_fleets=FALSE,
     remove_zeros = TRUE,
+    show_values = FALSE,
     group=NULL,
     facet=NULL,
     model=NULL,
@@ -168,7 +174,9 @@ plot_likelihoods <- function(
         )+
         ggplot2::geom_vline(xintercept=0, linetype="dashed")+
         ggplot2::scale_x_continuous(
-            limits= ~ c(-max(abs(.x)), max(abs(.x)))
+            limits= ~ c(-max(abs(.x))*1.2, max(abs(.x))*1.2),
+            expand = ggplot2::expansion(mult = 0.15),
+            labels = scales::label_wrap(width = 15)
         )+
         ggplot2::guides()+
         ggplot2::labs(
@@ -181,6 +189,19 @@ plot_likelihoods <- function(
                 }
         )+
         theme_noaa()
+
+    if(show_values){
+
+        plt <- plt + ggplot2::geom_text(
+            ggplot2::aes(
+                y=label,
+                x=(60*sign(likelihood))+(likelihood),
+                label=prettyNum(round(likelihood, 2), big.mark=","),
+                hjust = ifelse(likelihood < 0, 1, 0)
+            )
+        )
+
+    }
 
     # Check if facet(s) are desired
     if (!is.null(facet) & length(facet) > 0) {

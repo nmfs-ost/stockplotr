@@ -9,6 +9,7 @@ plot_likelihoods(
   by_fleet = FALSE,
   summarise_fleets = FALSE,
   remove_zeros = TRUE,
+  show_values = FALSE,
   group = NULL,
   facet = NULL,
   model = NULL,
@@ -41,6 +42,10 @@ are 0. This simplifies the plots by removing likelihood components that
 are not contributing to the likelihood.
 
 Default: TRUE}
+
+\item{show_values}{Logical, whether to display the likelihood values on the bars.
+
+Default: FALSE}
 
 \item{group}{String. Single column that groups the data.
 
@@ -97,7 +102,8 @@ plot_likelihoods(
 )
 plot_likelihoods(
   dat,
-  by_fleet = TRUE
+  by_fleet = TRUE,
+  show_values = TRUE
 )
 plot_likelihoods(
   dat,
