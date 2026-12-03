@@ -58,8 +58,26 @@ likelihood_source <- function(dat) {
 
 # Non-zero likelihood components as plot_likelihoods() plots them, with
 # components that are not attributed to a fleet assigned to fleet "None".
-expected_components <- function(source) {
-  source |>
+expected_components <- function(source, by_fleet=FALSE) {
+
+  if(!by_fleet){
+      prepared_data3 <- source |>
+        #   dplyr::distinct(label, fleet, likelihood, model) |>
+        dplyr::group_by(label, model) |>
+        dplyr::summarise(likelihood=sum(likelihood)) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+          fleet = "None"
+        )
+    }else{
+      prepared_data3 <- source |>
+        #   dplyr::distinct(label, fleet, likelihood, model) |>
+        dplyr::group_by(label, fleet, model) |>
+        dplyr::summarise(likelihood=sum(likelihood)) |>
+        dplyr::ungroup()
+    }
+
+  prepared_data3 |>
     dplyr::mutate(fleet = dplyr::coalesce(fleet, "None")) |>
     dplyr::filter(!is.na(likelihood), likelihood != 0) |>
     dplyr::select(model, fleet, label, likelihood)
@@ -78,7 +96,13 @@ expected_totals <- function(source, by_fleet = FALSE) {
     dplyr::select(model, fleet, label, likelihood)
 }
 
-sorted_plot_data <- function(p) {
+sorted_plot_data <- function(p, by_fleet = FALSE) {
+  
+  if(!by_fleet){
+    p$data <- p$data |>
+      dplyr::mutate(fleet = "None")
+  }
+
   p$data |>
     dplyr::ungroup() |>
     dplyr::select(model, fleet, label, likelihood) |>
@@ -123,7 +147,7 @@ test_that("plot_likelihoods facets fleet likelihood contributions from the packa
       case$dat, by_fleet = TRUE, interactive = FALSE
     ))
     source <- likelihood_source(case$dat)
-    components <- expected_components(source)
+    components <- expected_components(source, by_fleet = TRUE)
     totals <- expected_totals(source, by_fleet = TRUE)
     expected <- dplyr::bind_rows(components, totals) |>
       dplyr::group_by(model, fleet, label) |>
@@ -132,7 +156,7 @@ test_that("plot_likelihoods facets fleet likelihood contributions from the packa
 
     expect_s3_class(p, "ggplot")
     expect_gt(nrow(components), 0)
-    expect_equal(sorted_plot_data(p), expected)
+    expect_equal(sorted_plot_data(p, by_fleet = TRUE), expected)
     expect_equal(sum(p$data$label == "total"), nrow(totals))
 
     built <- ggplot2::ggplot_build(p)
@@ -149,7 +173,7 @@ test_that("plot_likelihoods summarises packaged dataset fleets into a Total face
     ))
     source <- likelihood_source(case$dat)
     per_fleet <- dplyr::bind_rows(
-      expected_components(source),
+      expected_components(source, by_fleet = TRUE),
       expected_totals(source, by_fleet = TRUE)
     )
     total_facet <- per_fleet |>
@@ -224,13 +248,13 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
   ))
   fleet_totals <- expected_totals(source, by_fleet = TRUE)
   expected_fleet <- dplyr::bind_rows(
-    expected_components(source),
+    expected_components(source, by_fleet=TRUE),
     fleet_totals
   ) |>
     dplyr::arrange(model, fleet, label, likelihood)
 
   expect_s3_class(p_fleet, "ggplot")
-  expect_equal(sorted_plot_data(p_fleet), expected_fleet)
+  expect_equal(sorted_plot_data(p_fleet, by_fleet=TRUE), expected_fleet)
   expect_equal(sum(p_fleet$data$label == "total"), nrow(fleet_totals))
 
   built_fleet <- ggplot2::ggplot_build(p_fleet)

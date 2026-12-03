@@ -105,13 +105,23 @@ plot_likelihoods <- function(
       !grepl(paste(bam_throw_away, collapse="|"), label) # get rid of weird BAM components
     )
 
-    prepared_data3 <- prepared_data |>
-    #   dplyr::distinct(label, fleet, likelihood, model) |>
-      dplyr::group_by(label, fleet, model) |>
-      dplyr::summarise(likelihood=sum(likelihood)) |>
-      dplyr::ungroup()
+    
+    if(!by_fleet){
+      fleetagg_likelihood <- prepared_data |>
+        dplyr::group_by(label, model) |>
+        dplyr::summarise(likelihood=sum(likelihood)) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+          fleet = "None"
+        )
+    }else{
+      fleetagg_likelihood <- prepared_data |>
+        dplyr::group_by(label, fleet, model) |>
+        dplyr::summarise(likelihood=sum(likelihood)) |>
+        dplyr::ungroup()
+    }
 
-    prepared_data2 <- prepared_data3 |> 
+    total_likelihood_data <- fleetagg_likelihood |> 
       dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
       dplyr::summarise(
           likelihood = sum(likelihood, na.rm=TRUE)
@@ -119,7 +129,7 @@ plot_likelihoods <- function(
       dplyr::mutate(
         label="total",
       ) |>
-      dplyr::bind_rows(prepared_data3) |>
+      dplyr::bind_rows(fleetagg_likelihood) |>
       # This ensures that likelihood components that are not directly
       # attributed to a fleet get a human readable name ("None")
       dplyr::mutate(
@@ -130,11 +140,11 @@ plot_likelihoods <- function(
       )
 
     # get all of the columns back
-    prepared_data2[setdiff(tolower(names(prepared_data)), tolower(names(prepared_data2)))] <- NA
-    prepared_data <- prepared_data2
+    total_likelihood_data[setdiff(tolower(names(prepared_data)), tolower(names(total_likelihood_data)))] <- NA
+    # prepared_data <- total_likelihood_data
 
     processing <- process_data(
-        dat = prepared_data,
+        dat = total_likelihood_data,
         value_column = "likelihood",
         group = NULL,
         facet = facet
