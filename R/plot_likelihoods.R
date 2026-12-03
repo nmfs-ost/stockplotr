@@ -73,6 +73,17 @@ plot_likelihoods <- function(
 
     bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
 
+    # This is specifically for FIMS which stores likelihood data without
+    # a specific likelihood module.
+    if("likelihoods" %notin% unique(dat$module_name)){
+        dat <- dat |> dplyr::mutate(
+            module_name = dplyr::case_when(
+                !is.na(likelihood) ~ "likelihood",
+                TRUE ~ module_name
+            )
+        )
+    }
+
     prepared_data <- filter_data(
         dat = dat,
         label_name = "",
@@ -89,15 +100,21 @@ plot_likelihoods <- function(
       !grepl(paste(bam_throw_away, collapse="|"), label) # get rid of weird BAM components
     )
 
-    prepared_data2 <- prepared_data |> 
+    prepared_data3 <- prepared_data |>
+    #   dplyr::distinct(label, fleet, likelihood, model) |>
+      dplyr::group_by(label, fleet, model) |>
+      dplyr::summarise(likelihood=sum(likelihood)) |>
+      dplyr::ungroup()
+
+    prepared_data2 <- prepared_data3 |> 
       dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
       dplyr::summarise(
-          estimate = sum(estimate, na.rm=TRUE)
+          likelihood = sum(likelihood, na.rm=TRUE)
       ) |>
       dplyr::mutate(
         label="total",
       ) |>
-      dplyr::bind_rows(prepared_data) |>
+      dplyr::bind_rows(prepared_data3) |>
       # This ensures that likelihood components that are not directly
       # attributed to a fleet get a human readable name ("None")
       dplyr::mutate(
@@ -113,20 +130,21 @@ plot_likelihoods <- function(
 
     processing <- process_data(
         dat = prepared_data,
-        group = group,
+        value_column = "likelihood",
+        group = NULL,
         facet = facet
     )
 
-    plot_data <- processing[[1]] |> dplyr::filter(!is.na(estimate))
+    plot_data <- processing[[1]] |> dplyr::filter(!is.na(likelihood))
     if(remove_zeros)
-      plot_data <- plot_data |> dplyr::filter(estimate != 0)
+      plot_data <- plot_data |> dplyr::filter(likelihood != 0)
 
     if(by_fleet && summarise_fleets){
         plot_data <- plot_data |> 
             dplyr::group_by(model, group_var, label) |>
             dplyr::summarise(
                 fleet="Total",
-                estimate = sum(estimate)
+                likelihood = sum(likelihood)
             ) |> dplyr::bind_rows(plot_data) |>
             dplyr::mutate(
                 fleet = factor(fleet, levels=c("Total", unique(dat$fleet)))
@@ -140,7 +158,7 @@ plot_likelihoods <- function(
         ggplot2::geom_col(
             ggplot2::aes(
                 y=label, 
-                x=estimate, 
+                x=likelihood, 
                 fill=if(length(unique(model))>1){
                     .data[["model"]]
                 }else{
