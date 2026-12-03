@@ -658,7 +658,14 @@ cap_first_letter <- function(s) {
 #' @inheritParams plot_spawning_biomass
 #' @param label_name String. Name of the label used to filter
 #' the data.
+#' @param model Character vector. Model names to retain, or "all" to retain
+#' all models when multiple models are allowed. If NULL, selection is interactive
+#' when possible and otherwise defaults to all models when allowed, or the first.
+#'
+#' Default: NULL
 #' @param allow_multiple_models Logical. Whether to allow multiple models.
+#' When FALSE and `model` is NULL, one model is selected interactively or the
+#' first is used in non-interactive mode.
 #'
 #' Default: TRUE
 #'
@@ -690,7 +697,7 @@ filter_data <- function(
   interactive = TRUE,
   allow_multiple_models = TRUE
 ) {
-  # Check if there are multiple module_names present
+  # Filter by model before selecting a module.
   model_select <- filter_interactive(
     dat,
     column_name = "model",
@@ -1199,7 +1206,6 @@ add_reference_line <- function(
   ref_lines_list
 }
 
-
 #' Filter plot data interactively
 #'
 #' Allows user to interactively select values from those available
@@ -1210,8 +1216,11 @@ add_reference_line <- function(
 #'
 #' @param column_name String. Name of the column to allow interactive filtering for.
 #'
-#' @param column_value String. Value of the column to filter by. If NULL, interactive
-#' selection will be enabled.
+#' @param column_value Character vector. Values of the column to filter by. For
+#' models, "all" retains all models when multiple selection is allowed. If NULL,
+#' selection is interactive when possible, defaulting to all models when multiple
+#' selection is allowed and the first value otherwise. In the interactive model
+#' menu, selecting specific models overrides the preselected "all" option.
 #'
 #' Default: NULL
 #'
@@ -1221,7 +1230,7 @@ add_reference_line <- function(
 #'
 #' @param allow_multiple_selection Logical. Whether to allow the selection of multiple inputs.
 #'
-#' Default: FALSE
+#' Default: TRUE
 #'
 #' @return List. filtered data.frame (`plot_data`) and selected option(`selected`).
 #'
@@ -1243,55 +1252,56 @@ filter_interactive <- function(
 ) {
   pretty_columns <- c("module_name" = "module", "model" = "model")
 
+  default_all <- column_name == "model" && allow_multiple_selection
+
   plot_dat <- dat
   selected <- unique(dat[[column_name]])
-  if (length(unique(dat[[column_name]])) > 1) {
+  if (length(selected) > 1) {
     available_names <- unique(dat[[column_name]])
     if (!is.null(column_value)) {
-      if (length(column_value) > 1 && !allow_multiple_selection) {
+      if ((length(column_value) > 1 || (column_name == "model" && "all" %in% column_value)) && !allow_multiple_selection) {
         cli::cli_alert_danger("Multiple {pretty_columns[column_name]}s provided, but only 1 allowed. Defaulting to first available {pretty_columns[column_name]} name: {available_names[1]}.")
         column_value <- available_names[1]
       }
-      plot_dat <- dat |> dplyr::filter(grepl(paste0(column_value, collapse = "|"), .data[[column_name]]))
-      selected <- column_value
+      selected <- if (default_all && "all" %in% column_value) available_names else column_value
+      plot_dat <- dat |> dplyr::filter(grepl(paste0(selected, collapse = "|"), .data[[column_name]]))
     } else {
       cli::cli_alert_warning("Multiple {pretty_columns[column_name]}s found in data. \n")
-      options <- c()
-      for (i in seq_along(available_names)) {
-        # options <- paste0(options, " ", i, ") ", unique(plot_data$module_name)[i], "\n")
-        options[i] <- paste0(available_names[i])
-      }
 
-      if (column_name == "model") {
-        options <- c(options, "All")
-      }
+      options <- as.character(available_names)
+      if (default_all) options <- c("all", options)
 
       if (interactive()) {
         if (interactive) {
           selection <- utils::select.list(
             options,
+            preselect = if (default_all) "all" else NULL,
             multiple = allow_multiple_selection,
             title = glue::glue("Select one of the following {pretty_columns[column_name]} names")
           )
           question1 <- if (length(selection) == 0 || identical(selection, "")) {
             options[1]
-          } else if ("All" %in% selection) {
-            options[-length(options)]
           } else {
             selection
           }
 
-          selected <- intersect(available_names, question1)
+          selected <- if (default_all && identical(question1, "all")) {
+            available_names
+          } else if (default_all) {
+            intersect(available_names, setdiff(question1, "all"))
+          } else {
+            intersect(available_names, question1)
+          }
           if (length(selected) < 1 || (length(selected) > 1 && !allow_multiple_selection)) {
             selected <- available_names[1]
           }
         } else {
-          selected <- available_names[1]
-          cli::cli_alert_info("Selection bypassed. Filtering by {selected}.")
+          selected <- if (default_all) available_names else available_names[1]
+          cli::cli_alert_info("Selection bypassed. Filtering by {paste(selected, collapse = ', ')}.")
         }
       } else {
-        selected <- available_names[1]
-        cli::cli_alert_info(glue::glue("Environment not interactive. Selecting {selected}."))
+        selected <- if (default_all) available_names else available_names[1]
+        cli::cli_alert_info(glue::glue("Environment not interactive. Selecting {paste(selected, collapse = ', ')}."))
       }
       if (length(selected) > 0) {
         plot_dat <- dat |>
@@ -1301,7 +1311,118 @@ filter_interactive <- function(
       }
     }
   }
-  out <- list("plot_data" = plot_dat, "selected" = selected)
+  list("plot_data" = plot_dat, "selected" = selected)
+}
 
-  return(out)
+#------------------------------------------------------------------------------
+
+#' Plot density distributions
+#'
+#' @param dat Data frame. Filtered data frame from standard output file(s) preformatted for
+#'  the target label from \link[stockplotr]{filter_data}
+#' @param x String. Column name of data used to plot on the x-axis
+#'
+#' Default: "year"
+#' @param y String. Column name of data used to plot on the y-axis
+#'
+#' Default: "estimate"
+#' @param xlab String. X-axis label
+#'
+#' Default: "Year"
+#' @param ylab String. Y-axis label. If NULL, it will be set to the name
+#'  of `y`.
+#'
+#' Default: NULL
+#' @param group String. Single column that groups the data.
+#' Currently can only have one level of grouping.
+#'
+#' Default: NULL
+#' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
+#'
+#' @param facet Character vector. Column name or names used for faceting
+#' (e.g. "year", "area", etc.)
+#'
+#' Default: NULL
+#' @param n_length_bins Integer. Number of length bins for the density plot.
+#' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
+#'
+#'
+#' @returns Create a time series plot for a stock assessment report.
+#' @details The user can create a line, point, or area plot, where the x-axis is
+#' year and y can vary for any time series quantity. Currently, grouping is
+#' restricted to one group where faceting can be any number of facets.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' plot_density(dat,
+#'   x = "year",
+#'   y = "estimate",
+#'   xlab = "Year",
+#'   ylab = "Biomass",
+#'   facet = "area",
+#'   n_length_bins = 20
+#' )
+#' }
+plot_density <- function(
+  dat,
+  x = "length_bins",
+  y = "age",
+  xlab = "Length bin",
+  ylab = "Age",
+  facet = NULL,
+  n_length_bins,
+  ...
+) {
+  # Start plot
+  plot <- ggplot2::ggplot()
+
+  # Add geom
+  plot <- plot + 
+    ggridges::geom_density_ridges(
+       data = dat,
+      ggplot2::aes(
+        x = as.integer(.data[[x]]),
+        y = as.integer(.data[[y]]),
+        weight = .data[["estimate"]], 
+        group = .data[[y]],
+        color = .data[["model"]],
+        fill = .data[["model"]]
+      ),
+      stat = "binline",
+      bins = n_length_bins,
+      scale = 1.5,
+      alpha = 0.8,
+      ...
+    ) +
+    ggplot2::coord_flip() 
+    
+  # Add labels to axis and legend
+    final <- plot + ggplot2::labs(
+      x = xlab,
+      y = ylab,
+      color = "Model",
+      fill = "Model"
+    )
+    
+  # Remove legend if no group is selected
+  if (length(unique(dat$model)) == 1) {
+    final <- final + ggplot2::theme(legend.position = "none")
+  }
+
+  # Check if facet(s) are desired
+  if (!is.null(facet) & length(facet) > 0) {
+    facet <- paste("~", paste(facet, collapse = " + "))
+    facet_formula <- stats::reformulate(facet)
+
+    final <- final + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
+      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
+      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
+
+      # Combine into "Variable: Value" format
+      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
+    })
+  }
+  final
 }

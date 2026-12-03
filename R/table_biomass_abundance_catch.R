@@ -1,6 +1,10 @@
 #' Biomass, abundance, and catch time series table
 #'
 #' @inheritParams plot_recruitment
+#' @param model Character. Model name found in `dat$model`. If NULL, one model
+#' is selected interactively when possible, or the first available model is used.
+#' Only one model is may be specified at a time. If "all", only the first available
+#' model will be selected.
 #'
 #' @param biomass_label String. Units for biomass
 #'

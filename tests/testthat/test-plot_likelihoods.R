@@ -17,7 +17,7 @@ ss3_likelihood_data <- function() {
 packaged_likelihood_cases <- function() {
   list(
     ss3_simple = list(dat = stockplotr::ss3_simple),
-    pollock = list(dat = stockplotr::pollock),
+    cod = list(dat = stockplotr::cod),
     vermilion_snapper = list(dat = stockplotr::vermilion_snapper)
   )
 }
@@ -67,7 +67,8 @@ sorted_plot_data <- function(p) {
 }
 
 test_that("plot_likelihoods plots total likelihood components from the packaged datasets", {
-  for (case in packaged_likelihood_cases()) {
+  dats <-  packaged_likelihood_cases()
+  for (case in dats) {
     p <- suppressMessages(plot_likelihoods(case$dat, interactive = FALSE))
     source <- likelihood_source(case$dat)
     expected <- dplyr::bind_rows(

@@ -67,6 +67,7 @@
 #' plot_discard(
 #'   dat = stockplotr::vermilion_snapper,
 #'   facet = "fleet",
+#'   module = "t.series",
 #'   interactive = FALSE
 #' )
 #' # Observed discards of each fleet as stacked bars
@@ -74,6 +75,7 @@
 #'   dat = stockplotr::vermilion_snapper,
 #'   geom = "bar",
 #'   position = "stack",
+#'   module = "t.series",
 #'   interactive = FALSE
 #' )
 plot_discard <- function(
@@ -87,7 +89,7 @@ plot_discard <- function(
   scale_amount = 1,
   interactive = TRUE,
   module = NULL,
-  model = NULL,
+  model = "all",
   predicted = TRUE,
   interval = 0.95,
   tolerance = 0.001,

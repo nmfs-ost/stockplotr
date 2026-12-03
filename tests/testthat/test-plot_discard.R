@@ -34,7 +34,7 @@ test_that("plot_discard options change the plot", {
     p <- plot_discard(dat, module="t.series", tolerance = 0.01, interactive = FALSE),
     "differ by less than"
   )
-  expect_length(discard_layers(p, "GeomPoint"), 0)
+  expect_length(discard_layers(p, geom = "GeomPoint"), 0)
 
   p <- suppressMessages(plot_discard(dat, module="t.series", interval = NULL, interactive = FALSE))
   expect_equal(nrow(discard_layers(p, "GeomRibbon")[[1]]$data), 0)
@@ -45,5 +45,5 @@ test_that("plot_discard options change the plot", {
   p <- suppressMessages(plot_discard(dat, module="t.series", geom = "bar", interactive = FALSE))
   expect_length(discard_layers(p, "GeomCol"), 1)
 
-  expect_error(plot_discard(dat, tolerance = -1, interactive = FALSE), "tolerance")
+  expect_error(plot_discard(dat, tolerance = -1, interactive = FALSE, module = "t.series"), "tolerance")
 })
