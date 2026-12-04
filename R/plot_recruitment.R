@@ -51,7 +51,7 @@ plot_recruitment <- function(
   # Extract recruitment
   prepared_data <- filter_data(
     dat = dat,
-    label_name = "recruitment$", # might need to adjust for expected vs predicted rec
+    label_name = "recruitment$",
     geom = "line",
     era = era,
     group = group,
