@@ -34,7 +34,7 @@ dm_list <- list(
   n_years_Ecov = paste0("year_", inp$years_Ecov),
   n_Ecov = paste0("ecov_", inp$data$n_Ecov),
   Encov = inp$Ecov_names,
-  n_seasons = paste0("season_", seq_along(n_seasons))
+  n_seasons = paste0("season_", seq_along(inp$data$n_seasons))
   # Scalar # can't find
 )
 if (any(grepl("\\+", dm_list$n_ages))) dm_list$n_ages <- stringr::str_replace_all(dm_list$n_ages, "[\\+]*", "")
@@ -51,6 +51,7 @@ names(rep) <- tolower(names(rep))
 # Assign the dimensions of rep from the wham_dimensions dataframe and created objects from the input
 dim_order <- list()
 for (i in tolower(names(rep))) {
+   if (i == "log_fxspr_static") next # putting manual skip for now
   dim_info <- wham_dimensions[wham_dimensions$param_name == i, "Dimensions"]
   if (length(dim_info) > 0) {
     dim_info <- unlist(stringr::str_split(dim_info, stringr::fixed(".")))
