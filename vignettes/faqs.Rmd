@@ -47,24 +47,4 @@ Directly edit the rda's caption or alt_text objects. To do so, assign a new valu
 
 ## If I recreate a figure or table, will its caption and/or alt text be updated/overwritten?
 
-No. When you export a figure or table as an rda, key quantities are calculated and inserted into its associated caption and alt text. If you regenerate a figure or table, its caption and alt text won't change.
-
-## How can I change or update captions and alt text?
-
-### Individual figures/tables (e.g., `plot_biomass()`)
-
-1. Open your caps_alt_text.csv file. Find the row where the "label" column is the name of the plotting function, minus the "plot_" or "table_", and delete the row. For example, the label for `plot_biomass()` is "biomass".
-
-2. Open the inst/resources/captions_alt_text_template.csv file. Find the same row and copy it.
-
-3. Paste the row into the caps_alt_text.csv file.
-
-4. Rerun the function so that the key quantities are newly calculated and added to the caps_alt_text.csv file.
-
-### All available figures and tables (e.g., `save_all_plots()`)
-
-1.  Delete the captions_alt_text.csv file
-
-2.  Rerun `save_all_plots()`
-
-**NOTE**: It is possible to directly edit the captions_alt_text.csv file to change the caption or alt text. However, if you wish to do anything besides adding or removing text, we recommend using the two-step workflow, above, to avoid potential issues where an incorrect argument was used to calculate other (now incorrect) key quantities. For instance, `end_year` may be used to calculate values associated with F, which are then used to calculate other values.
+Yes. When you export a figure or table as an rda, key quantities are calculated and inserted into its associated caption and alt text.
