@@ -12,12 +12,33 @@ count_geoms <- function(plot, build, geom) {
   })
 }
 
-test_that("squid plot labels each cohort at the appropriate endpoint", {
-  prepared <- expand.grid(year = 2018:2020, model = paste0("model", 1:3))
-  prepared$estimate <- seq_len(nrow(prepared)) / 10
-  prepared$estimate_lower <- prepared$estimate - 0.1
-  prepared$estimate_upper <- prepared$estimate + 0.1
+create_retro_data <- function() {
+  expand.grid(year = 2018:2020, model = paste0("model", 1:3)) |>
+    dplyr::mutate(
+      estimate = seq_len(dplyr::n()) / 10,
+      estimate_lower = estimate - 0.1,
+      estimate_upper = estimate + 0.1
+    )
+}
 
+test_that("retrospective_squid generates plots without errors", {
+  prepared <- create_retro_data()
+  testthat::local_mocked_bindings(
+    check_data = function(...) NULL,
+    filter_data = function(...) prepared,
+    .package = "stockplotr"
+  )
+
+  expect_no_error(plot_retrospective_squid(prepared))
+  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-2))
+  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-2, relative = TRUE))
+  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-10, relative = FALSE, interactive = FALSE))
+
+})
+
+test_that("squid plot labels each cohort at the appropriate endpoint", {
+  
+  prepared <- create_retro_data()
   testthat::local_mocked_bindings(
     check_data = function(...) NULL,
     filter_data = function(...) prepared,
@@ -26,6 +47,7 @@ test_that("squid plot labels each cohort at the appropriate endpoint", {
 
   for (relative in c(FALSE, TRUE)) {
     plot <- plot_retrospective_squid(prepared, end_years = 0:-2, relative = relative, interactive = FALSE)
+
     built <- ggplot2::ggplot_build(plot)
     label_layer <- which(vapply(plot$layers, function(layer) {
       inherits(layer$geom, "GeomTextRepel")
