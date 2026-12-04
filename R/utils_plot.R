@@ -458,7 +458,7 @@ plot_heatmap <- function(
   xlab = "Year",
   ylab = "Age",
   facet = NULL,
-  show_contour = FALSE,
+  contours = NULL,
   ...
 ){
 
@@ -499,7 +499,7 @@ plot_heatmap <- function(
     facet <- unique(gsub(" ", "_", facet))
   }
 
-  if(show_contour){
+  if(!is.null(contours) && length(contours) > 0){
     contour_data <- dat |>
       dplyr::group_by(dplyr::across(dplyr::all_of(facet))) |>
       dplyr::mutate(.contour_group = dplyr::cur_group_id()) |>
@@ -512,8 +512,8 @@ plot_heatmap <- function(
         z = .data[[z]],
         group = .data[[".contour_group"]]
       ),
-      color=c("green", "orange", "red"), 
-      breaks=c(0.1, max(contour_data[[z]])/2, max(contour_data[[z]])*0.99)
+      # color=c("green", "orange", "red"), 
+      breaks=contours
     )
   }
 

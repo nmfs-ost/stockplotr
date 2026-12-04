@@ -42,6 +42,7 @@ plot_selectivity <- function(
   dat,
   # type = "age",
   geom="line",
+  contours = NULL,
   unit_label = NULL,
   group = NULL,
   facet = NULL,
@@ -50,7 +51,6 @@ plot_selectivity <- function(
   model = "all",
   make_rda = FALSE,
   figures_dir = getwd(),
-  show_contour = FALSE,
   ...
 ) {
   check_data(dat)
@@ -210,7 +210,8 @@ plot_selectivity <- function(
         "Age"
       ),
       facet = facets,
-      show_contour = show_contour,
+      show_contour = FALSE,
+      contours = contours,
       ...
     ) +
       ggplot2::guides(fill = ggplot2::guide_colorbar("Selectivity"), color="none") +
