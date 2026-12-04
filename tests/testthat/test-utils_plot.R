@@ -247,6 +247,55 @@ test_that("plot_timeseries and plot_error return expected layers", {
   expect_false(has_hline(error_plot_no_hline))
 })
 
+test_that("plot_timeseries preserves facet expressions and model handling", {
+  dat <- tidyr::expand_grid(
+    year = 2000:2001,
+    model = c("first", "second"),
+    `fleet name` = c("A", "B")
+  ) |>
+    dplyr::mutate(estimate = 1, group_var = "1")
+
+  plot <- plot_timeseries(dat, geom = "point", facet = "`fleet name`")
+  layout <- ggplot2::ggplot_build(plot)$layout$layout
+  expect_equal(names(plot$facet$params$facets), "fleet name")
+  expect_equal(nrow(layout), 2L)
+  expect_false("model" %in% names(layout))
+
+  for (facet in list(NULL, character())) {
+    unaugmented <- plot_timeseries(dat, geom = "point", facet = facet)
+    expect_equal(nrow(ggplot2::ggplot_build(unaugmented)$layout$layout), 1L)
+  }
+})
+
+test_that("plot_aa retains normalized facets and automatic model panels", {
+  dat <- tidyr::expand_grid(
+    year = 2000:2001,
+    age = 1:2,
+    model = c("first", "second"),
+    fleet_name = c("A", "B")
+  ) |>
+    dplyr::mutate(estimate = age)
+
+  plot <- plot_aa(dat, facet = "fleet name")
+  layout <- ggplot2::ggplot_build(plot)$layout$layout
+  expect_equal(names(plot$facet$params$facets), c("fleet_name", "model"))
+  expect_equal(nrow(layout), 4L)
+  expect_equal(
+    plot$facet$params$labeller(tibble::tibble(fleet_name = "A", model = "first")),
+    list("Fleet Name: A", "Model: first")
+  )
+
+  expect_equal(nrow(ggplot2::ggplot_build(plot_aa(dat))$layout$layout), 1L)
+  expect_equal(
+    names(plot_aa(dat, facet = character())$facet$params$facets),
+    "model"
+  )
+  expect_error(
+    plot_aa(dplyr::filter(dat, model == "first"), facet = character()),
+    "facet"
+  )
+})
+
 test_that("plot_aa and helper line builders return expected outputs", {
   aa_dat <- tibble::tibble(
     label = "abundance",
@@ -307,7 +356,7 @@ test_that("heatmap contours group by all facet columns", {
   )
 
   for (case in cases) {
-    plot <- plot_heatmap(case$dat, facet = case$facet, show_contour = TRUE)
+    plot <- plot_heatmap(case$dat, facet = case$facet, contours = c(0.1, 0.5, 0.99))
     expect_no_warning(built <- ggplot2::ggplot_build(plot))
     contour_layer <- plot$layers[[2]]
     groups <- rlang::eval_tidy(contour_layer$mapping$group, contour_layer$data)

@@ -152,6 +152,11 @@ test_that("length blocks split at missing years and changed bin coverage", {
       dplyr::select(year, length_bins, estimate, block),
     curves |> dplyr::select(year, length_bins, estimate, block)
   )
+  built_heatmap <- ggplot2::ggplot_build(heatmap)
+  expect_setequal(built_heatmap$data[[1]]$y, c(10, 20, 30))
+  expect_length(heatmap$layers, 1L)
+  expect_equal(as.character(heatmap$labels$y), "Length (cm)")
+  expect_no_error(ggplot2::ggplotGrob(heatmap))
 })
 
 test_that("selectivity metadata detection preserves multiple indexing facets", {
@@ -283,4 +288,92 @@ test_that("partially supplied selectivity blocks are preserved", {
     dplyr::select(dat, dplyr::all_of(columns))
   )
   expect_equal(curves$group_var, curves$block)
+})
+
+make_selectivity_geom_data <- function(bin, models = "first") {
+  is_age <- bin == "age"
+  dat <- tidyr::expand_grid(
+    year = 2000:2002,
+    bin = if (is_age) 0:2 else c(10, 20, 30),
+    model = models
+  ) |>
+    dplyr::mutate(
+      label = if (is_age) "selectivity_age" else "selectivity_length",
+      module_name = if (is_age) "AGE_SELEX" else "LEN_SELEX",
+      unit = if (is_age) "years" else "cm",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = if (is_age) bin / 2 else (bin - 10) / 20
+    )
+  names(dat)[names(dat) == "bin"] <- bin
+  dat
+}
+
+test_that("selectivity heatmaps retain contours and separate facets and models", {
+  dat <- tidyr::crossing(
+    make_selectivity_geom_data("age", c("first", "second")),
+    area = c("A", "B")
+  )
+  plot <- plot_selectivity(
+    dat,
+    geom = "heatmap",
+    facet = "area",
+    contours = c(0.25, 0.75),
+    interactive = FALSE
+  )
+  built <- ggplot2::ggplot_build(plot)
+
+  expect_equal(nrow(built$data[[1]]), nrow(dat))
+  expect_setequal(built$data[[1]]$x, 2000:2002)
+  expect_setequal(built$data[[1]]$y, 0:2)
+  expect_setequal(built$data[[2]]$level, c(0.25, 0.75))
+  expect_equal(dplyr::n_distinct(built$data[[2]]$PANEL), 4L)
+  expect_equal(nrow(built$layout$layout), 4L)
+  expect_setequal(names(plot$facet$params$facets), c("area", "model"))
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("selectivity ridges use the available age or length bins", {
+  skip_if_not_installed("ggridges")
+
+  for (bin in c("age", "length_bins")) {
+    dat <- make_selectivity_geom_data(bin)
+    plot <- plot_selectivity(dat, geom = "ridge", interactive = FALSE)
+    built <- ggplot2::ggplot_build(plot)
+
+    expect_equal(nrow(built$data[[1]]), nrow(dat))
+    expect_setequal(built$data[[1]]$x, dat[[bin]])
+    expect_equal(sort(built$data[[1]]$height), sort(dat$estimate))
+    expect_equal(nrow(built$layout$layout), 1L)
+    expect_equal(as.character(plot$labels$x), if (bin == "age") "Age" else "Length (cm)")
+    expect_no_error(ggplot2::ggplotGrob(plot))
+  }
+})
+
+test_that("selectivity ridges use heatmap facets and separate models", {
+  skip_if_not_installed("ggridges")
+
+  dat <- make_selectivity_geom_data("age", c("first", "second"))
+  model_only <- plot_selectivity(dat, geom = "ridge", interactive = FALSE)
+  model_heatmap <- plot_selectivity(dat, geom = "heatmap", interactive = FALSE)
+  expect_setequal(ggplot2::ggplot_build(model_only)$layout$layout$model, c("first", "second"))
+  expect_setequal(ggplot2::ggplot_build(model_heatmap)$layout$layout$model, c("first", "second"))
+
+  dat <- tidyr::crossing(dat, area = c("A", "B"))
+  ridge <- plot_selectivity(dat, geom = "ridge", facet = "area", interactive = FALSE)
+  heatmap <- plot_selectivity(dat, geom = "heatmap", facet = "area", interactive = FALSE)
+  ridge_layout <- ggplot2::ggplot_build(ridge)$layout$layout
+  heatmap_layout <- ggplot2::ggplot_build(heatmap)$layout$layout
+
+  expect_setequal(names(ridge$facet$params$facets), c("area", "model"))
+  expect_equal(ridge_layout[, c("area", "model")], heatmap_layout[, c("area", "model")])
+  expect_equal(nrow(ridge_layout), 4L)
+  expect_no_error(ggplot2::ggplotGrob(ridge))
+
+  detected <- plot_selectivity(dat, geom = "ridge", interactive = FALSE)
+  expect_setequal(names(detected$facet$params$facets), c("area", "model"))
+  expect_equal(
+    ggplot2::ggplot_build(detected)$layout$layout[, c("area", "model")],
+    heatmap_layout[, c("area", "model")]
+  )
 })
