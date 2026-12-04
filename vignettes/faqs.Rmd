@@ -29,6 +29,10 @@ As stated in the [Accessibility vignette's "Your to-do list" section](https://nm
 
 **2. Write the final component of each figure’s alt text.**
 
+## How can I view all existing captions and alt text?
+
+Use the `gather_caps_alttext()` function to view all existing rda files' captions and alt text.
+
 ## How can I alter the captions and/or alt text?
 
 Directly edit the rda's caption or alt_text objects. To do so, assign a new value to the text you wish to change. For example:
