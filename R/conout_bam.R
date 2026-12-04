@@ -141,19 +141,25 @@ conout_bam <- function(
                 if ("age" %in% colnames(df2)) {
                   if (all(is.na(df2$age))) {
                     df2 <- df2 |>
-                      dplyr::mutate(age = age_a,
-                                    age_n = NA)
+                      dplyr::mutate(
+                        age = age_a,
+                        age_n = NA
+                      )
                   }
                   # check if age column values are equal to age_a
                   if (all(df2$age == df2$age_a, na.rm = TRUE)) {
                     df2 <- df2 |>
-                      dplyr::mutate(age = age_a,
-                                    age_n = NA)
+                      dplyr::mutate(
+                        age = age_a,
+                        age_n = NA
+                      )
                   }
                 } else {
                   df2 <- df2 |>
-                    dplyr::mutate(age = age_a,
-                                  age_a = NA)
+                    dplyr::mutate(
+                      age = age_a,
+                      age_a = NA
+                    )
                 }
                 if (all(is.na(df2$age_a))) df2 <- dplyr::select(df2, -age_a)
               }

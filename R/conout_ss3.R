@@ -995,7 +995,7 @@ conout_ss3 <- function(
             # ID dimensions and assign
             df1 <- as.data.frame.table(extract, responseName = "value", stringsAsFactors = FALSE)
             colnames(df1)[1:3] <- c("len_bins", "age", "slice_label")
-            
+
             # Dynamically extract all "Key: Value" pairs and pivot
             df2 <- df1 |>
               # Match every 'Word: Number' pair (supporting decimals and negative numbers)
@@ -1021,7 +1021,7 @@ conout_ss3 <- function(
             # I believe this is the only ones
             rename_map <- c(
               season = "seas",
-              subseason = "sub_seas" ,
+              subseason = "sub_seas",
               estimate = "value"
               # gp = "growth_pattern"
             )
@@ -1029,7 +1029,8 @@ conout_ss3 <- function(
               dplyr::rename(dplyr::any_of(rename_map)) |>
               dplyr::mutate(
                 module_name = parm_sel,
-                label = "age_to_length_conversion")
+                label = "age_to_length_conversion"
+              )
             df3[setdiff(tolower(names(out_new)), tolower(names(df3)))] <- NA
             # Add to out list
             out_list[[parm_sel]] <- df3

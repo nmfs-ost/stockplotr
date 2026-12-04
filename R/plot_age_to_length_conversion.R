@@ -2,7 +2,7 @@
 #'
 #' Creates a density plot of age-to-length conversion, either fixed input or
 #' realized growth-derived output.
-#' 
+#'
 #' @inheritParams plot_spawning_biomass
 #' @param ... Arguments called from \link[ggridges]{geom_density_ridges}
 #' @examples
@@ -45,17 +45,17 @@ plot_age_to_length_conversion <- function(
     dat = prepared_data,
     facet = facet
   )
- 
+
   plot_data <- processing[[1]]
   group <- processing[[2]]
   if (!is.null(processing[[3]])) facet <- processing[[3]]
-  if(group %in% c("age", "length_bins")){
+  if (group %in% c("age", "length_bins")) {
     group <- NULL
   } else {
     facet <- c(facet, group)
     group <- NULL
   }
-  if(any(facet %in% c("age", "length_bins"))) {
+  if (any(facet %in% c("age", "length_bins"))) {
     facet <- facet[-grep("age|length_bins", facet)]
   }
   # Override grouping variable when there is only NA's
@@ -73,20 +73,19 @@ plot_age_to_length_conversion <- function(
     # add check in case facet is returned as character(0)
     facet = if (length(facet) > 0) facet else NULL,
     ...
-  ) + 
-  theme_noaa()
- 
+  ) +
+    theme_noaa()
 
- ### Make RDA ----
+
+  ### Make RDA ----
   if (make_rda) {
-
     plot_data <- plot_data |>
       dplyr::mutate(
         age = as.numeric(age),
         length_bins = as.numeric(length_bins)
       )
 
-    #add any additional key quantities or processing needed before creating the RDA
+    # add any additional key quantities or processing needed before creating the RDA
     age.length.group <- glue::glue_collapse(facet, sep = ", ", last = " and ")
     length.units <- unit_label
     age.length.age.min <- min(plot_data[["age"]], na.rm = TRUE)
@@ -219,12 +218,12 @@ plot_age_to_length_conversion <- function(
       dat = plot_data,
       dir = figures_dir
     )
-  } #end make_rda
-  
+  } # end make_rda
+
   if (exists("selected_module")) {
     rm(selected_module, envir = .GlobalEnv)
   }
-  
+
   # Output final plot
   plt
 }
