@@ -368,6 +368,102 @@ update this in the future, but we prioritized the converter to contain
 information for plotting.</p>
 </div>
 <div class="section level2">
+<h2 id="standard-naming-in-functions">Standard naming in Functions<a class="anchor" aria-label="anchor" href="#standard-naming-in-functions"></a>
+</h2>
+<p>The following is a list of standard naming conventions used in the
+functions within the {stockplotr} package. These names correspond to the
+labels being searched for in the standard data format that each plotting
+function expects from the converted output data frame. Many of these
+strings are regular expressions meaning if they begin with “^”, they are
+searching for the start of the string. If they end with “<span class="math inline">$", they are searching for the end of the string. If
+the string starts with "^" and ends with "$</span>”, it is searching for
+an exact match of the entire string. For exact names, please refer to
+any of the example output “label” columns found in the package
+(vermilion_snapper, ss3_simple, or cod).</p>
+<ul>
+<li>
+<code><a href="../reference/plot_abundance_at_age.html">plot_abundance_at_age()</a></code> : “abundance”</li>
+<li>
+<code><a href="../reference/plot_age_to_length_conversion.html">plot_age_to_length_conversion()</a></code> :
+“age_to_length_conversion”</li>
+<li>
+<code><a href="../reference/plot_biomass_at_age.html">plot_biomass_at_age()</a></code> : “biomass”</li>
+<li>
+<code><a href="../reference/plot_biomass.html">plot_biomass()</a></code> :
+“biomass_biomass_unfished|biomass_ratio”, “^biomass$” – depends on
+wanting relative values</li>
+<li>
+<code><a href="../reference/plot_catch_at_age.html">plot_catch_at_age()</a></code> : “catch|landings” (whatever
+variation of this is available – typically only one because we are
+looking at only catch with age)</li>
+<li>
+<code>plot_composition()</code>/<code>plot_composition_diagnostics()</code>
+: [1] “length_composition_observed”<br>
+[2] “length_composition_predicted”<br>
+[3] “length_composition_pearson_residual” [4]
+“length_composition_sample_size”<br>
+[5] “age_composition_observed”<br>
+[6] “age_composition_predicted”<br>
+[7] “age_composition_pearson_residual”<br>
+[8] “age_composition_sample_size”</li>
+<li>
+<code><a href="../reference/plot_data_availability.html">plot_data_availability()</a></code> : see function
+data_availability in the file plot_data_availability.R</li>
+<li>
+<code><a href="../reference/plot_discard.html">plot_discard()</a></code> : “^discard” – fits are
+^discard_(observed|predicted)$”</li>
+<li>
+<code><a href="../reference/plot_fishing_mortality.html">plot_fishing_mortality()</a></code> : “^fishing_mortality$”</li>
+<li>
+<code><a href="../reference/plot_index.html">plot_index()</a></code> : “^index_(observed|predicted)$”</li>
+<li>
+<code><a href="../reference/plot_joint_residuals.html">plot_joint_residuals()</a></code> :
+“^index_(observed|predicted)$”</li>
+<li>
+<code><a href="../reference/plot_landings.html">plot_landings()</a></code> : “catch”, “catch_predicted”,
+“landings_observed”, “landings_observed_weight”,
+“landings_observed_numbers”, “catch_predicted”, “landings”</li>
+<li>
+<code><a href="../reference/plot_natural_mortality.html">plot_natural_mortality()</a></code> : “natural_mortality”</li>
+<li>
+<code><a href="../reference/plot_recruitment_deviations.html">plot_recruitment_deviations()</a></code> :
+“recruitment_deviations”</li>
+<li>
+<code><a href="../reference/plot_recruitment.html">plot_recruitment()</a></code> : “recruitment$”,
+“predicted_recruitment”, “expected_recruitment”</li>
+<li>
+<code><a href="../reference/plot_retrospective.html">plot_retrospective()</a></code> : Inherits naming from
+plot_biomass(), plot_spawning_biomass(), plot_fishing_mortality(),
+plot_recruitment(), or plot_spr()</li>
+<li>
+<code><a href="../reference/plot_runs_test.html">plot_runs_test()</a></code> : “^index_(observed|predicted)$”</li>
+<li>
+<code><a href="../reference/plot_selectivity.html">plot_selectivity()</a></code> : “selectivity”</li>
+<li>
+<code><a href="../reference/plot_spawning_biomass.html">plot_spawning_biomass()</a></code>:
+“spawning_biomass_spawning_biomass_{ref_line}”,
+“spawning_biomass_ratio”, “^spawning_biomass$”</li>
+<li>
+<code><a href="../reference/plot_spr.html">plot_spr()</a></code>: “spr”</li>
+<li>
+<code><a href="../reference/plot_stock_recruitment.html">plot_stock_recruitment()</a></code>: “recruitment”</li>
+<li>
+<code><a href="../reference/table_biomass_abundance_catch.html">table_biomass_abundance_catch()</a></code>: “^biomass$”,
+“^abundance”, “catch$”, “landings_observed”</li>
+<li>
+<code><a href="../reference/table_index.html">table_index()</a></code>: “index_observed”, “index_predicted”</li>
+<li>
+<code><a href="../reference/table_landings.html">table_landings()</a></code>: “landings_observed”,
+“landings_observed_weight”, “landings_observed_numbers”,
+“catch_predicted”, “catch”</li>
+<li>
+<code><a href="../reference/table_projections.html">table_projections()</a></code>: “^catch$”, “^landings_weight$”,
+“^spawning_biomass$”, “^fishing_mortality$”</li>
+<li>
+<code><a href="../reference/table_total_catch.html">table_total_catch()</a></code>: “^catch”</li>
+</ul>
+</div>
+<div class="section level2">
 <h2 id="helpful-functions-to-manipulate-data">Helpful Functions to Manipulate Data<a class="anchor" aria-label="anchor" href="#helpful-functions-to-manipulate-data"></a>
 </h2>
 <p>The following functions were used in the <a href="https://github.com/nmfs-ost/stockplotr/blob/main/R/convert_output.R" class="external-link"><code>convert_output()</code></a>
