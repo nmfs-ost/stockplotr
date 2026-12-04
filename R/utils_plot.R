@@ -231,16 +231,7 @@ plot_timeseries <- function(
 
   # Check if facet(s) are desired
   if (!is.null(facet) & length(facet) > 0) {
-    facet <- paste("~", paste(facet, collapse = " + "))
-    facet_formula <- stats::reformulate(facet)
-
-    final <- final + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
-      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
-      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
-
-      # Combine into "Variable: Value" format
-      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
-    })
+    final <- final + facet_wrap_indexed(facet, normalize = FALSE)
   }
   final
 }
@@ -433,20 +424,37 @@ plot_aa <- function(
   # Facet plot if groups are present
   if (!is.null(facet)) {
     if (length(unique(dat$model)) > 1) facet <- c(facet, "model")
-    # Replace spaces with underscores
+    if (length(facet) == 0) {
+      cli::cli_abort("{.arg facet} must be NULL or contain at least one facet variable.")
+    }
     facet <- gsub(" ", "_", facet)
-    # If facet is a vector, paste together with +
-    facet <- paste("~ ", paste(facet, collapse = " + "))
-    facet_formula <- stats::reformulate(facet)
-    # facet_formula <- stats::reformulate(facet)
-    plot <- plot + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
-      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
-      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
-      # Combine into "Variable: Value" format
-      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
-    })
+    plot <- plot + facet_wrap_indexed(facet, normalize = FALSE)
   }
   plot
+}
+
+#' Create wrapped facets for indexing variables
+#'
+#' Facet labels combine each variable's title-cased name and value.
+#'
+#' @param facet Character vector of facet variables or expressions, or NULL for
+#'   no facets.
+#' @param scales String. Scale behavior passed to [ggplot2::facet_wrap()].
+#'   Default: "fixed".
+#' @param normalize Logical. If TRUE, replace spaces with underscores and
+#'   remove duplicate facet entries. Default: TRUE.
+#'
+#' @returns A ggplot2 facet object, or NULL if `facet` is empty.
+#' @noRd
+facet_wrap_indexed <- function(facet, scales = "fixed", normalize = TRUE) {
+  if (length(facet) == 0) return(NULL)
+
+  if (normalize) facet <- unique(gsub(" ", "_", facet))
+  facet_formula <- stats::reformulate(paste("~ ", paste(facet, collapse = " + ")))
+  ggplot2::facet_wrap(facet_formula, scales = scales, labeller = function(labels) {
+    names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
+    lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
+  })
 }
 
 #' Create heatmap plot
@@ -564,21 +572,7 @@ plot_heatmap <- function(
     )
   }
 
-  # Facet plot if groups are present
-  if (length(facet) > 0) {
-    # If facet is a vector, paste together with +
-    facet <- paste("~ ", paste(facet, collapse = " + "))
-    facet_formula <- stats::reformulate(facet)
-    # facet_formula <- stats::reformulate(facet)
-    plot <- plot + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
-      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
-      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
-      # Combine into "Variable: Value" format
-      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
-    })
-  }
-
-  plot
+  plot + facet_wrap_indexed(facet)
 }
 
 #------------------------------------------------------------------------------

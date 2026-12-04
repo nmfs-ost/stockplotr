@@ -166,6 +166,9 @@ plot_selectivity <- function(
     unique(c(group, facet, groups, processed_data[[3]])),
     c("none", "year", "age", "length_bins", "block")
   )
+  if (geom %in% c("heatmap", "ridge") && dplyr::n_distinct(prepared_data$model) > 1L) {
+    facets <- unique(c(facets, "model"))
+  }
 
   # Detection may discard blocks internally; preserve their original grouping.
   if (dplyr::n_distinct(prepared_data$block) > 1L ||
@@ -237,7 +240,14 @@ plot_selectivity <- function(
         alpha=0.5,
         stat="identity"
       )+
-      ggplot2::facet_grid(sex~fleet, scales="free_y")+
+      ggplot2::labs(
+        x = ifelse(type == "length",
+          glue::glue("Length ({unit_label})"),
+          "Age"
+        ),
+        y = "Block"
+      )+
+      facet_wrap_indexed(facets)+
       theme_noaa()
 
   }
