@@ -231,7 +231,7 @@ plot_selectivity <- function(
 
   }else if(geom=="ridge"){
 
-    ggplot2::ggplot(prepared_data)+
+    final <- ggplot2::ggplot(prepared_data)+
       ggridges::geom_density_ridges(
         ggplot2::aes(
           x = age,
@@ -247,9 +247,6 @@ plot_selectivity <- function(
       theme_noaa()
 
   }
-
-  final
-
 
   # Make RDA
   if (make_rda) {
@@ -326,9 +323,3 @@ plot_selectivity <- function(
 
   final
 }
-
-# dat1 <- convert_output(
-#   r4ss::SS_output(fs::path(getwd(), "tests", "testthat", "fixtures", "ss3_models", "models", "growth_timevary"))
-# )
-  
-# plot_selectivity(dat1, geom="heatmap", facet="fleet", show_contour = TRUE)
