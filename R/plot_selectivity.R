@@ -189,10 +189,7 @@ plot_selectivity <- function(
   if(geom=="line"){
     final <- plot_timeseries(
       dat = prepared_data, # |> dplyr::filter(year == max(prepared_data$year, na.rm = TRUE)),
-      x = ifelse(type == "length",
-        "length_bins",
-        "age"
-      ),
+      x = bin,
       y = "estimate",
       geom = "line",
       xlab = ifelse(type == "length",
@@ -209,10 +206,7 @@ plot_selectivity <- function(
 
     final <- plot_heatmap(
       dat = prepared_data,
-      y = ifelse(type == "length",
-        "length_bins",
-        "age"
-      ),
+      y = bin,
       x = "year",
       z = "estimate",
       xlab = "Year",
@@ -234,11 +228,11 @@ plot_selectivity <- function(
     final <- ggplot2::ggplot(prepared_data)+
       ggridges::geom_density_ridges(
         ggplot2::aes(
-          x = age,
-          y = as.factor(year),
+          x = .data[[bin]],
+          y = as.factor(.data[["block"]]),
           height = estimate,
-          fill=block,
-          color=block
+          fill=.data[["block"]],
+          color=.data[["block"]]
         ),
         alpha=0.5,
         stat="identity"
