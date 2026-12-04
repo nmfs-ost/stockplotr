@@ -382,10 +382,10 @@ conout_rceattle <- function(
           module_name = module_name,
           len_bins = as.numeric(stringr::str_remove(len_bins, "length_"))
         )
-      
+
       df_alk[setdiff(tolower(names(out_new)), tolower(names(df_alk)))] <- NA
       data_list_list[[module_name]] <- df_alk
-      
+
       # final df for data_list module
       # rbind() rather than bind_rows(): every frame has already been padded
       # to the standard column set above, so rbind() succeeds and keeps the

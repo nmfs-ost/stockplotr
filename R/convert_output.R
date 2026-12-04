@@ -9,8 +9,8 @@
 #' appended together.
 #'
 #' `names(files)` will be used as the name of the model in the output.
-#' 
-#' @param file `r lifecycle::badge('deprecated')` 
+#'
+#' @param file `r lifecycle::badge('deprecated')`
 #' This argument was deprecated in favor of the `files` argument in order
 #' to clarify that multiple files can be processed simultaneously.
 #'
@@ -21,8 +21,8 @@
 #' Options: "ss3", "bam", "fims", "rceattle"
 #'
 #' Should match length of `files` if >1 model.
-#' 
-#' @param model `r lifecycle::badge('deprecated')` 
+#'
+#' @param model `r lifecycle::badge('deprecated')`
 #' This argument was deprecated in favor of the `models` argument in order
 #' to clarify that multiple models can be processed simultaneously.
 #'
@@ -99,26 +99,26 @@ convert_output <- function(
   # check for used deprecated arguments
   if (lifecycle::is_present(file)) {
     lifecycle::deprecate_warn(
-      when = "0.16.0", 
-      what = "convert_output(file)", 
+      when = "0.16.0",
+      what = "convert_output(file)",
       details = "Please use `files` instead of `file`"
     )
-    
+
     files <- file
   }
   if (lifecycle::is_present(model)) {
     lifecycle::deprecate_warn(
-      when = "0.16.0", 
-      what = "convert_output(model)", 
+      when = "0.16.0",
+      what = "convert_output(model)",
       details = "Please use `models` instead of `model`"
     )
-    
+
     models <- model
   }
   # Is user inputs a single model file and doesn't wrap it as a list object
   # First check handles WHAM and Rceattle models, second check handles single model input,
   # final check handles FIMS models
-  if(any(grepl("Data_File|data_list|info|TMBfilename", names(files))) || is.character(files) || is.data.frame(files)){
+  if (any(grepl("Data_File|data_list|info|TMBfilename", names(files))) || is.character(files) || is.data.frame(files)) {
     cli::cli_alert("`files` is a single model. Converting to list object.")
     files <- list(files)
     names(files) <- "model_1"
@@ -234,8 +234,7 @@ convert_output <- function(
     }
     if (is.character(file)) {
       if (is.null(models) || is.na(models[i])) {
-        model <- switch(
-          stringr::str_extract(file, "\\.([^.]+)$"),
+        model <- switch(stringr::str_extract(file, "\\.([^.]+)$"),
           ".sso" = {
             cli::cli_alert_info("Processing Stock Synthesis output file...")
             "ss3"
@@ -257,9 +256,8 @@ convert_output <- function(
       } else {
         model <- models[i]
       }
-    } else if (is.null(models) || is.na(models[i])){
-      model <- switch(
-        class(file)[1],
+    } else if (is.null(models) || is.na(models[i])) {
+      model <- switch(class(file)[1],
         "FIMSFit" = {
           cli::cli_alert_info("Processing FIMS output file...")
           "fims"
@@ -286,7 +284,7 @@ convert_output <- function(
         },
         cli::cli_abort("Unknown file type. Please indicate model.")
       )
-    } else{
+    } else {
       model <- models[i]
     }
 

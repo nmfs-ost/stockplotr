@@ -1379,13 +1379,13 @@ plot_density <- function(
   plot <- ggplot2::ggplot()
 
   # Add geom
-  plot <- plot + 
+  plot <- plot +
     ggridges::geom_density_ridges(
-       data = dat,
+      data = dat,
       ggplot2::aes(
         x = as.integer(.data[[x]]),
         y = as.integer(.data[[y]]),
-        weight = .data[["estimate"]], 
+        weight = .data[["estimate"]],
         group = .data[[y]],
         color = .data[["model"]],
         fill = .data[["model"]]
@@ -1396,16 +1396,16 @@ plot_density <- function(
       alpha = 0.8,
       ...
     ) +
-    ggplot2::coord_flip() 
-    
+    ggplot2::coord_flip()
+
   # Add labels to axis and legend
-    final <- plot + ggplot2::labs(
-      x = xlab,
-      y = ylab,
-      color = "Model",
-      fill = "Model"
-    )
-    
+  final <- plot + ggplot2::labs(
+    x = xlab,
+    y = ylab,
+    color = "Model",
+    fill = "Model"
+  )
+
   # Remove legend if no group is selected
   if (length(unique(dat$model)) == 1) {
     final <- final + ggplot2::theme(legend.position = "none")
