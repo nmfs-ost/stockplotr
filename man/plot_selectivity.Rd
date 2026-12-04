@@ -101,6 +101,9 @@ missing values) is preserved without automatic blocking or year collapsing.
 Blocks are detected before calling \code{\link[=process_data]{process_data()}} with \code{group = "block"}
 for automatic grouping and facet detection. Its grouping metadata is used,
 but the locally blocked rows are retained to preserve distinct time blocks.
+Heatmaps and ridge plots use wrapped facets for requested and detected
+indexing variables and separate panels for multiple models. Ridge plots
+display selectivity against age or length for each year.
 }
 \examples{
 plot_selectivity(

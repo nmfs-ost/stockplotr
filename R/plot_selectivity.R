@@ -30,6 +30,9 @@
 #' Blocks are detected before calling [process_data()] with `group = "block"`
 #' for automatic grouping and facet detection. Its grouping metadata is used,
 #' but the locally blocked rows are retained to preserve distinct time blocks.
+#' Heatmaps and ridge plots use wrapped facets for requested and detected
+#' indexing variables and separate panels for multiple models. Ridge plots
+#' display selectivity against age or length for each year.
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'
