@@ -25,7 +25,7 @@
 #' 
 #' @details
 #' `r lifecycle::badge("deprecated")` Automatic export of `captions_alt_text.csv`
-#' is deprecated and will be removed in a future release. Add captions and alt text
+#' is being deprecated and will be removed in a future release. Add captions and alt text
 #' directly to your `asar` figures and tables docs' code chunks instead. Inspect
 #' captions and alt text in .rda files with `stockplotr::gather_rda_text()`.
 #' 
