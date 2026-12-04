@@ -22,6 +22,13 @@
 #' Default: file.path(getwd(), "captions_alt_text.csv")
 #'
 #' @export
+#' 
+#' @details
+#' `r lifecycle::badge("deprecated")` Automatic export of `captions_alt_text.csv`
+#' is deprecated and will be removed in a future release. Add captions and alt text
+#' directly to your `asar` figures and tables docs' code chunks instead. Inspect
+#' captions and alt text in .rda files with `stockplotr::gather_rda_text()`.
+#' 
 #'
 #' @examples \dontrun{
 #' add_caption_alt_text(
@@ -37,6 +44,13 @@ add_caption_alt_text <- function(topic_label,
                                  caption,
                                  alt_text = "",
                                  dir = file.path(getwd(), "captions_alt_text.csv")) {
+  
+  lifecycle::deprecate_warn(
+    when = "0.17.0",
+    what = I("Automatic captions_alt_text.csv export"),
+    details = "Exporting the captions_alt_text.csv file is deprecated because `asar` now reads captions and alt text directly from .rda files (following Quarto v1.9 and the deprecation of `asar::add_alttext()`). This csv duplicates data already stored in the .rda files and will be removed in a future release. Add captions and alt text directly to your `asar` figures and tables docs' code chunks instead. Inspect captions and alt text in .rda files with `stockplotr::gather_rda_text()`."
+  )
+  
   captions_alt_text <- utils::read.csv(dir)
 
   if (fig_or_table == tolower("figure") & alt_text == "") {
