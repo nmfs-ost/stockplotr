@@ -449,7 +449,54 @@ plot_aa <- function(
   plot
 }
 
-
+#' Create heatmap plot
+#' 
+#' @param dat Data frame. Filtered data frame from standard output file(s) preformatted for
+#'  the target label from \link[stockplotr]{filter_data}
+#' @param x String. Column name of data used to plot on the x-axis
+#'
+#' Default: "year"
+#' @param y String. Column name of data used to plot on the y-axis
+#'
+#' Default: "age"
+#' @param z String. Column name of data used to determine the fill color of the heatmap.
+#'
+#' Default: "estimate"
+#' @param xlab String. X-axis label
+#'
+#' Default: "Year"
+#' @param ylab String. Y-axis label. If NULL, it will be set to the name
+#'  of `y`.
+#'
+#' Default: NULL
+#' @param facet Character vector. Column name or names used for faceting
+#' (e.g. "year", "area", etc.)
+#'
+#' Default: NULL
+#' @param contours Numeric. Vector of contour levels to plot on the heatmap.
+#' If NULL, no contour lines are plotted.
+#'
+#' Default: NULL
+#' 
+#' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
+#'
+#'
+#' @returns Create a heatmap plot for a stock assessment report.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' plot_heatmap(dat,
+#'   x = "year",
+#'   y = "ageg",
+#'   z = "estimate",
+#'   xlab = "Year",
+#'   ylab = "Age",
+#'   facet = "fleet",
+#'   contours = c(0.1, 0.5, 0.99)
+#' )
+#' }
 plot_heatmap <- function(
   dat,
   x = "year",

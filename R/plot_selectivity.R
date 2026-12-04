@@ -1,6 +1,16 @@
 #' Plot selectivity
 #'
 #' @inheritParams plot_spawning_biomass
+#' 
+#' @param geom String. Type of plot to generate. 
+#' Options are "line", "heatmap", or "ridge".
+#' Default: "line"
+#' 
+#' @param contours Numeric. Vector of contour level to plot on heatmap geom.
+#' If NULL, no contour lines are plotted. Only valid when `geom="heatmap"`
+#' 
+#' Default: NULL
+#' 
 #' @param unit_label units for length-based selectivity.
 #'
 #' Default: NULL
@@ -36,6 +46,7 @@
 #'   dat = stockplotr::example_data,
 #'   module = "LEN_SELEX",
 #'   unit_label = "cm",
+#'   contours = c(0.1, 0.5, 0.99),
 #'   make_rda = FALSE
 #' )
 plot_selectivity <- function(

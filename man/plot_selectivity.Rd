@@ -6,6 +6,8 @@
 \usage{
 plot_selectivity(
   dat,
+  geom = "line",
+  contours = NULL,
   unit_label = NULL,
   group = NULL,
   facet = NULL,
@@ -23,6 +25,15 @@ returned from \link[stockplotr]{convert_output}.
 
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
+
+\item{geom}{String. Type of plot to generate.
+Options are "line", "heatmap", or "ridge".
+Default: "line"}
+
+\item{contours}{Numeric. Vector of contour level to plot on heatmap geom.
+If NULL, no contour lines are plotted. Only valid when \code{geom="heatmap"}
+
+Default: NULL}
 
 \item{unit_label}{units for length-based selectivity.
 
@@ -102,6 +113,7 @@ plot_selectivity(
   dat = stockplotr::example_data,
   module = "LEN_SELEX",
   unit_label = "cm",
+  contours = c(0.1, 0.5, 0.99),
   make_rda = FALSE
 )
 }
