@@ -322,8 +322,14 @@ plot_retrospective_squid <- function(
 
   if (is.null(end_years)) end_years <- rep(0, n_models)
   if (length(end_years) != n_models && n_models > 1) {
-    cli::cli_alert_info("Different number of end_years and available models.")
-    end_years <- c(end_years, rep(0, n_models - length(end_years)))
+    cli::cli_alert_info("Different number of end_years ({length(end_years)}) and available models ({n_models}).")
+    if(length(end_years) < n_models) {
+      cli::cli_alert_info("Padding `end_years` with zeros to match number of models.")
+      end_years <- c(end_years, rep(0, n_models - length(end_years)))
+    }else{
+      cli::cli_alert_info("Truncating `end_years` to match number of models.")
+      end_years <- end_years[1:n_models]
+    }
   }
 
   # Convert end_years to negatives for math
@@ -337,7 +343,7 @@ plot_retrospective_squid <- function(
   }
 
   if (is.null(names(end_years))) {
-    cli::cli_alert("`end_years` provided without names. names automatically applied.")
+    cli::cli_alert("`end_years` provided without names. Names will be automatically extracted and applied.")
     names(end_years) <- dat$model |> unique()
   }
 
@@ -443,7 +449,7 @@ plot_retrospective_squid <- function(
         scale_amount = scale_amount
       )
 
-      cli::cli_alert_danger("No captions, alt-text, or key quantities were stored at this time.")
+      cli::cli_alert_danger("No captions, alt text, or key quantities were stored at this time.")
     }
 
     if (exists("selected_module")) {
