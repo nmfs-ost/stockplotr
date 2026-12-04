@@ -238,21 +238,22 @@ plot_retrospective <- function(
 #'
 #' @inheritParams plot_spawning_biomass
 #'
-#' @param end_years Integer. vector of what year, relative to the maximum
+#' @param end_years Integer. Vector of what year, relative to the maximum
 #' year present in `dat`, should be treated as the final year for each
-#' model. Should be <= 0.
+#' model. This is equivalent to the number of years of data peeled away for
+#' each model.
 #'
 #' Default: 0
 #' 
-#' @param cohort_years Integer. vector of cohort years (year in which recruitment
+#' @param cohort_years Integer. Vector of cohort years (year in which recruitment
 #' occurred), to plot. May include forecast years. May be of different length than
 #' `end_years`.
 #' 
 #' Default: NULL (most recent `length(end_years)` cohorts)
 #'
-#' @param relative Logical. Whether to plot traditional squid plot, or to plot
-#' recruitment deviations relative to the value for which the most data is 
-#' available. This create a "funnel" plot.
+#' @param relative Logical. TRUE/FALSE; Whether to plot traditional squid plot, 
+#' or to plot recruitment deviations relative to the value for which the most 
+#' data is available. This creates a "funnel" plot.
 #' 
 #' Default: FALSE
 #'
