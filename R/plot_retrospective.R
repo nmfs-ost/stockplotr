@@ -316,6 +316,8 @@ plot_retrospective_squid <- function(
   ...
 ) {
 
+  check_data(dat)
+
   n_models <- length(unique(dat$model))
 
   if (is.null(end_years)) end_years <- rep(0, n_models)
@@ -338,15 +340,13 @@ plot_retrospective_squid <- function(
     cli::cli_alert("`end_years` provided without names. names automatically applied.")
     names(end_years) <- dat$model |> unique()
   }
-  
-  check_data(dat)
 
   prepared_data <- filter_data(
     dat,
     label_name="recruitment_deviations",
     module = module,
     model = names(end_years),
-    era = NULL,
+    era = era,
     interactive = interactive,
     geom = "line",
     group = group,
@@ -410,15 +410,14 @@ plot_retrospective_squid <- function(
     ggplot2::geom_point(
       ggplot2::aes(x=cohort_age, y=estimate, color=cohort_year), 
       size=2
-    )+
+    )+ 
+    ggplot2::geom_hline(yintercept=0.0, linetype="solid", color="gray")+
     ggrepel::geom_text_repel(
       ggplot2::aes(x=cohort_age, y=estimate, label=cohort_label, color=cohort_year),
       nudge_x=ifelse(squid_dat$cohort_label == "", 0, if (relative) -0.25 else 0.25),
       direction="y", hjust=if (relative) 1 else 0, point.padding=0.25, box.padding=0.3,
       max.overlaps=Inf, show.legend=FALSE, seed=1
     )+
-    ggplot2::geom_hline(yintercept=0.0, linetype="solid", color="gray")+
-    # geom_hline(yintercept=c(-2, 2), linetype="dashed")+
     ggplot2::scale_x_discrete(expand=ggplot2::expansion(add=if (relative) c(1.5, 0.6) else c(0.6, 1.5)))+
     ggplot2::scale_y_continuous(
       limits=c(
