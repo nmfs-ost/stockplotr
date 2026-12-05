@@ -4,11 +4,23 @@
 \alias{process_data}
 \title{Processing for figures}
 \usage{
-process_data(dat, group = NULL, facet = NULL, lbs = FALSE)
+process_data(
+  dat,
+  value_column = "estimate",
+  group = NULL,
+  facet = NULL,
+  lbs = FALSE
+)
 }
 \arguments{
 \item{dat}{Data frame. Pre-filtered data from \link[stockplotr]{filter_data} following a
 long format data.}
+
+\item{value_column}{String. The name of the column containing the values
+to be processed. For most data, this will be "estimate", but is "likelihood"
+for likelihood data,
+
+Default: "estimate"}
 
 \item{group}{String. Indexing variable of the data.
 To remove any groups and summarize data across all factors, set
