@@ -43,7 +43,8 @@ conout_fims <- function(file, out_new) {
   col <- function(name) {
     if (name %in% names(dat)) dat[[name]] else rep(NA, nrow(dat))
   }
-  year <- suppressWarnings(as.numeric(col("year")))
+  year_col <- if ("year" %in% names(dat)) "year" else "year_i"
+  year <- suppressWarnings(as.numeric(col(year_col)))
   observed <- suppressWarnings(as.numeric(col("observed")))
   observed[observed %in% -999] <- NA
   # The last year of data; later years are after the model ends

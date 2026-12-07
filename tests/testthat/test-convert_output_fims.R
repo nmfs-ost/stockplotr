@@ -100,6 +100,13 @@ test_that("FIMS estimates are relabeled and get years and eras", {
   expect_false(any(c("expected_recruitment", "log_devs") %in% out$label))
 })
 
+test_that("FIMS year is used when both year columns are present", {
+  est <- fims_estimates()
+  est$year <- est$year_i + 2000
+  out <- convert_fims(est)
+  expect_equal(out$year[out$label == "index_observed"], 2001:2030)
+})
+
 test_that("FIMS output is read from an rds file", {
   path <- tempfile(fileext = ".rds")
   saveRDS(fims_estimates(), path)
