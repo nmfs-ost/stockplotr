@@ -21,12 +21,13 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
-#' Consecutive calendar years with exactly matching estimates at every age or
-#' length are plotted once per model and indexing combination. The `block`
-#' column labels each run by its year or year range. Missing years or changes
-#' in the available ages or lengths start a new block.
-#' If any block assignments are supplied, the entire block column (including
-#' missing values) is preserved without automatic blocking or year collapsing.
+#' Adjacent available years with exactly matching estimates at every age or
+#' length are plotted once per model and indexing combination in line and ridge
+#' plots, even when supplied block labels differ. Merged runs use their observed
+#' year ranges as the block label, with gaps shown separately; a supplied label
+#' is retained for an unambiguous run with one label. Changes in bin coverage
+#' or estimates start a new run. The first year's data, including uncertainty,
+#' represents each run. Heatmaps retain every available year.
 #' Line and ridge plots show separate legend entries for each fleet and block
 #' when fleet is available. Entries are grouped by fleet and use the same color
 #' for the same block across fleets and models.
@@ -34,8 +35,7 @@
 #' for automatic grouping and facet detection. Its grouping metadata is used,
 #' but the locally blocked rows are retained to preserve distinct time blocks.
 #' Heatmaps and ridge plots use wrapped facets for requested and detected
-#' indexing variables and separate panels for multiple models. Ridge plots
-#' display selectivity against age or length for each year.
+#' indexing variables and separate panels for multiple models.
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'
@@ -95,9 +95,7 @@ plot_selectivity <- function(
       dplyr::filter(label == unique(label)[1])
   }
 
-  # Calculate selectivity blocks based on consecutive years of identcal
-  # selectivity-at-bin estimates across grouping variables (sex, fleet, growt, etc.)
-  # Written with the help of Copilot.
+  # Calculate selectivity blocks from matching curves in adjacent available years.
   type <- if ("length_bins" %in% names(prepared_data) &&
     any(!is.na(prepared_data$length_bins))) "length" else "age"
   
@@ -123,38 +121,80 @@ plot_selectivity <- function(
  
   selectivity_years <- range(prepared_data$year)
 
-  if (!"block" %in% names(prepared_data) || all(is.na(prepared_data$block))) {
-    year_blocks <- prepared_data |>
-      dplyr::summarise(
-        curve = list(dplyr::pick(dplyr::all_of(c(bin, "estimate")))),
-        .by = dplyr::all_of(c(block_groups, "year"))
-      ) |>
-      dplyr::group_by(dplyr::across(dplyr::all_of(block_groups))) |>
-      dplyr::arrange(year, .by_group = TRUE) |>
-      dplyr::mutate(
-        block = dplyr::consecutive_id(curve),
-        block = cumsum(
-          block != dplyr::lag(block, default = 0L) |
-            year != dplyr::lag(year, default = dplyr::first(year) - 1) + 1
-        )
-      ) |>
-      dplyr::group_by(dplyr::across(dplyr::all_of(c(block_groups, "block")))) |>
-      dplyr::mutate(
-        block = if (min(year) == max(year)) {
-          as.character(min(year))
-        } else {
-          paste(min(year), max(year), sep = "-")
-        }
-      ) |>
-      dplyr::ungroup() |>
-      dplyr::select(-curve)
+  supplied_blocks <- "block" %in% names(prepared_data) && any(!is.na(prepared_data$block))
+  if (!"block" %in% names(prepared_data)) prepared_data$block <- NA_character_
+  prepared_data$block <- as.character(prepared_data$block)
+  internal_names <- utils::tail(
+    make.unique(c(names(prepared_data), ".selectivity_block", ".selectivity_keep")),
+    2
+  )
+  label_col <- internal_names[1]
+  keep_col <- internal_names[2]
 
-    prepared_data <- prepared_data |>
-      dplyr::select(-dplyr::any_of("block")) |>
-      dplyr::left_join(year_blocks, by = c(block_groups, "year")) |>
-      dplyr::group_by(dplyr::across(dplyr::all_of(c(block_groups, "block")))) |>
-      dplyr::ungroup()
-  }
+  year_blocks <- prepared_data |>
+    dplyr::summarise(
+      .curve = list(dplyr::pick(dplyr::all_of(c(bin, "estimate")))),
+      .by = dplyr::all_of(c(block_groups, "year", "block"))
+    ) |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(block_groups))) |>
+    dplyr::mutate(.year_position = dplyr::dense_rank(year)) |>
+    dplyr::ungroup() |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(block_groups)), .curve) |>
+    dplyr::arrange(year, .by_group = TRUE) |>
+    dplyr::mutate(
+      .previous_position = dplyr::lag(.year_position, default = dplyr::first(.year_position) - 1L),
+      .run = cumsum(
+        .year_position != .previous_position & .year_position != .previous_position + 1L
+      )
+    ) |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(block_groups)), .curve, .run) |>
+    dplyr::mutate(
+      .year_range = {
+        years <- sort(unique(year))
+        spans <- split(years, cumsum(c(TRUE, diff(years) != 1)))
+        paste(vapply(spans, function(span) {
+          if (length(span) == 1L) {
+            as.character(span[1])
+          } else {
+            paste(span[1], span[length(span)], sep = "-")
+          }
+        }, character(1)), collapse = ", ")
+      },
+      .block_label = if (!supplied_blocks || dplyr::n_distinct(block) > 1L) {
+        dplyr::first(.year_range)
+      } else {
+        dplyr::first(block)
+      },
+      .keep_curve = dplyr::row_number() == 1L
+    ) |>
+    dplyr::ungroup()
+
+  run_labels <- year_blocks |>
+    dplyr::filter(.keep_curve) |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(block_groups)), .block_label) |>
+    dplyr::mutate(.block_label = if (dplyr::n() > 1L) .year_range else .block_label) |>
+    dplyr::ungroup() |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(block_groups))) |>
+    dplyr::mutate(
+      .block_label = {
+        labels <- .block_label
+        present <- !is.na(labels)
+        labels[present] <- make.unique(labels[present])
+        labels
+      }
+    ) |>
+    dplyr::ungroup() |>
+    dplyr::select(dplyr::all_of(block_groups), .curve, .run, .block_label)
+
+  year_blocks <- year_blocks |>
+    dplyr::select(-.block_label) |>
+    dplyr::left_join(run_labels, by = c(block_groups, ".curve", ".run")) |>
+    dplyr::select(dplyr::all_of(c(block_groups, "year", "block")), .block_label, .keep_curve) |>
+    dplyr::rename("{label_col}" := .block_label, "{keep_col}" := .keep_curve)
+  prepared_data <- prepared_data |>
+    dplyr::left_join(year_blocks, by = c(block_groups, "year", "block")) |>
+    dplyr::select(-block) |>
+    dplyr::rename(block = dplyr::all_of(label_col))
   prepared_data <- prepared_data |>
     dplyr::mutate(
       block = as.character(block),
@@ -184,6 +224,12 @@ plot_selectivity <- function(
   }
   prepared_data <- prepared_data |>
     dplyr::mutate(group_var = if (is.null(groups)) "1" else .data[[groups]])
+  if (geom %in% c("line", "ridge")) {
+    prepared_data <- prepared_data |>
+      dplyr::filter(.data[[keep_col]])
+  }
+  prepared_data <- prepared_data |>
+    dplyr::select(-dplyr::all_of(keep_col))
 
   if (is.null(unit_label)) {
     if (!any(grepl("length", prepared_data$label))) {

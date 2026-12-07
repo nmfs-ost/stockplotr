@@ -92,12 +92,13 @@ The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object
 containing associated caption and alternative text for the figure.
-Consecutive calendar years with exactly matching estimates at every age or
-length are plotted once per model and indexing combination. The \code{block}
-column labels each run by its year or year range. Missing years or changes
-in the available ages or lengths start a new block.
-If any block assignments are supplied, the entire block column (including
-missing values) is preserved without automatic blocking or year collapsing.
+Adjacent available years with exactly matching estimates at every age or
+length are plotted once per model and indexing combination in line and ridge
+plots, even when supplied block labels differ. Merged runs use their observed
+year ranges as the block label, with gaps shown separately; a supplied label
+is retained for an unambiguous run with one label. Changes in bin coverage
+or estimates start a new run. The first year's data, including uncertainty,
+represents each run. Heatmaps retain every available year.
 Line and ridge plots show separate legend entries for each fleet and block
 when fleet is available. Entries are grouped by fleet and use the same color
 for the same block across fleets and models.
@@ -105,8 +106,7 @@ Blocks are detected before calling \code{\link[=process_data]{process_data()}} w
 for automatic grouping and facet detection. Its grouping metadata is used,
 but the locally blocked rows are retained to preserve distinct time blocks.
 Heatmaps and ridge plots use wrapped facets for requested and detected
-indexing variables and separate panels for multiple models. Ridge plots
-display selectivity against age or length for each year.
+indexing variables and separate panels for multiple models.
 }
 \examples{
 plot_selectivity(

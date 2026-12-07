@@ -80,30 +80,31 @@ test_that("selectivity blocks compare complete curves within each model and flee
   expect_equal(
     changed |> dplyr::distinct(year, block),
     tibble::tibble(
-      year = 2000:2004,
-      block = c("2000-2001", "2000-2001", "2002", "2003-2004", "2003-2004")
+      year = c(2000, 2002, 2003),
+      block = c("2000-2001", "2002", "2003-2004")
     )
   )
-  expect_equal(nrow(changed), 15L)
+  expect_equal(nrow(changed), 9L)
   expect_equal(changed$group_var, changed$block)
   unchanged <- curves |>
     dplyr::filter(model != "first" | fleet != "A")
   expect_equal(unique(unchanged$block), "2000-2004")
-  expect_equal(nrow(unchanged), 45L)
-  expect_setequal(unchanged$year, 2000:2004)
+  expect_equal(nrow(unchanged), 9L)
+  expect_setequal(unchanged$year, 2000)
   columns <- c("model", "fleet", "year", "age", "estimate")
   expect_equal(
     curves |>
       dplyr::select(dplyr::all_of(columns)) |>
       dplyr::arrange(model, fleet, year, age),
     dat |>
+      dplyr::filter(year == 2000 | (model == "first" & fleet == "A" & year %in% c(2002, 2003))) |>
       dplyr::select(dplyr::all_of(columns)) |>
       dplyr::arrange(model, fleet, year, age)
   )
   expect_no_error(ggplot2::ggplot_build(plot))
 })
 
-test_that("length blocks split at missing years and changed bin coverage", {
+test_that("length blocks split at changed bin coverage and intervening curves", {
   dat <- tidyr::expand_grid(
     year = c(2000:2002, 2004:2006),
     length_bins = c(10, 20, 30)
@@ -132,12 +133,12 @@ test_that("length blocks split at missing years and changed bin coverage", {
     unique(curves$block),
     c("2000-2001", "2002", "2004-2005", "2006")
   )
-  expect_equal(as.integer(table(curves$block)), c(6L, 2L, 6L, 3L))
+  expect_equal(as.integer(table(curves$block)), c(3L, 2L, 3L, 3L))
   expect_equal(
     curves |> dplyr::distinct(year, block),
     tibble::tibble(
-      year = c(2000:2002, 2004:2006),
-      block = c("2000-2001", "2000-2001", "2002", "2004-2005", "2004-2005", "2006")
+      year = c(2000, 2002, 2004, 2006),
+      block = c("2000-2001", "2002", "2004-2005", "2006")
     )
   )
   expect_equal(
@@ -149,6 +150,7 @@ test_that("length blocks split at missing years and changed bin coverage", {
   heatmap <- plot_selectivity(dat, geom = "heatmap", interactive = FALSE)
   expect_equal(
     heatmap$layers[[1]]$data |>
+      dplyr::filter(year %in% curves$year) |>
       dplyr::select(year, length_bins, estimate, block),
     curves |> dplyr::select(year, length_bins, estimate, block)
   )
@@ -190,14 +192,14 @@ test_that("selectivity metadata detection preserves multiple indexing facets", {
   layout <- ggplot2::ggplot_build(plot)$layout$layout
 
   expect_equal(unique(curves$block), "2000-2001")
-  expect_equal(nrow(curves), 16L)
-  expect_setequal(curves$year, 2000:2001)
+  expect_equal(nrow(curves), 8L)
+  expect_setequal(curves$year, 2000)
   expect_equal(curves$group_var, curves$sex)
   expect_setequal(names(plot$facet$params$facets), c("fleet", "sex", "area"))
   expect_equal(nrow(layout), 8L)
 })
 
-test_that("metadata detection retains separated flat selectivity blocks", {
+test_that("matching curves across missing years share a block", {
   dat <- tidyr::expand_grid(
     year = c(2000, 2002),
     age = 0:1,
@@ -216,10 +218,50 @@ test_that("metadata detection retains separated flat selectivity blocks", {
   curves <- plot$layers[[2]]$data
   layout <- ggplot2::ggplot_build(plot)$layout$layout
 
-  expect_equal(unique(curves$block), c("2000", "2002"))
-  expect_equal(nrow(curves), 8L)
-  expect_equal(curves$group_var, curves$block)
+  expect_equal(unique(curves$block), "2000, 2002")
+  expect_equal(nrow(curves), 4L)
+  expect_setequal(curves$year, 2000)
   expect_setequal(layout$fleet, c("A", "B"))
+})
+
+test_that("available-year runs do not merge across a different observed curve", {
+  dat <- tidyr::expand_grid(year = c(2000, 2002, 2004, 2005), age = 0:1) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = dplyr::if_else(year == 2004 & age == 1, 0.75, age / 2)
+    )
+  line <- plot_selectivity(dat, interactive = FALSE)
+  curves <- line$layers[[2]]$data
+  expect_equal(
+    curves |> dplyr::distinct(year, block),
+    tibble::tibble(year = c(2000, 2004, 2005), block = c("2000, 2002", "2004", "2005"))
+  )
+
+  heatmap <- plot_selectivity(dat, geom = "heatmap", interactive = FALSE)
+  heatmap_data <- heatmap$layers[[1]]$data
+  expect_equal(nrow(heatmap_data), nrow(dat))
+  expect_equal(unique(heatmap_data$block[heatmap_data$year == 2002]), "2000, 2002")
+})
+
+test_that("example fleets combine identical initial and later curves", {
+  plot <- plot_selectivity(stockplotr::example_data, module = "AGE_SELEX", interactive = FALSE)
+  curves <- plot$layers[[2]]$data |>
+    dplyr::filter(fleet %in% c("3", "4"))
+
+  expect_equal(
+    curves |> dplyr::distinct(fleet, year, block) |> dplyr::arrange(fleet),
+    tibble::tibble(
+      fleet = c("3", "4"),
+      year = c(1873, 1873),
+      block = c("1873, 1876-2034", "1873, 1876-2034")
+    )
+  )
+  expect_equal(as.integer(table(curves$fleet)), c(82L, 82L))
+  expect_no_error(ggplot2::ggplot_build(plot))
 })
 
 test_that("a single selectivity block supports no detected grouping", {
@@ -237,13 +279,13 @@ test_that("a single selectivity block supports no detected grouping", {
   plot <- plot_selectivity(dat, interactive = FALSE)
   curves <- plot$layers[[2]]$data
 
-  expect_equal(curves$year, 2000:2001)
-  expect_equal(curves$block, rep("2000-2001", 2))
-  expect_equal(curves$group_var, rep("1", 2))
+  expect_equal(curves$year, 2000)
+  expect_equal(curves$block, "2000-2001")
+  expect_equal(curves$group_var, "1")
   expect_no_error(ggplot2::ggplot_build(plot))
 })
 
-test_that("supplied selectivity blocks bypass automatic blocking", {
+test_that("equivalent consecutive curves collapse across supplied blocks", {
   dat <- tidyr::expand_grid(year = 2000:2003, age = 0:1) |>
     dplyr::mutate(
       model = "first",
@@ -257,14 +299,100 @@ test_that("supplied selectivity blocks bypass automatic blocking", {
 
   plot <- plot_selectivity(dat, interactive = FALSE)
   curves <- plot$layers[[2]]$data
-  columns <- c("year", "age", "estimate", "block")
-
-  expect_equal(
-    dplyr::select(curves, dplyr::all_of(columns)),
-    dplyr::select(dat, dplyr::all_of(columns))
-  )
+  expect_equal(curves$year, c(2000, 2000))
+  expect_equal(curves$block, c("2000-2003", "2000-2003"))
+  expect_equal(curves$estimate, c(0, 0.5))
   expect_equal(curves$group_var, curves$block)
   expect_no_error(ggplot2::ggplot_build(plot))
+})
+
+test_that("supplied blocks collapse only complete consecutive matching curves", {
+  dat <- tidyr::expand_grid(
+    year = c(2000:2002, 2004:2005),
+    age = 0:2,
+    fleet = c("A", "B"),
+    model = c("first", "second")
+  ) |>
+    dplyr::filter(!(fleet == "B" & year == 2005 & age == 2)) |>
+    dplyr::mutate(
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      unit = "years",
+      uncertainty = dplyr::if_else(year == 2001, 0.5, 0.1),
+      uncertainty_label = "se",
+      estimate = dplyr::if_else(year == 2002 & age == 1, 0.75, age / 2),
+      block = paste0("b", year)
+    )
+
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  curves <- plot$layers[[2]]$data
+  first_a <- dplyr::filter(curves, model == "first", fleet == "A")
+  first_b <- dplyr::filter(curves, model == "first", fleet == "B")
+  expect_equal(
+    first_a |> dplyr::distinct(year, block),
+    tibble::tibble(year = c(2000, 2002, 2004), block = c("2000-2001", "b2002", "2004-2005"))
+  )
+  expect_equal(
+    first_b |> dplyr::distinct(year, block),
+    tibble::tibble(year = c(2000, 2002, 2004, 2005), block = c("2000-2001", "b2002", "b2004", "b2005"))
+  )
+  expect_equal(unique(first_a$uncertainty[first_a$year == 2000]), 0.1)
+  expect_setequal(unique(curves$model), c("first", "second"))
+  expect_no_error(ggplot2::ggplot_build(plot))
+
+  heatmap <- plot_selectivity(dat, geom = "heatmap", facet = "fleet", interactive = FALSE)
+  heatmap_data <- heatmap$layers[[1]]$data
+  expect_equal(nrow(heatmap_data), nrow(dat))
+  expect_setequal(heatmap_data$year, unique(dat$year))
+  expect_equal(unique(heatmap_data$block[heatmap_data$year == 2001]), "2000-2001")
+  expect_no_error(ggplot2::ggplot_build(heatmap))
+
+  skip_if_not_installed("ggridges")
+  ridge <- plot_selectivity(dat, geom = "ridge", facet = "fleet", interactive = FALSE)
+  expect_equal(nrow(ridge$layers[[1]]$data), nrow(curves))
+  expect_no_error(ggplot2::ggplot_build(ridge))
+})
+
+test_that("different simultaneous block curves remain separate", {
+  dat <- tidyr::expand_grid(year = 2000:2001, age = 0:1, block = c("A", "B")) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = dplyr::if_else(block == "A", age / 2, age / 3)
+    )
+  plot <- plot_selectivity(dat, interactive = FALSE)
+  curves <- plot$layers[[2]]$data
+  expect_equal(nrow(curves), 4L)
+  expect_setequal(curves$block, c("A", "B"))
+  expect_setequal(curves$year, 2000)
+  expect_equal(dplyr::n_distinct(ggplot2::ggplot_build(plot)$data[[2]]$group), 2L)
+})
+
+test_that("a reused block label does not merge separate curve runs", {
+  dat <- tidyr::expand_grid(year = 2000:2003, age = 0:1) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = dplyr::if_else(year == 2002 & age == 1, 0.75, age / 2),
+      block = "shared",
+      .selectivity_block = "keep block column",
+      .selectivity_keep = "keep flag column"
+    )
+  plot <- plot_selectivity(dat, interactive = FALSE)
+  curves <- plot$layers[[2]]$data
+  expect_equal(
+    curves |> dplyr::distinct(year, block),
+    tibble::tibble(year = c(2000, 2002, 2003), block = c("2000-2001", "2002", "2003"))
+  )
+  expect_equal(unique(curves$.selectivity_block), "keep block column")
+  expect_equal(unique(curves$.selectivity_keep), "keep flag column")
+  expect_equal(dplyr::n_distinct(ggplot2::ggplot_build(plot)$data[[2]]$group), 3L)
 })
 
 test_that("line legends separate fleets and share block colors across models", {
@@ -279,7 +407,7 @@ test_that("line legends separate fleets and share block colors across models", {
       module_name = "AGE_SELEX",
       uncertainty = NA_real_,
       uncertainty_label = NA_character_,
-      estimate = age / 2,
+      estimate = dplyr::if_else(year == 2000, age / 2, age / 3),
       block = dplyr::if_else(year == 2000, "early", "late")
     )
 
@@ -377,7 +505,7 @@ test_that("fleet-block keys handle punctuation and missing values", {
       module_name = "AGE_SELEX",
       uncertainty = NA_real_,
       uncertainty_label = NA_character_,
-      estimate = age / 2,
+      estimate = dplyr::if_else(year == 2000, age / 2, age / 3),
       block = dplyr::if_else(year == 2000, "early: phase", NA_character_)
     )
 
@@ -420,7 +548,7 @@ test_that("fleet-block keys remain distinct when their names contain separators"
       module_name = "AGE_SELEX",
       uncertainty = NA_real_,
       uncertainty_label = NA_character_,
-      estimate = age / 2,
+      estimate = dplyr::if_else(year == 2000, age / 2, age / 3),
       block = dplyr::if_else(year == 2000, "C", "B_C")
     )
   plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
@@ -431,7 +559,7 @@ test_that("fleet-block keys remain distinct when their names contain separators"
   expect_no_error(ggplot2::ggplotGrob(plot))
 })
 
-test_that("partially supplied selectivity blocks are preserved", {
+test_that("equivalent curves merge across missing block labels", {
   dat <- tidyr::expand_grid(year = 2000:2001, age = 0:1) |>
     dplyr::mutate(
       model = "first",
@@ -445,12 +573,8 @@ test_that("partially supplied selectivity blocks are preserved", {
 
   plot <- plot_selectivity(dat, interactive = FALSE)
   curves <- plot$layers[[2]]$data
-  columns <- c("year", "age", "estimate", "block")
-
-  expect_equal(
-    dplyr::select(curves, dplyr::all_of(columns)),
-    dplyr::select(dat, dplyr::all_of(columns))
-  )
+  expect_equal(curves$year, c(2000, 2000))
+  expect_equal(curves$block, c("2000-2001", "2000-2001"))
   expect_equal(curves$group_var, curves$block)
 })
 
@@ -505,9 +629,9 @@ test_that("selectivity ridges use the available age or length bins", {
     plot <- plot_selectivity(dat, geom = "ridge", interactive = FALSE)
     built <- ggplot2::ggplot_build(plot)
 
-    expect_equal(nrow(built$data[[1]]), nrow(dat))
+    expect_equal(nrow(built$data[[1]]), nrow(dat) / 3)
     expect_setequal(built$data[[1]]$x, dat[[bin]])
-    expect_equal(sort(built$data[[1]]$height), sort(dat$estimate))
+    expect_equal(sort(built$data[[1]]$height), sort(dat$estimate[dat$year == 2000]))
     expect_equal(nrow(built$layout$layout), 1L)
     expect_equal(as.character(plot$labels$x), if (bin == "age") "Age" else "Length (cm)")
     expect_no_error(ggplot2::ggplotGrob(plot))
@@ -528,7 +652,7 @@ test_that("ridge legends group fleets and share colors by block", {
       module_name = "AGE_SELEX",
       uncertainty = NA_real_,
       uncertainty_label = NA_character_,
-      estimate = age / 2,
+      estimate = dplyr::if_else(year == 2000, age / 2, age / 3),
       block = dplyr::if_else(year == 2000, "early", "late")
     )
   plot <- plot_selectivity(dat, geom = "ridge", facet = "fleet", interactive = FALSE)
