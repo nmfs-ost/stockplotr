@@ -121,7 +121,7 @@
       <h1 data-toc-skip>Frequently Asked Questions (FAQs)</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/nmfs-ost/stockplotr/blob/v0.17.0/vignettes/faqs.Rmd" class="external-link"><code>vignettes/faqs.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/nmfs-ost/stockplotr/blob/main/vignettes/faqs.Rmd" class="external-link"><code>vignettes/faqs.Rmd</code></a></small>
       <div class="hidden name"><code>faqs.Rmd</code></div>
 
     </div>
@@ -184,45 +184,8 @@ overwrite your original rda) by entering the following command:
 <h3 id="if-i-recreate-a-figure-or-table-will-its-caption-andor-alt-text-be-updatedoverwritten">If I recreate a figure or table, will its caption and/or alt text be
 updated/overwritten?<a class="anchor" aria-label="anchor" href="#if-i-recreate-a-figure-or-table-will-its-caption-andor-alt-text-be-updatedoverwritten"></a>
 </h3>
-<p>No. When you export a figure or table as an rda, key quantities are
-calculated and inserted into its associated caption and alt text. If you
-regenerate a figure or table, its caption and alt text won’t change.</p>
-</div>
-<div class="section level3">
-<h3 id="how-can-i-change-or-update-captions-and-alt-text">How can I change or update captions and alt text?<a class="anchor" aria-label="anchor" href="#how-can-i-change-or-update-captions-and-alt-text"></a>
-</h3>
-<div class="section level4">
-<h4 id="individual-figurestables-e-g--plot_biomass">Individual figures/tables (e.g., <code>plot_biomass()</code>)<a class="anchor" aria-label="anchor" href="#individual-figurestables-e-g--plot_biomass"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li><p>Open your caps_alt_text.csv file. Find the row where the “label”
-column is the name of the plotting function, minus the “plot_” or
-“table_”, and delete the row. For example, the label for
-<code><a href="../reference/plot_biomass.html">plot_biomass()</a></code> is “biomass”.</p></li>
-<li><p>Open the inst/resources/captions_alt_text_template.csv file. Find
-the same row and copy it.</p></li>
-<li><p>Paste the row into the caps_alt_text.csv file.</p></li>
-<li><p>Rerun the function so that the key quantities are newly
-calculated and added to the caps_alt_text.csv file.</p></li>
-</ol>
-</div>
-<div class="section level4">
-<h4 id="all-available-figures-and-tables-e-g--save_all_plots">All available figures and tables (e.g.,
-<code>save_all_plots()</code>)<a class="anchor" aria-label="anchor" href="#all-available-figures-and-tables-e-g--save_all_plots"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li><p>Delete the captions_alt_text.csv file</p></li>
-<li><p>Rerun <code><a href="../reference/save_all_plots.html">save_all_plots()</a></code></p></li>
-</ol>
-<p><strong>NOTE</strong>: It is possible to directly edit the
-captions_alt_text.csv file to change the caption or alt text. However,
-if you wish to do anything besides adding or removing text, we recommend
-using the two-step workflow, above, to avoid potential issues where an
-incorrect argument was used to calculate other (now incorrect) key
-quantities. For instance, <code>end_year</code> may be used to calculate
-values associated with F, which are then used to calculate other
-values.</p>
-</div>
+<p>Yes. When you export a figure or table as an rda, key quantities are
+calculated and inserted into its associated caption and alt text.</p>
 </div>
 </div>
   </div>
