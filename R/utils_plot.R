@@ -1553,6 +1553,25 @@ plot_density <- function(
   final
 }
 
+#' Create a ggplot Legend grouped by fleet
+#' 
+#' Formats a complex ggplot legend for cases of time-varying
+#' aesthetic combinations involving fleets and time-blocs (currently
+#' only `plot_selectivity`)
+#' 
+#' @param plot A ggplot object containing line, ribbon, or ridge layers with fleet and block aesthetics.
+#' 
+#' @return A ggplot object with a grouped legend for fleet and block combinations.
+#' @seealso [plot_selectivity]
+#' 
+#' @export
+#' 
+#' @examples
+#' \dontrun{
+#'   plot <- plot_selectivity(example_data, geom="line")
+#'   plot <- add_grouped_legend(plot)+theme_noaa()
+#' }
+#' 
 add_grouped_legend <- function(plot) {
   if (!ggplot2::is_ggplot(plot)) {
     cli::cli_abort("{.arg plot} must be a ggplot object.")
