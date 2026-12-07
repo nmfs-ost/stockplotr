@@ -454,3 +454,133 @@ test_that("check_grouping finds indexing columns with multiple values", {
   expect_true("fleet" %in% grouped)
   expect_false("age" %in% grouped)
 })
+
+make_grouped_legend_data <- function() {
+  tidyr::expand_grid(
+    x = 1:2,
+    fleet = c("A", "B"),
+    block = c("early", "late"),
+    model = c("first", "second")
+  ) |>
+    dplyr::mutate(y = x / 2)
+}
+
+test_that("grouped legends validate their plot and layer data", {
+  expect_error(add_grouped_legend(list()), "must be a ggplot object")
+  expect_error(add_grouped_legend(ggplot2::ggplot() + ggplot2::geom_point()), "line, ribbon, or ridge")
+
+  dat <- make_grouped_legend_data()
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_line() +
+    ggplot2::geom_ribbon(
+      data = dplyr::select(dat, -block),
+      ggplot2::aes(ymin = y - 0.1, ymax = y + 0.1)
+    )
+  expect_error(add_grouped_legend(plot), "fleet.*block")
+})
+
+test_that("grouped legends map line and ribbon layers using shared keys", {
+  dat <- make_grouped_legend_data()
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_ribbon(
+      data = dplyr::filter(dat, block == "early"),
+      ggplot2::aes(ymin = y - 0.1, ymax = y + 0.1, fill = block)
+    ) +
+    ggplot2::geom_line() +
+    ggplot2::geom_vline(xintercept = 1.5) +
+    ggplot2::labs(y = "Estimate")
+  plot <- add_grouped_legend(plot)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+  line_keys <- plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  ribbon_keys <- plot$layers[[1]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  line_keys$colour <- scale$map(line_keys$fleet_block_key)
+  labels <- stats::setNames(scale$get_labels(), scale$get_breaks())
+
+  expect_equal(ribbon_keys, dplyr::select(dplyr::filter(line_keys, block == "early"), -colour))
+  expect_equal(unname(labels[line_keys$fleet_block_key]), line_keys$block)
+  expect_equal(length(unique(line_keys$colour[line_keys$block == "early"])), 1L)
+  expect_equal(length(unique(line_keys$colour[line_keys$block == "late"])), 1L)
+  expect_equal(length(unique(line_keys$colour)), 2L)
+  expect_equal(length(unique(built$data[[2]]$group)), 8L)
+  expect_equal(built$data[[3]]$xintercept, 1.5)
+  expect_equal(as.character(plot$labels$y), "Estimate")
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("empty ribbons do not add filled legend keys", {
+  dat <- make_grouped_legend_data()
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_ribbon(
+      data = dat[0, ],
+      ggplot2::aes(ymin = y - 0.1, ymax = y + 0.1, fill = block)
+    ) +
+    ggplot2::geom_line()
+  plot <- add_grouped_legend(plot)
+  grob <- ggplot2::ggplotGrob(plot)
+  legend <- grob$grobs[[which(grob$layout$name == "guide-box-right")]]$grobs[[1]]
+  keys <- legend$grobs[grep("^key-", legend$layout$name)]
+  rect_counts <- vapply(keys, function(key) {
+    sum(vapply(key$children, inherits, logical(1), what = "rect"))
+  }, integer(1))
+
+  expect_false(plot$layers[[1]]$show.legend)
+  expect_null(plot$layers[[2]]$mapping$fill)
+  expect_null(plot$scales$get_scales("fill"))
+  expect_length(rect_counts, 4L)
+  expect_true(all(rect_counts == 1L))
+})
+
+test_that("grouped legends distinguish missing and overlapping fleet-block keys", {
+  dat <- tidyr::crossing(
+    x = 1:2,
+    tibble::tibble(
+      fleet = c("A", "A_B", NA, "A"),
+      block = c("B_C", "C", "early", NA)
+    )
+  ) |>
+    dplyr::mutate(y = x / 2, fleet_block_key = "original")
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) + ggplot2::geom_line()
+  plot <- add_grouped_legend(plot)
+  scale <- ggplot2::ggplot_build(plot)$plot$scales$get_scales("colour")
+  entries <- plot$layers[[1]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key, fleet_block_key.1)
+  grob <- ggplot2::ggplotGrob(plot)
+  legend <- grob$grobs[[which(grob$layout$name == "guide-box-right")]]$grobs[[1]]
+  subtitles <- legend$grobs[grep("^subtitle", legend$layout$name)]
+  fleet_labels <- vapply(subtitles, function(subtitle) subtitle$children[[1]]$label, character(1))
+
+  expect_equal(unique(entries$fleet_block_key), "original")
+  expect_equal(dplyr::n_distinct(entries$fleet_block_key.1), 4L)
+  expect_setequal(fleet_labels, c("A", "A_B", "Missing fleet"))
+  expect_true("Missing block" %in% scale$get_labels())
+  expect_equal(scale$map(entries$fleet_block_key.1[is.na(entries$block)]), "grey50")
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("grouped legends handle inherited ridge data", {
+  skip_if_not_installed("ggridges")
+
+  dat <- make_grouped_legend_data()
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = block, height = y, fill = block)) +
+    ggridges::geom_density_ridges(stat = "identity")
+  plot <- add_grouped_legend(plot)
+  built <- ggplot2::ggplot_build(plot)
+
+  expect_equal(length(built$plot$scales$get_scales("colour")$get_breaks()), 4L)
+  expect_equal(built$data[[1]]$fill, built$data[[1]]$colour)
+  expect_equal(nrow(built$data[[1]]), nrow(dat))
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("grouped legends preserve colors when fleet is absent", {
+  dat <- make_grouped_legend_data()
+  no_fleet <- dplyr::select(dat, -fleet)
+  original <- ggplot2::ggplot(no_fleet, ggplot2::aes(x = x, y = y, colour = block)) +
+    ggplot2::geom_line()
+  plot <- add_grouped_legend(original)
+  expect_equal(ggplot2::ggplot_build(plot)$data[[1]]$colour, ggplot2::ggplot_build(original)$data[[1]]$colour)
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})

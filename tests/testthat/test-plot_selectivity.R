@@ -267,6 +267,170 @@ test_that("supplied selectivity blocks bypass automatic blocking", {
   expect_no_error(ggplot2::ggplot_build(plot))
 })
 
+test_that("line legends separate fleets and share block colors across models", {
+  dat <- tidyr::expand_grid(
+    year = 2000:2001,
+    age = 0:1,
+    fleet = c("A", "B"),
+    model = c("first", "second")
+  ) |>
+    dplyr::mutate(
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year == 2000, "early", "late")
+    )
+
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+  entries <- plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  entries$colour <- scale$map(entries$fleet_block_key)
+  guide_keys <- legendry::key_group_lut(entries$fleet_block_key, entries$fleet)(scale)
+
+  expect_equal(length(scale$get_breaks()), 4L)
+  expect_equal(scale$get_labels(), entries$block)
+  expect_equal(as.character(guide_keys$.group), c("A", "A", "B", "B"))
+  expect_true(all(vapply(split(entries$colour, entries$block), function(x) length(unique(x)) == 1L, logical(1))))
+  expect_equal(length(unique(entries$colour)), 2L)
+  expect_setequal(unique(built$data[[2]]$colour), entries$colour)
+  expect_equal(length(unique(built$data[[2]]$group)), 8L)
+  expect_no_error(ggplot2::ggplotGrob(plot))
+  expect_null(plot$layers[[2]]$mapping$fill)
+
+  legend_rect_counts <- function(plot) {
+    grob <- ggplot2::ggplotGrob(plot)
+    legend <- grob$grobs[[which(grob$layout$name == "guide-box-right")]]$grobs[[1]]
+    keys <- legend$grobs[grep("^key-", legend$layout$name)]
+    vapply(keys, function(key) {
+      sum(vapply(key$children, inherits, logical(1), what = "rect"))
+    }, integer(1))
+  }
+  expect_true(all(legend_rect_counts(plot) == 1L))
+
+  with_uncertainty <- dat |>
+    dplyr::mutate(uncertainty = 0.1, uncertainty_label = "se")
+  uncertainty_plot <- plot_selectivity(with_uncertainty, facet = "fleet", interactive = FALSE)
+  built_uncertainty <- ggplot2::ggplot_build(uncertainty_plot)
+  lines <- built_uncertainty$data[[2]]
+  ribbons <- built_uncertainty$data[[1]]
+  ribbon_groups <- paste(ribbons$PANEL, ribbons$group)
+  line_groups <- paste(lines$PANEL, lines$group)
+  expect_equal(ribbons$fill, lines$colour[match(ribbon_groups, line_groups)])
+  expect_true(all(legend_rect_counts(uncertainty_plot) > 1L))
+
+  partial_uncertainty <- dat |>
+    dplyr::mutate(
+      uncertainty = dplyr::if_else(year == 2000, 0.1, NA_real_),
+      uncertainty_label = dplyr::if_else(year == 2000, "se", NA_character_)
+    )
+  partial_plot <- plot_selectivity(partial_uncertainty, facet = "fleet", interactive = FALSE)
+  line_keys <- partial_plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  ribbon_keys <- partial_plot$layers[[1]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  expect_equal(ribbon_keys, dplyr::filter(line_keys, block == "early"))
+  expect_equal(nrow(partial_plot$layers[[1]]$data), nrow(dat) / 2)
+  expect_no_error(ggplot2::ggplot_build(partial_plot))
+
+  single_model <- plot_selectivity(
+    dplyr::filter(dat, model == "first"),
+    facet = "fleet",
+    interactive = FALSE
+  )
+  expect_equal(single_model$theme$legend.position, "right")
+  grob <- ggplot2::ggplotGrob(single_model)
+  guide <- grob$grobs[[which(grob$layout$name == "guide-box-right")]]
+  expect_false(inherits(guide, "zeroGrob"))
+
+  single_entry <- dat |>
+    dplyr::filter(model == "first", fleet == "A", year == 2000)
+  single_plot <- plot_selectivity(single_entry, interactive = FALSE)
+  single_grob <- ggplot2::ggplotGrob(single_plot)
+  single_guide <- single_grob$grobs[[which(single_grob$layout$name == "guide-box-right")]]
+  expect_false(inherits(single_guide, "zeroGrob"))
+  expect_equal(length(ggplot2::ggplot_build(single_plot)$plot$scales$get_scales("colour")$get_breaks()), 1L)
+
+  no_fleet <- dat |>
+    dplyr::filter(model == "first") |>
+    dplyr::select(-fleet)
+  plot <- plot_selectivity(no_fleet, interactive = FALSE)
+  scale <- ggplot2::ggplot_build(plot)$plot$scales$get_scales("colour")
+  expect_equal(scale$get_labels(), c("early", "late"))
+
+  no_fleet_models <- plot_selectivity(dplyr::select(dat, -fleet), interactive = FALSE)
+  expect_true(all(legend_rect_counts(no_fleet_models) == 1L))
+})
+
+test_that("fleet-block keys handle punctuation and missing values", {
+  dat <- tidyr::expand_grid(
+    year = 2000:2001,
+    age = 0:1,
+    fleet = c("A: north", "B")
+  ) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year == 2000, "early: phase", NA_character_)
+    )
+
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+  entries <- plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  guide_keys <- legendry::key_group_lut(entries$fleet_block_key, entries$fleet)(scale)
+
+  expect_equal(nrow(entries), 4L)
+  expect_setequal(as.character(guide_keys$.group), c("A: north", "B"))
+  expect_setequal(scale$get_labels(), c("early: phase", "Missing block"))
+  expect_equal(unique(scale$map(entries$fleet_block_key[is.na(entries$block)])), "grey50")
+  expect_no_error(ggplot2::ggplotGrob(plot))
+
+  dat$fleet[dat$fleet == "B"] <- NA_character_
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  scale <- ggplot2::ggplot_build(plot)$plot$scales$get_scales("colour")
+  entries <- plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  guide_keys <- legendry::key_group_lut(
+    entries$fleet_block_key,
+    ifelse(is.na(entries$fleet), "Missing fleet", entries$fleet)
+  )(scale)
+  expect_setequal(as.character(guide_keys$.group), c("A: north", "Missing fleet"))
+  expect_no_error(ggplot2::ggplotGrob(plot))
+
+  dat$fleet_block_key <- "existing"
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  expect_equal(unique(plot$layers[[2]]$data$fleet_block_key), "existing")
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("fleet-block keys remain distinct when their names contain separators", {
+  dat <- tidyr::expand_grid(year = 2000:2001, age = 0:1, fleet = c("A", "A_B")) |>
+    dplyr::mutate(
+      model = "first",
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year == 2000, "C", "B_C")
+    )
+  plot <- plot_selectivity(dat, facet = "fleet", interactive = FALSE)
+  keys <- plot$layers[[2]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+
+  expect_equal(dplyr::n_distinct(keys$fleet_block_key), 4L)
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
 test_that("partially supplied selectivity blocks are preserved", {
   dat <- tidyr::expand_grid(year = 2000:2001, age = 0:1) |>
     dplyr::mutate(
@@ -348,6 +512,95 @@ test_that("selectivity ridges use the available age or length bins", {
     expect_equal(as.character(plot$labels$x), if (bin == "age") "Age" else "Length (cm)")
     expect_no_error(ggplot2::ggplotGrob(plot))
   }
+})
+
+test_that("ridge legends group fleets and share colors by block", {
+  skip_if_not_installed("ggridges")
+
+  dat <- tidyr::expand_grid(
+    year = 2000:2001,
+    age = 0:1,
+    fleet = c("A", "B"),
+    model = c("first", "second")
+  ) |>
+    dplyr::mutate(
+      label = "selectivity_age",
+      module_name = "AGE_SELEX",
+      uncertainty = NA_real_,
+      uncertainty_label = NA_character_,
+      estimate = age / 2,
+      block = dplyr::if_else(year == 2000, "early", "late")
+    )
+  plot <- plot_selectivity(dat, geom = "ridge", facet = "fleet", interactive = FALSE)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+  entries <- plot$layers[[1]]$data |>
+    dplyr::distinct(fleet, block, fleet_block_key)
+  entries$colour <- scale$map(entries$fleet_block_key)
+  guide_keys <- legendry::key_group_lut(entries$fleet_block_key, entries$fleet)(scale)
+
+  expect_equal(length(scale$get_breaks()), 4L)
+  expect_equal(scale$get_labels(), entries$block)
+  expect_equal(as.character(guide_keys$.group), c("A", "A", "B", "B"))
+  expect_true(all(vapply(split(entries$colour, entries$block), function(x) length(unique(x)) == 1L, logical(1))))
+  expect_equal(length(unique(entries$colour)), 2L)
+  expect_equal(built$data[[1]]$fill, built$data[[1]]$colour)
+  expect_setequal(built$data[[1]]$colour, entries$colour)
+  expect_equal(as.character(plot$labels$x), "Age")
+  expect_equal(as.character(plot$labels$y), "Block")
+  expect_equal(nrow(built$layout$layout), 4L)
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("grouped legends support ridge layers inheriting plot data", {
+  skip_if_not_installed("ggridges")
+
+  dat <- tidyr::expand_grid(age = 0:1, fleet = c("A", "B"), block = c("early", "late")) |>
+    dplyr::mutate(estimate = age / 2)
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = age, y = block, height = estimate, fill = block)) +
+    ggridges::geom_density_ridges(stat = "identity")
+  plot <- add_grouped_legend(plot)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+
+  expect_equal(nrow(built$data[[1]]), nrow(dat))
+  expect_equal(length(scale$get_breaks()), 4L)
+  expect_equal(built$data[[1]]$fill, built$data[[1]]$colour)
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("grouped legends preserve a fixed ridge fill", {
+  skip_if_not_installed("ggridges")
+
+  dat <- tidyr::expand_grid(age = 0:1, fleet = c("A", "B"), block = c("early", "late")) |>
+    dplyr::mutate(estimate = age / 2)
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = age, y = block, height = estimate)) +
+    ggridges::geom_density_ridges(stat = "identity", fill = "grey50")
+  plot <- add_grouped_legend(plot)
+  built <- ggplot2::ggplot_build(plot)
+
+  expect_null(plot$layers[[1]]$mapping$fill)
+  expect_null(plot$scales$get_scales("fill"))
+  expect_equal(unique(built$data[[1]]$fill), "grey50")
+  expect_no_error(ggplot2::ggplotGrob(plot))
+})
+
+test_that("grouped legends support inherited line data without changing other layers", {
+  dat <- tidyr::expand_grid(age = 0:1, fleet = c("A", "B"), block = c("early", "late")) |>
+    dplyr::mutate(estimate = age / 2)
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = age, y = estimate)) +
+    ggplot2::geom_line() +
+    ggplot2::geom_vline(xintercept = 0.5) +
+    ggplot2::labs(y = "Selectivity")
+  plot <- add_grouped_legend(plot)
+  built <- ggplot2::ggplot_build(plot)
+  scale <- built$plot$scales$get_scales("colour")
+
+  expect_equal(length(scale$get_breaks()), 4L)
+  expect_equal(nrow(built$data[[1]]), nrow(dat))
+  expect_equal(built$data[[2]]$xintercept, 0.5)
+  expect_equal(as.character(plot$labels$y), "Selectivity")
+  expect_no_error(ggplot2::ggplotGrob(plot))
 })
 
 test_that("selectivity ridges use heatmap facets and separate models", {
