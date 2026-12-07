@@ -1552,3 +1552,128 @@ plot_density <- function(
   }
   final
 }
+
+add_grouped_legend <- function(plot) {
+  if (!ggplot2::is_ggplot(plot)) {
+    cli::cli_abort("{.arg plot} must be a ggplot object.")
+  }
+  layer_indexes <- which(vapply(plot$layers, function(layer) {
+    inherits(layer$geom, c("GeomPath", "GeomRibbon", "GeomRidgeline"))
+  }, logical(1)))
+  if (length(layer_indexes) == 0L) {
+    cli::cli_abort("{.arg plot} must contain a line, ribbon, or ridge layer.")
+  }
+
+  layer_data <- lapply(layer_indexes, function(i) {
+    plot$layers[[i]]$layer_data(plot$data)
+  })
+  if (!all(vapply(layer_data, is.data.frame, logical(1)))) {
+    cli::cli_abort("Line, ribbon, and ridge layers must have data frames.")
+  }
+  mapped_fill <- vapply(seq_along(layer_indexes), function(j) {
+    layer <- plot$layers[[layer_indexes[j]]]
+    nrow(layer_data[[j]]) > 0L &&
+      "fill" %in% layer$geom$aesthetics() &&
+      is.null(layer$aes_params$fill) &&
+      (!is.null(layer$mapping$fill) ||
+        (layer$inherit.aes && !is.null(plot$mapping$fill)))
+  }, logical(1))
+  for (j in seq_along(layer_indexes)) {
+    if (nrow(layer_data[[j]]) == 0L) {
+      plot$layers[[layer_indexes[j]]]$show.legend <- FALSE
+    }
+  }
+  has_fleet <- any(vapply(layer_data, function(dat) {
+    "fleet" %in% names(dat) && any(!is.na(dat$fleet))
+  }, logical(1)))
+
+  if (has_fleet) {
+    if (!all(vapply(layer_data, function(dat) {
+      all(c("fleet", "block") %in% names(dat))
+    }, logical(1)))) {
+      cli::cli_abort("Each line, ribbon, and ridge layer must contain {.field fleet} and {.field block}.")
+    }
+    layer_names <- unique(unlist(lapply(layer_data, names)))
+    key_col <- utils::tail(make.unique(c(layer_names, "fleet_block_key")), 1)
+    fleet_blocks <- dplyr::bind_rows(lapply(layer_data, function(dat) {
+      dplyr::distinct(dat, fleet, block)
+    })) |>
+      dplyr::distinct(fleet, block) |>
+      dplyr::mutate("{key_col}" := make.unique(as.character(glue::glue("{fleet}_{block}"))))
+
+    block_levels <- sort(unique(fleet_blocks$block[!is.na(fleet_blocks$block)]))
+    block_colors <- theme_noaa()$palette.colour.discrete(length(block_levels))
+    colors <- ifelse(
+      is.na(fleet_blocks$block),
+      "grey50",
+      block_colors[match(fleet_blocks$block, block_levels)]
+    )
+    color_values <- stats::setNames(colors, fleet_blocks[[key_col]])
+
+    for (j in seq_along(layer_indexes)) {
+      i <- layer_indexes[j]
+      plot$layers[[i]]$data <- dplyr::left_join(layer_data[[j]], fleet_blocks, by = c("fleet", "block"))
+      plot$layers[[i]]$mapping$colour <- ggplot2::aes(colour = .data[[key_col]])$colour
+      if (mapped_fill[j]) {
+        plot$layers[[i]]$mapping$fill <- ggplot2::aes(fill = .data[[key_col]])$fill
+      }
+      plot$layers[[i]]$mapping$group <- if ("model" %in% names(layer_data[[j]])) {
+        ggplot2::aes(group = interaction(.data[["model"]], .data[[key_col]], drop = TRUE))$group
+      } else {
+        ggplot2::aes(group = .data[[key_col]])$group
+      }
+    }
+
+    plot <- plot +
+      ggplot2::scale_color_manual(
+        values = color_values,
+        breaks = fleet_blocks[[key_col]],
+        labels = ifelse(is.na(fleet_blocks$block), "Missing block", fleet_blocks$block)
+      ) +
+      ggplot2::guides(
+        color = legendry::guide_legend_group(
+          key = legendry::key_group_lut(
+            fleet_blocks[[key_col]],
+            ifelse(is.na(fleet_blocks$fleet), "Missing fleet", fleet_blocks$fleet)
+          ),
+          title = "Block"
+        )
+      ) +
+      ggplot2::theme(legend.position = "right")
+    if (any(mapped_fill)) {
+      plot <- plot +
+        ggplot2::scale_fill_manual(
+          values = color_values,
+          breaks = fleet_blocks[[key_col]],
+          labels = ifelse(is.na(fleet_blocks$block), "Missing block", fleet_blocks$block)
+        ) +
+        ggplot2::guides(
+          fill = legendry::guide_legend_group(
+            key = legendry::key_group_lut(
+              fleet_blocks[[key_col]],
+              ifelse(is.na(fleet_blocks$fleet), "Missing fleet", fleet_blocks$fleet)
+            ),
+            title = "Block"
+          )
+        )
+    }
+  } else {
+    plot <- plot +
+      ggplot2::guides(
+        color = legendry::guide_legend_group(
+          key = legendry::key_group_split(": "),
+          title = "Block"
+        )
+      )
+    if (any(mapped_fill)) {
+      plot <- plot +
+        ggplot2::guides(
+          fill = legendry::guide_legend_group(
+            key = legendry::key_group_split(": "),
+            title = "Block"
+          )
+        )
+    }
+  }
+  plot
+}

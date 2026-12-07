@@ -98,6 +98,9 @@ column labels each run by its year or year range. Missing years or changes
 in the available ages or lengths start a new block.
 If any block assignments are supplied, the entire block column (including
 missing values) is preserved without automatic blocking or year collapsing.
+Line and ridge plots show separate legend entries for each fleet and block
+when fleet is available. Entries are grouped by fleet and use the same color
+for the same block across fleets and models.
 Blocks are detected before calling \code{\link[=process_data]{process_data()}} with \code{group = "block"}
 for automatic grouping and facet detection. Its grouping metadata is used,
 but the locally blocked rows are retained to preserve distinct time blocks.

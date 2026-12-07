@@ -27,6 +27,9 @@
 #' in the available ages or lengths start a new block.
 #' If any block assignments are supplied, the entire block column (including
 #' missing values) is preserved without automatic blocking or year collapsing.
+#' Line and ridge plots show separate legend entries for each fleet and block
+#' when fleet is available. Entries are grouped by fleet and use the same color
+#' for the same block across fleets and models.
 #' Blocks are detected before calling [process_data()] with `group = "block"`
 #' for automatic grouping and facet detection. Its grouping metadata is used,
 #' but the locally blocked rows are retained to preserve distinct time blocks.
@@ -164,6 +167,7 @@ plot_selectivity <- function(
     group = "block",
     facet = facet
   )
+  # prepared_data <- processed_data[[1]]
   groups <- processed_data[[2]]
   facets <- setdiff(
     unique(c(group, facet, groups, processed_data[[3]])),
@@ -206,8 +210,11 @@ plot_selectivity <- function(
       group = groups,
       facet = facets
       # ...
-    ) +
-      theme_noaa()
+    ) |>
+    add_grouped_legend() +
+    theme_noaa()
+
+
   }else if(geom=="heatmap"){
 
     final <- plot_heatmap(
@@ -231,8 +238,9 @@ plot_selectivity <- function(
 
   }else if(geom=="ridge"){
 
-    final <- ggplot2::ggplot(prepared_data)+
+    final <- ggplot2::ggplot() +
       ggridges::geom_density_ridges(
+        data = prepared_data,
         ggplot2::aes(
           x = .data[[bin]],
           y = as.factor(.data[["block"]]),
@@ -242,7 +250,9 @@ plot_selectivity <- function(
         ),
         alpha=0.5,
         stat="identity"
-      )+
+      )
+
+    final <- add_grouped_legend(final) +
       ggplot2::labs(
         x = ifelse(type == "length",
           glue::glue("Length ({unit_label})"),
@@ -250,7 +260,7 @@ plot_selectivity <- function(
         ),
         y = "Block"
       )+
-      facet_wrap_indexed(facets)+
+      facet_wrap_indexed(facets, scales="free_y") +
       theme_noaa()
 
   }
