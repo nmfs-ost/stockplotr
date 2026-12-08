@@ -6,7 +6,7 @@ pak::local_install(".")
 # Convert output
 vermilion_snapper <- stockplotr::convert_output(EX_REPORT_PATH)
 # Keep NA-year rows (e.g. likelihood components) alongside recent years
-vermilion_snapper <- subset(vermilion_snapper, is.na(year) | year > 1980)
+# vermilion_snapper <- subset(vermilion_snapper, is.na(year) | year > 1980)
 # Save object as rda into raw_data
 usethis::use_data(vermilion_snapper, overwrite = TRUE)
 # Overwrite as compressed data
