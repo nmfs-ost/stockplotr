@@ -41,6 +41,9 @@ table_projections <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # check if catch in data else landings
@@ -182,14 +185,6 @@ table_projections <- function(
       scale_amount = 1,
       table_df = final$`_data`
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

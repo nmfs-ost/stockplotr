@@ -42,6 +42,9 @@ plot_fishing_mortality <- function(
   interactive = TRUE,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   orig_group <- group
@@ -204,14 +207,6 @@ plot_fishing_mortality <- function(
       ref_line = ifelse(!is.null(names(ref_line)), names(ref_line), ref_line),
       scale_amount = 1
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

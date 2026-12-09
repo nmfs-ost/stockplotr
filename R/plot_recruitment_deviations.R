@@ -40,6 +40,9 @@ plot_recruitment_deviations <- function(
   figures_dir = getwd(),
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Filter data
@@ -121,14 +124,6 @@ plot_recruitment_deviations <- function(
       dat = selected_dat,
       dir = figures_dir
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

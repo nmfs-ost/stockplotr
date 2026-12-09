@@ -106,6 +106,9 @@ plot_landings <- function(
   figures_dir = getwd(),
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
   geom <- rlang::arg_match0(geom, c("line", "point", "area", "bar"))
   if (!is.numeric(tolerance) || length(tolerance) != 1 || tolerance < 0) {
@@ -297,14 +300,6 @@ plot_landings <- function(
       dir = figures_dir,
       scale_amount = scale_amount
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plt

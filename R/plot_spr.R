@@ -48,6 +48,9 @@ plot_spr <- function(
   ylab = NULL,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Filter data for spr
@@ -165,14 +168,6 @@ plot_spr <- function(
       dir = figures_dir,
       scale_amount = 1
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   # Output final plot

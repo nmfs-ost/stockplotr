@@ -144,6 +144,9 @@ plot_spawning_biomass <- function(
   interactive = TRUE,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   if (relative & scale_amount > 1) {
@@ -311,14 +314,6 @@ plot_spawning_biomass <- function(
       ref_line = ifelse(!is.null(names(ref_line)), names(ref_line), ref_line),
       scale_amount = scale_amount
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   # Output final plot

@@ -52,6 +52,9 @@ table_total_catch <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Filter data for catch
@@ -202,14 +205,6 @@ table_total_catch <- function(
       scale_amount = 1,
       table_df = final
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

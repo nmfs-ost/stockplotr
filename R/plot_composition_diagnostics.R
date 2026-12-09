@@ -62,6 +62,9 @@ plot_composition_samples <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Older converted Stock Synthesis output has only the per-composition fit
   # tables, not compositions by bin
   if (is_ss3_fit_summary(dat) && !has_bin_comps(dat)) {
@@ -203,6 +206,9 @@ plot_composition_residual_distribution <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   type <- match.arg(type)
   comps <- comp_residuals_or_abort(dat, comp_type = comp_type, fleet = fleet)
   facet_vars <- c(if (length(unique(comps$comp_type)) > 1) "comp_type", "fleet")
@@ -272,6 +278,9 @@ plot_composition_residual_pattern <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   by <- match.arg(by)
   comps <- comp_residuals_or_abort(dat, comp_type = comp_type, fleet = fleet)
   bin_label <- comp_bin_label(comps)
@@ -389,6 +398,9 @@ plot_composition_andre <- function(
   fleet = NULL,
   ncol = NULL
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   comps <- prepare_composition_data(dat, comp_type = "age", fleet = fleet, conditional = TRUE)
   if (length(unique(comps$fleet)) > 1) {
     cli::cli_alert_info(

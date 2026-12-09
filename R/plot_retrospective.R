@@ -84,6 +84,9 @@ plot_retrospective <- function(
   figures_dir = getwd(),
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # plot_biomass, plot_spawning_biomass, plot_fishing_mortality, plot_recruitment, plot_spr
   quantity <- match.arg(quantity, c("biomass", "spawning_biomass", "fishing_mortality", "recruitment", "spr"))
 
@@ -218,14 +221,6 @@ plot_retrospective <- function(
     )
 
     cli::cli_alert_danger("No captions, alt-text, or key quantities were stored at this time.")
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plt

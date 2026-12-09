@@ -27,6 +27,9 @@ plot_age_to_length_conversion <- function(
   interactive = TRUE,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Filter data for age-to-length conversion
   prepared_data <- filter_data(
     dat = dat,
@@ -220,11 +223,7 @@ plot_age_to_length_conversion <- function(
       dir = figures_dir
     )
   } #end make_rda
-  
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-  
+
   # Output final plot
   plt
 }

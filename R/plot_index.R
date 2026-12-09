@@ -84,6 +84,9 @@ plot_index <- function(
   figures_dir = getwd(),
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   if (relative) {
@@ -294,14 +297,6 @@ plot_index <- function(
       dat = dat,
       dir = figures_dir
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plt

@@ -90,6 +90,9 @@ plot_abundance_at_age <- function(
   make_rda = FALSE,
   figures_dir = getwd()
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Filter data
@@ -205,14 +208,6 @@ plot_abundance_at_age <- function(
       fig_or_table = "figure",
       dat
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plot

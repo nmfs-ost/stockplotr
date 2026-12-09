@@ -76,6 +76,9 @@ plot_joint_residuals <- function(
   make_rda = FALSE,
   figures_dir = getwd()
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
   resid <- index_residuals(dat, fleet = fleet, module = module, interactive = interactive)
   if (scaled) {

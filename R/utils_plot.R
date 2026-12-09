@@ -69,6 +69,9 @@ plot_timeseries <- function(
   facet = NULL,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Start plot
   plot <- ggplot2::ggplot()
 
@@ -272,6 +275,9 @@ plot_error <- function(
   hline = TRUE,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   plot <- plot_timeseries(
     dat = dat,
     x = x,
@@ -370,6 +376,9 @@ plot_aa <- function(
   proportional = TRUE,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Make sure age is numeric
   dat <- dat |>
     dplyr::mutate(
@@ -987,6 +996,9 @@ plot_obsvpred <- function(
   group = NULL,
   facet = NULL
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Start plot
   plot <- ggplot2::ggplot()
   # make into new geom?
@@ -1375,6 +1387,9 @@ plot_density <- function(
   n_length_bins,
   ...
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Start plot
   plot <- ggplot2::ggplot()
 
@@ -1425,4 +1440,19 @@ plot_density <- function(
     })
   }
   final
+}
+
+# Removes `selected_model` and `selected_module` from the global environment if they exist
+clear_plot_selections <- function() {
+  # Nested plotting helpers must leave selections available to their caller.
+  scopes <- vapply(
+    sys.frames(),
+    function(frame) exists("..stockplotr_selection_scope..", envir = frame, inherits = FALSE),
+    logical(1)
+  )
+  if (sum(scopes) > 1) return(invisible(NULL))
+
+  names <- intersect(c("selected_model", "selected_module"), ls(.GlobalEnv, all.names = TRUE))
+  rm(list = names, envir = .GlobalEnv)
+  invisible(NULL)
 }

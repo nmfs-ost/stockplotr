@@ -75,6 +75,9 @@ table_biomass_abundance_catch <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
+  ..stockplotr_selection_scope.. <- TRUE
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   named_vec <- c(
@@ -243,14 +246,6 @@ table_biomass_abundance_catch <- function(
   }
 
   rm(biomass_abundance_catch.biomass.units, biomass_abundance_catch.abundance.units, biomass_abundance_catch.catch.units)
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
-  }
 
   final
 }
