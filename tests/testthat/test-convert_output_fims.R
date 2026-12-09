@@ -104,6 +104,23 @@ test_that("FIMS estimates are relabeled and get years and eras", {
   expect_equal(range(convert_fims(est)$year[convert_fims(est)$label == "spawning_biomass"]), c(1, 31))
 })
 
+test_that("FIMS calendar years in year are kept", {
+  # Current FIMS reports calendar years in `year` instead of indices in
+  # `year_i`
+  est <- fims_estimates()
+  names(est)[names(est) == "year_i"] <- "year"
+  est$year <- est$year + 1999
+  expect_message(
+    out <- convert_output(est, models = "fims", start_year = 2001),
+    "start_year"
+  )
+  ssb <- out[out$label == "spawning_biomass", ]
+  expect_equal(range(ssb$year), c(2000, 2030))
+  expect_equal(ssb$era[ssb$year == 2030], "fore")
+  idx <- out[out$label == "index_observed", ]
+  expect_false(anyNA(idx$year))
+})
+
 test_that("FIMS output is read from an rds file", {
   path <- tempfile(fileext = ".rds")
   saveRDS(fims_estimates(), path)

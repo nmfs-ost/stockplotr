@@ -7,9 +7,11 @@
 #' object, or the path to an .rds file containing either.
 #' @param out_new The empty standard output data frame from
 #' [convert_output()].
-#' @param start_year Number. First year of the model. FIMS reports years as
-#' indices (`year_i`, 1 = first model year), which are converted to years as
-#' `year_i + start_year - 1`. NULL keeps the indices.
+#' @param start_year Number. First year of the model, for output from older
+#' versions of FIMS that report years as indices (`year_i`, 1 = first model
+#' year), which are converted to years as `year_i + start_year - 1`. NULL keeps
+#' the indices. Ignored for output with a `year` column, which holds calendar
+#' years.
 #'
 #' @returns A data frame with the columns of `out_new`.
 #'
@@ -46,14 +48,24 @@ conout_fims <- function(file, out_new, start_year = NULL) {
   col <- function(name) {
     if (name %in% names(dat)) dat[[name]] else rep(NA, nrow(dat))
   }
-  year_i <- suppressWarnings(as.numeric(col("year_i")))
-  if (is.null(start_year)) {
-    cli::cli_alert_info(
-      "FIMS reports years as indices (1 = first model year); use {.arg start_year} to convert them to years."
-    )
+  if ("year" %in% names(dat)) {
+    # FIMS reports calendar years in `year`
+    year_i <- suppressWarnings(as.numeric(dat$year))
+    if (!is.null(start_year)) {
+      cli::cli_alert_info("{.arg start_year} is ignored: FIMS reports calendar years in {.field year}.")
+    }
     year <- year_i
   } else {
-    year <- year_i + start_year - 1
+    # Older versions of FIMS report years as indices in `year_i`
+    year_i <- suppressWarnings(as.numeric(col("year_i")))
+    if (is.null(start_year)) {
+      cli::cli_alert_info(
+        "FIMS reports years as indices (1 = first model year); use {.arg start_year} to convert them to years."
+      )
+      year <- year_i
+    } else {
+      year <- year_i + start_year - 1
+    }
   }
   observed <- suppressWarnings(as.numeric(col("observed")))
   observed[observed %in% -999] <- NA

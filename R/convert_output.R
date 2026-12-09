@@ -40,9 +40,10 @@
 #' in the file path provided.
 #'
 #' Default: NULL
-#' @param start_year Number. First year of the model, for FIMS output only.
-#' FIMS reports years as indices (1 = first model year), which are converted
-#' to years when `start_year` is given.
+#' @param start_year Number. First year of the model, for output from older
+#' versions of FIMS only, which report years as indices (1 = first model year);
+#' these are converted to years when `start_year` is given. Current FIMS output
+#' has calendar years in `year`, and `start_year` is ignored.
 #'
 #' Default: NULL (years are left as indices)
 #'
