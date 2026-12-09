@@ -276,12 +276,12 @@ convert_output <- function(
           if (any(grepl("wham_version", names(file)))) {
             cli::cli_alert_info("Processing WHAM output file...")
             "wham"
-          } else if (any(grepl("SEDAR", file))) {
-            cli::cli_alert_info("Processing BAM output file...")
-            "bam"
-          } else {
+          } else if (any(grepl("Data_File", names(file)))) {
             cli::cli_alert_info("Processing SS3 r4ss output file...")
             "ss3"
+          } else { #  (any(grepl("SEDAR", file)))
+            cli::cli_alert_info("Processing BAM output file...")
+            "bam"
           }
         },
         cli::cli_abort("Unknown file type. Please indicate model.")
