@@ -84,7 +84,7 @@ MAA,n_stocks.n_regions.n_years_model.n_ages,Natural mortality at age,Y,
 SSB,n_years_model.n_stocks,Spawning biomass,Y,
 Selpars_re_mats,,Random effects on selectivity parameters,N,
 Nll_index_acomp,n_years_model.n_indices,Index age comps NLL,Y,
-All_NAA_1,2.n_stocks.n_regions.n_years_model.n_ages,Initial numbers at age,Y,
+All_NAA_1,,Initial numbers at age,Y,2.n_stocks.n_regions.n_years_model.n_ages
 Log_SPR_FXSPR,,Spawning biomass per recruit at FXSPR,Y,n_years_model.(n_stocks+1)
 Pred_indices,n_years_model.n_indices,Predicted indices of abundance,Y,
 Log_SPR0_static,,Equilibrium unfished spawner per recruit,Y,1.(n_stocks+1)

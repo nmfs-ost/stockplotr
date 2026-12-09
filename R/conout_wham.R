@@ -16,7 +16,7 @@ assign_wham_dimensions <- function(output_file) {
 
   dim_list <- list(
     # n_years_model <- inp$data$n_years_model
-    n_years_model = paste0("year_", inp$years),
+    n_years_model = inp$years, # paste0("year_", inp$years),
     # n_fleets <- inp$data$n_fleets
     n_fleets = inp$fleet_names,
     # n_indices <- inp$data$n_indices
@@ -25,14 +25,14 @@ assign_wham_dimensions <- function(output_file) {
     n_stocks = inp$stock_names,
     # n_iter # can't find
     # n_ages <- inp$data$n_ages
-    n_ages = paste0("age_", inp$ages.lab),
+    n_ages = inp$ages.lab, # paste0("age_", inp$ages.lab),
     # n_regions <- inp$data$n_regions
     n_regions = inp$region_names,
     # n_years_Ecov <- inp$data$n_years_Ecov
-    n_years_Ecov = paste0("year_", inp$years_Ecov),
-    n_Ecov = paste0("ecov_", inp$data$n_Ecov),
+    n_years_Ecov = inp$years_Ecov, # paste0("year_", inp$years_Ecov),
+    n_Ecov = inp$data$n_Ecov, # paste0("ecov_", inp$data$n_Ecov),
     Encov = inp$Ecov_names,
-    n_seasons = paste0("season_", seq_along(inp$data$n_seasons))
+    n_seasons = inp$data$n_seasons # paste0("season_", seq_along(inp$data$n_seasons))
     # Scalar # can't find
   )
   if (any(grepl("\\+", dim_list$n_ages))) dim_list$n_ages <- stringr::str_replace_all(dim_list$n_ages, "[\\+]*", "")
@@ -92,6 +92,7 @@ assign_wham_dimensions <- function(output_file) {
       ))
     }
   }
+  output_file$rep <- rep
   return(output_file)
 }
 
@@ -100,11 +101,15 @@ conout_wham <- function(
   out_new,
   fleet_names = NULL) {
   # read file
-   if (is.character(file)) {
+  if (is.character(file)) {
     dat <- readRDS(file)
   } else {
     dat <- file
   }
+
+  # assing dimensions before unpacking
+  dat2 <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
+
   # Manipulating data set
   # conditional statement for age or year
   # data named estimate
