@@ -1,3 +1,8 @@
+#' @details
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#'
 #' @keywords internal
 "_PACKAGE"
 
