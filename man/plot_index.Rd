@@ -105,14 +105,6 @@ standard error. Uncertainty labeled "se", "sd", or "log_sd" is used as
 \eqn{\sigma = \sqrt{\log(1 + CV^2)}}. Observations without an
 uncertainty have no interval.
 
-Intervals assume lognormal observation errors, as in Stock
-Synthesis, FIMS, BAM, and Rceattle: \eqn{o \exp(\pm z \cdot \sigma)},
-where \eqn{o} is the observed index and \eqn{\sigma} is its log-scale
-standard error. Uncertainty labeled "se", "sd", or "log_sd" is used as
-\eqn{\sigma}, and a coefficient of variation ("cv") is converted to
-\eqn{\sigma = \sqrt{\log(1 + CV^2)}}. Observations without an
-uncertainty have no interval.
-
 The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object

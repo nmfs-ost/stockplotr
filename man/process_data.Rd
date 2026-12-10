@@ -50,7 +50,7 @@ dataframe output from \link[stockplotr]{filter_data}.
 \examples{
 {
   filtered <- stockplotr::filter_data(
-    dat = stockplotr:::example_data,
+    dat = stockplotr::example_data,
     label_name = "fishing_mortality$",
     geom = "line",
     module = "TIME_SERIES"

@@ -47,17 +47,22 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' plot_timeseries(dat,
-#'   x = "year",
-#'   y = "estimate",
+#' # Total biomass over time, prepared as the plot_*() functions do
+#' dat <- filter_data(
+#'   dat = stockplotr::example_data,
+#'   label_name = "^biomass$",
 #'   geom = "line",
-#'   xlab = "Year",
-#'   ylab = "Biomass",
-#'   group = "fleet",
-#'   facet = "area"
+#'   module = "TIME_SERIES",
+#'   interactive = FALSE
 #' )
-#' }
+#' processed <- process_data(dat)
+#' plot_timeseries(
+#'   dat = processed[[1]],
+#'   ylab = "Biomass (mt)",
+#'   group = processed[[2]],
+#'   facet = processed[[3]]
+#' ) +
+#'   theme_noaa()
 plot_timeseries <- function(
   dat,
   x = "year",
@@ -831,6 +836,12 @@ get_id <- function(dat) {
 #'
 #' @returns the value of the reference point name found in the dat file.
 #' @export
+#' @examples
+#' # Spawning biomass at MSY ("spawning_biomass_msy" in the label column)
+#' calculate_reference_point(
+#'   dat = stockplotr::example_data,
+#'   reference_name = "spawning biomass msy"
+#' )
 calculate_reference_point <- function(
   dat,
   reference_name,
@@ -975,6 +986,24 @@ check_grouping <- function(dat) {
 #' @returns A plot of observed vs. predicted data for a stock assessment report.
 #' @export
 #'
+#' @examples
+#' # Observed (points) and predicted (line) index of one fleet
+#' dat <- filter_data(
+#'   dat = stockplotr::vermilion_snapper,
+#'   label_name = "^index_(observed|predicted)$",
+#'   geom = "line",
+#'   group = "fleet",
+#'   interactive = FALSE
+#' )
+#' processed <- process_data(dat, group = "fleet")
+#' plot_obsvpred(
+#'   dat = subset(processed[[1]], !is.na(estimate) & group_var == "rhb"),
+#'   observed_label = "index_observed",
+#'   predicted_label = "index_predicted",
+#'   ylab = "Index",
+#'   group = processed[[2]]
+#' ) +
+#'   theme_noaa()
 plot_obsvpred <- function(
   dat,
   x = "year",

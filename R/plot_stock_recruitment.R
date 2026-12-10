@@ -30,7 +30,7 @@
 #'
 #' @examples
 #' plot_stock_recruitment(
-#'   dat = stockplotr:::example_data,
+#'   dat = stockplotr::example_data,
 #'   interactive = FALSE,
 #'   spawning_biomass_label = "metric tons",
 #'   recruitment_label = "metric tons",

@@ -86,7 +86,7 @@ containing associated caption and alternative text for the figure.
 }
 \examples{
 plot_natural_mortality(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   module = "Natural_Mortality",
   interactive = FALSE
 )
