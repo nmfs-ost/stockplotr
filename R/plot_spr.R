@@ -48,7 +48,6 @@ plot_spr <- function(
   ylab = NULL,
   ...
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   check_data(dat)

@@ -62,7 +62,6 @@ plot_composition_samples <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   # Older converted Stock Synthesis output has only the per-composition fit
@@ -206,7 +205,6 @@ plot_composition_residual_distribution <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   type <- match.arg(type)
@@ -278,7 +276,6 @@ plot_composition_residual_pattern <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   by <- match.arg(by)
@@ -398,7 +395,6 @@ plot_composition_andre <- function(
   fleet = NULL,
   ncol = NULL
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   comps <- prepare_composition_data(dat, comp_type = "age", fleet = fleet, conditional = TRUE)
