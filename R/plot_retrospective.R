@@ -339,7 +339,7 @@ plot_retrospective_recruitment <- function(
 
 
   if (n_models == 1) {
-    cli::cli_alert_info("Only 1 model detected in `dat`. Function expects multiple models corresponding to unique retrospective peels.")
+    cli::cli_abort("Only 1 model detected in `dat`. Function expects multiple models corresponding to unique retrospective peels.")
   }
 
   if (is.null(names(end_years))) {
