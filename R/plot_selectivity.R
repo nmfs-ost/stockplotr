@@ -313,6 +313,9 @@ plot_selectivity <- function(
 
   # Make RDA
   if (make_rda) {
+
+    selectivity.plot.type <- paste(stringr::str_to_sentence(geom), "plot")
+
     # Obtain relevant key quantities for captions/alt text
     selectivity.type.cap <- ifelse(type == "length",
       "Length",
@@ -341,8 +344,12 @@ plot_selectivity <- function(
       as.numeric() |>
       round(digits = 3)
 
+    selectivity.y.min <- min(prepared_data$estimate)
+    selectivity.y.max <- max(prepared_data$estimate)
+
     # calculate & export key quantities
     export_kqs(
+      selectivity.plot.type,
       selectivity.type.cap,
       selectivity.type.low,
       selectivity.x.min,
@@ -350,11 +357,14 @@ plot_selectivity <- function(
       selectivity.x,
       selectivity.start.year,
       selectivity.end.year,
+      selectivity.y.min,
+      selectivity.y.max,
       dir = figures_dir
     )
 
     # Add key quantities to captions/alt text
     insert_kqs(
+      selectivity.plot.type,
       selectivity.type.cap,
       selectivity.type.low,
       selectivity.x.min,
@@ -362,6 +372,8 @@ plot_selectivity <- function(
       selectivity.x,
       selectivity.start.year,
       selectivity.end.year,
+      selectivity.y.min,
+      selectivity.y.max,
       dir = figures_dir
     )
 
