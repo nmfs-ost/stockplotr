@@ -21,7 +21,7 @@ create_retro_data <- function() {
     )
 }
 
-test_that("retrospective_squid generates plots without errors", {
+test_that("retrospective_recruitment generates plots without errors", {
   prepared <- create_retro_data()
   testthat::local_mocked_bindings(
     check_data = function(...) NULL,
@@ -29,10 +29,10 @@ test_that("retrospective_squid generates plots without errors", {
     .package = "stockplotr"
   )
 
-  expect_no_error(plot_retrospective_squid(prepared))
-  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-2))
-  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-2, relative = TRUE))
-  expect_no_error(plot_retrospective_squid(prepared, end_years = 0:-10, relative = FALSE, interactive = FALSE))
+  expect_no_error(plot_retrospective_recruitment(prepared))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2, relative = TRUE))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-10, relative = FALSE, interactive = FALSE))
 
 })
 
@@ -46,7 +46,7 @@ test_that("squid plot labels each cohort at the appropriate endpoint", {
   )
 
   for (relative in c(FALSE, TRUE)) {
-    plot <- plot_retrospective_squid(prepared, end_years = 0:-2, relative = relative, interactive = FALSE)
+    plot <- plot_retrospective_recruitment(prepared, end_years = 0:-2, relative = relative, interactive = FALSE)
 
     built <- ggplot2::ggplot_build(plot)
     label_layer <- which(vapply(plot$layers, function(layer) {

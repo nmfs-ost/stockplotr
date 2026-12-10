@@ -280,7 +280,7 @@ plot_retrospective <- function(
 #' @examples
 #' \dontrun{
 #'
-#' plot_retrospective_squid(
+#' plot_retrospective_recruitment(
 #'   dat = ss3_simple,
 #'   end_years = 0:-5
 #' ) 
@@ -293,7 +293,7 @@ plot_retrospective <- function(
 #' names(x) <- paste0("retro-",0:10)
 #' retrospective_dat <- convert_output(x)
 #'
-#' plot_retrospective_squid(
+#' plot_retrospective_recruitment(
 #'   dat = retrospective_dat,
 #'   end_years = 0:10, # ten years of retrospective peels
 #'   cohort_years = 2010:2024, # plot these 15 cohorts
@@ -302,7 +302,7 @@ plot_retrospective <- function(
 #'   module = "recruit"
 #' )
 #' }
-plot_retrospective_squid <- function(
+plot_retrospective_recruitment <- function(
   dat,
   end_years = NULL,
   cohort_years = NULL,
