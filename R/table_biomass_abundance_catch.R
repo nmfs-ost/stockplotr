@@ -75,7 +75,6 @@ table_biomass_abundance_catch <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   check_data(dat)

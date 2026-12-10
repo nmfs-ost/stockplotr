@@ -27,7 +27,6 @@ plot_age_to_length_conversion <- function(
   interactive = TRUE,
   ...
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   # Filter data for age-to-length conversion

@@ -65,7 +65,6 @@ plot_composition_distribution <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   comps <- prepare_composition_data(dat, comp_type = comp_type, fleet = fleet)
@@ -221,7 +220,6 @@ plot_composition_bubble <- function(
   direction = "v",
   conditional = FALSE
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   value <- match.arg(value)
@@ -330,7 +328,6 @@ plot_composition_bubble <- function(
 #'   ncol = 1
 #' )
 plot_composition_residuals <- function(dat, ...) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   plot_composition_bubble(dat, value = "pearson", ...)
@@ -380,7 +377,6 @@ plot_composition_sexratio <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   comps <- prepare_composition_data(dat, comp_type = comp_type, fleet = fleet)
@@ -551,7 +547,6 @@ plot_composition_francis <- function(
   ncol = NULL,
   direction = "v"
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   comps <- prepare_composition_data(dat, comp_type = comp_type, fleet = fleet)

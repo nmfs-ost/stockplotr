@@ -84,7 +84,6 @@ plot_retrospective <- function(
   figures_dir = getwd(),
   ...
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   # plot_biomass, plot_spawning_biomass, plot_fishing_mortality, plot_recruitment, plot_spr

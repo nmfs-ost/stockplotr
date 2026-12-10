@@ -42,7 +42,6 @@ plot_selectivity <- function(
   figures_dir = getwd(),
   ...
 ) {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   check_data(dat)

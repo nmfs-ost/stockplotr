@@ -1,6 +1,5 @@
 # AFSC Tier Table
 table_afsc_tier <- function() {
-  ..stockplotr_selection_scope.. <- TRUE
   on.exit(clear_plot_selections(), add = TRUE)
 
   # REMINDERS: add in code that
