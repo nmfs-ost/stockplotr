@@ -77,12 +77,12 @@ use them in groupings and/or facetting.
 }
 \examples{
 plot_recruitment_deviations(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   interactive = FALSE,
   size = 1.5
 )
 plot_recruitment_deviations(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   era = "early",
   interactive = FALSE,
   shape = 2

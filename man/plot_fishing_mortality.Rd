@@ -109,14 +109,14 @@ containing associated caption and alternative text for the figure.
 }
 \examples{
 plot_fishing_mortality(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   ref_line = c("target" = 0.2),
   group = "fleet",
   interactive = FALSE,
   module = "TIME_SERIES"
 )
 plot_fishing_mortality(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   ref_line = c("target" = 0.2),
   group = "none",
   interactive = FALSE,

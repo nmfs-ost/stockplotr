@@ -41,7 +41,7 @@
 #'
 #' @examples {
 #'   filtered <- stockplotr::filter_data(
-#'     dat = stockplotr:::example_data,
+#'     dat = stockplotr::example_data,
 #'     label_name = "fishing_mortality$",
 #'     geom = "line",
 #'     module = "TIME_SERIES"
@@ -359,7 +359,7 @@ process_data <- function(
 #'
 #' @examples {
 #'   filtered <- filter_data(
-#'     dat = stockplotr:::example_data,
+#'     dat = stockplotr::example_data,
 #'     label = "landings",
 #'     geom = "line",
 #'     era = "time"

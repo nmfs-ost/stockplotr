@@ -17,16 +17,14 @@
 #'
 #' @examples
 #' plot_spr(
-#'   dat = stockplotr:::example_data,
-#'   unit_label = "metric tons",
+#'   dat = stockplotr::example_data,
 #'   group = NULL,
 #'   interactive = FALSE,
 #'   make_rda = FALSE,
 #'   ylab = "SPR"
 #' )
 #' plot_spr(
-#'   dat = stockplotr:::example_data,
-#'   unit_label = "metric tons",
+#'   dat = stockplotr::example_data,
 #'   facet = NULL,
 #'   module = "DERIVED_QUANTITIES",
 #'   interactive = FALSE,
