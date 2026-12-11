@@ -47,6 +47,10 @@
 #' expected given the fit and the observation error; observed discards
 #' outside the ribbon are poorly fit. Discards with another type of
 #' uncertainty are drawn without intervals.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @note
 #' All plotting functions automatically recognize indexing variables and will
@@ -97,6 +101,8 @@ plot_discard <- function(
   figures_dir = getwd(),
   ...
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
   geom <- rlang::arg_match0(geom, c("line", "point", "bar"))
   if (!is.numeric(tolerance) || length(tolerance) != 1 || tolerance < 0) {
@@ -266,14 +272,6 @@ plot_discard <- function(
       dir = figures_dir,
       scale_amount = scale_amount
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

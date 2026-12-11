@@ -1426,3 +1426,10 @@ plot_density <- function(
   }
   final
 }
+
+# Removes `selected_model` and `selected_module` from the global environment if they exist
+clear_plot_selections <- function() {
+  names <- intersect(c("selected_model", "selected_module"), ls(.GlobalEnv, all.names = TRUE))
+  rm(list = names, envir = .GlobalEnv)
+  invisible(NULL)
+}

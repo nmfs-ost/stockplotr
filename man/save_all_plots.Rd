@@ -70,6 +70,10 @@ plotting functions for greater customization of figures and tables.
 \details{
 The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 \dontrun{

@@ -11,6 +11,10 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'
@@ -46,6 +50,8 @@ plot_recruitment <- function(
   make_rda = FALSE,
   figures_dir = getwd()
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Extract recruitment
@@ -196,14 +202,6 @@ plot_recruitment <- function(
       dat = dat,
       dir = figures_dir
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

@@ -15,6 +15,11 @@
 #' @return A formatted gt table object.
 #' @details We would like to thank Dan Hennen for sharing his projections table
 #' function code, which served as the foundation for this function.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#' 
 #'
 #' @export
 #' @examples
@@ -41,6 +46,8 @@ table_projections <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # check if catch in data else landings
@@ -182,14 +189,6 @@ table_projections <- function(
       scale_amount = 1,
       table_df = final$`_data`
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

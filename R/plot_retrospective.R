@@ -39,6 +39,10 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @note
 #' All plotting functions automatically recognize indexing variables and will
@@ -84,6 +88,8 @@ plot_retrospective <- function(
   figures_dir = getwd(),
   ...
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # plot_biomass, plot_spawning_biomass, plot_fishing_mortality, plot_recruitment, plot_spr
   quantity <- match.arg(quantity, c("biomass", "spawning_biomass", "fishing_mortality", "recruitment", "spr"))
 
@@ -218,14 +224,6 @@ plot_retrospective <- function(
     )
 
     cli::cli_alert_danger("No captions, alt-text, or key quantities were stored at this time.")
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plt

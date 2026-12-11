@@ -62,6 +62,10 @@ proportions. Females and males are colored with the two ends of
 If more than one fleet is plotted without aggregating, panels are
 created for every fleet and year combination; use \code{fleet} to focus on one
 fleet at a time.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \section{Equivalent plots in other packages}{
 

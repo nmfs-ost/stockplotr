@@ -37,6 +37,11 @@
 #' @details This plot is made only when catch or landings are explicitly named
 #' in the output file. The current plot function does not combine all sources of
 #' catch.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#' 
 #' The input is from an assessment model output file
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
@@ -78,6 +83,8 @@ plot_catch_at_age <- function(
   make_rda = FALSE,
   figures_dir = getwd()
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # Filter data
@@ -189,14 +196,6 @@ plot_catch_at_age <- function(
       dir = figures_dir,
       dat
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   plot
