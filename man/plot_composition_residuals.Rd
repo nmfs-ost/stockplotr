@@ -21,6 +21,18 @@ A convenience wrapper around \code{\link[=plot_composition_bubble]{plot_composit
 \code{value = "pearson"}. Residuals are taken from \code{dat} when supplied or
 calculated by \code{\link[=prepare_composition_data]{prepare_composition_data()}} assuming a multinomial distribution.
 }
+\details{
+Panels are created for each fleet, and for each sex when
+compositions are sex-specific. For Pearson residuals, filled bubbles are
+positive residuals (observed > expected) and open bubbles are negative
+residuals (observed < expected), with bubble area proportional to the
+absolute value of the residual. The maximum absolute residual for each
+panel is included in the panel label.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
+}
 \section{Equivalent plots in other packages}{
 
 r4ss: \code{r4ss::SSplotComps()} subplot 2 for residuals by

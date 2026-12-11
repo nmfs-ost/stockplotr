@@ -47,6 +47,10 @@
 #' expected given the fit and the observation error; observed discards
 #' outside the ribbon are poorly fit. Discards with another type of
 #' uncertainty are drawn without intervals.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @note
 #' All plotting functions automatically recognize indexing variables and will

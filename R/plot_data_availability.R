@@ -40,10 +40,13 @@
 #' and observations coded as missing (-999) are not data. Other types of
 #' input (e.g., "weight_at_age") are not observations and are not shown.
 #'
-#' All
-#' modules are plotted, so `interactive` is not used; it is accepted for
+#' All modules are plotted, so `interactive` is not used; it is accepted for
 #' consistency with the other plotting functions (e.g., in
 #' [save_all_plots()]).
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @export
 #'

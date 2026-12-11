@@ -71,10 +71,13 @@ FIMS input data are found by their \code{type}: "landings" or "catch"
 and observations coded as missing (-999) are not data. Other types of
 input (e.g., "weight_at_age") are not observations and are not shown.
 
-All
-modules are plotted, so \code{interactive} is not used; it is accepted for
+All modules are plotted, so \code{interactive} is not used; it is accepted for
 consistency with the other plotting functions (e.g., in
 \code{\link[=save_all_plots]{save_all_plots()}}).
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_data_availability(stockplotr::example_data)

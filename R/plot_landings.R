@@ -54,6 +54,11 @@
 #' outside the ribbon are poorly fit. Landings are often given a small
 #' observation error (e.g., a standard error of 0.01 in Stock Synthesis),
 #' so their intervals can be narrow.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#' 
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'

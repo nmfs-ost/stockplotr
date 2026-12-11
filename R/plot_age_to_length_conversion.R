@@ -4,6 +4,8 @@
 #' realized growth-derived output.
 #' 
 #' @inheritParams plot_spawning_biomass
+#' @inherit plot_spawning_biomass details
+#' 
 #' @param ... Arguments called from \link[ggridges]{geom_density_ridges}
 #' @examples
 #' \dontrun{

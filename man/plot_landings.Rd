@@ -160,6 +160,10 @@ expected given the fit and the observation error; observed landings
 outside the ribbon are poorly fit. Landings are often given a small
 observation error (e.g., a standard error of 0.01 in Stock Synthesis),
 so their intervals can be narrow.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_landings(

@@ -44,9 +44,13 @@
 #' Default: the working directory (`getwd()`)
 #'
 #' @returns A table of biomass, abundance, catch, and spawning biomass.
-#' @details There are
-#' options to return a [gt::gt()] object or export an rda object containing
+#' @details There are options to return a [gt::gt()] object or export an rda object containing
 #' a gt-based table, caption, and LaTeX-based table.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#' 
 #' @seealso [convert_output()], [filter_data()], [process_table()], [export_kqs()], [insert_kqs()], [create_rda()]
 #' @export
 #'

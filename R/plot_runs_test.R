@@ -26,6 +26,10 @@
 #' predicted value are reported in a message, and output from more than one
 #' model or with values that cannot be told apart is an error. Years with no
 #' observed index (BAM reports every year) are not observations.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @references Carvalho, F., et al. 2017. Can diagnostic tests help identify
 #' model misspecification in integrated stock assessments? Fisheries Research
