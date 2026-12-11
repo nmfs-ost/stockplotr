@@ -5,13 +5,17 @@ had.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/Gulf of M
 had.obj <- "GOMHADwham2024MTA.rds"
 output_file <- file.path(had.dir, had.obj)
 
+# More complex example for testing
+proj.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/test_projection.rda"
+
 # read in WHAM model object
 haddock <- readRDS(output_file)
+load(proj.dir) # proj
 
-assign_wham_dimensions <- function(output_file) {
+assign_wham_dimensions <- function(dat) {
   # Dimensions
   # set dimensions of the output object before transforming
-  inp <- output_file$input
+  inp <- dat$input
   # n_project_years <- inp$data$n_years_proj
 
   dim_list <- list(
@@ -43,7 +47,7 @@ assign_wham_dimensions <- function(output_file) {
     dplyr::select("param_name", "Dimensions")
 
   # Output
-  rep <- output_file$rep
+  rep <- dat$rep
   names(rep) <- tolower(names(rep))
 
   # Assign the dimensions of rep from the wham_dimensions dataframe and created objects from the input
@@ -92,8 +96,7 @@ assign_wham_dimensions <- function(output_file) {
       ))
     }
   }
-  output_file$rep <- rep
-  return(output_file)
+  rep
 }
 
 conout_wham <- function(
@@ -108,7 +111,7 @@ conout_wham <- function(
   }
 
   # assing dimensions before unpacking
-  dat2 <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
+  output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
 
   # Manipulating data set
   # conditional statement for age or year
