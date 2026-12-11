@@ -6,6 +6,8 @@
 \usage{
 plot_selectivity(
   dat,
+  geom = "line",
+  contours = NULL,
   unit_label = NULL,
   group = NULL,
   facet = NULL,
@@ -23,6 +25,15 @@ returned from \link[stockplotr]{convert_output}.
 
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
+
+\item{geom}{String. Type of plot to generate.
+Options are "line", "heatmap", or "ridge".
+Default: "line"}
+
+\item{contours}{Numeric. Vector of contour level to plot on heatmap geom.
+If NULL, no contour lines are plotted. Only valid when \code{geom="heatmap"}
+
+Default: NULL}
 
 \item{unit_label}{units for length-based selectivity.
 
@@ -81,6 +92,21 @@ The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object
 containing associated caption and alternative text for the figure.
+Adjacent available years with exactly matching estimates at every age or
+length are plotted once per model and indexing combination in line and ridge
+plots, even when supplied block labels differ. Merged runs use their observed
+year ranges as the block label, with gaps shown separately; a supplied label
+is retained for an unambiguous run with one label. Changes in bin coverage
+or estimates start a new run. The first year's data, including uncertainty,
+represents each run. Heatmaps retain every available year.
+Line and ridge plots show separate legend entries for each fleet and block
+when fleet is available. Entries are grouped by fleet and use the same color
+for the same block across fleets and models.
+Blocks are detected before calling \code{\link[=process_data]{process_data()}} with \code{group = "block"}
+for automatic grouping and facet detection. Its grouping metadata is used,
+but the locally blocked rows are retained to preserve distinct time blocks.
+Heatmaps and ridge plots use wrapped facets for requested and detected
+indexing variables and separate panels for multiple models.
 }
 \examples{
 plot_selectivity(
@@ -93,6 +119,7 @@ plot_selectivity(
   dat = stockplotr::example_data,
   module = "LEN_SELEX",
   unit_label = "cm",
+  contours = c(0.1, 0.5, 0.99),
   make_rda = FALSE
 )
 }

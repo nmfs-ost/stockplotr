@@ -147,9 +147,7 @@ process_data <- function(
 
     # add any remaining index_variables into facet
     if (length(index_variables) > 0) {
-      if (!is.null(facet) && facet %in% index_variables) {
-        index_variables <- index_variables[-grep(facet, index_variables)]
-      }
+      index_variables <- setdiff(index_variables, facet)
       facet <- c(facet, index_variables)
     }
   } else if (length(index_variables) > 0) {

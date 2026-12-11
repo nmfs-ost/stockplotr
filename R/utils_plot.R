@@ -231,16 +231,7 @@ plot_timeseries <- function(
 
   # Check if facet(s) are desired
   if (!is.null(facet) & length(facet) > 0) {
-    facet <- paste("~", paste(facet, collapse = " + "))
-    facet_formula <- stats::reformulate(facet)
-
-    final <- final + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
-      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
-      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
-
-      # Combine into "Variable: Value" format
-      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
-    })
+    final <- final + facet_wrap_indexed(facet, normalize = FALSE)
   }
   final
 }
@@ -433,20 +424,155 @@ plot_aa <- function(
   # Facet plot if groups are present
   if (!is.null(facet)) {
     if (length(unique(dat$model)) > 1) facet <- c(facet, "model")
-    # Replace spaces with underscores
+    if (length(facet) == 0) {
+      cli::cli_abort("{.arg facet} must be NULL or contain at least one facet variable.")
+    }
     facet <- gsub(" ", "_", facet)
-    # If facet is a vector, paste together with +
-    facet <- paste("~ ", paste(facet, collapse = " + "))
-    facet_formula <- stats::reformulate(facet)
-    # facet_formula <- stats::reformulate(facet)
-    plot <- plot + ggplot2::facet_wrap(facet_formula, labeller = function(labels) {
-      # Clean column names (e.g., "growth_pattern" -> "Growth Pattern")
-      names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
-      # Combine into "Variable: Value" format
-      lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
-    })
+    plot <- plot + facet_wrap_indexed(facet, normalize = FALSE)
   }
   plot
+}
+
+#' Create wrapped facets for indexing variables
+#'
+#' Facet labels combine each variable's title-cased name and value.
+#'
+#' @param facet Character vector of facet variables or expressions, or NULL for
+#'   no facets.
+#' @param scales String. Scale behavior passed to [ggplot2::facet_wrap()].
+#'   Default: "fixed".
+#' @param normalize Logical. If TRUE, replace spaces with underscores and
+#'   remove duplicate facet entries. Default: TRUE.
+#'
+#' @returns A ggplot2 facet object, or NULL if `facet` is empty.
+#' @noRd
+facet_wrap_indexed <- function(facet, scales = "fixed", normalize = TRUE) {
+  if (length(facet) == 0) return(NULL)
+
+  if (normalize) facet <- unique(gsub(" ", "_", facet))
+  facet_formula <- stats::reformulate(paste("~ ", paste(facet, collapse = " + ")))
+  ggplot2::facet_wrap(facet_formula, scales = scales, labeller = function(labels) {
+    names(labels) <- tools::toTitleCase(gsub("_", " ", names(labels)))
+    lapply(names(labels), function(var) paste0(var, ": ", labels[[var]]))
+  })
+}
+
+#' Create heatmap plot
+#' 
+#' @param dat Data frame. Filtered data frame from standard output file(s) preformatted for
+#'  the target label from \link[stockplotr]{filter_data}
+#' @param x String. Column name of data used to plot on the x-axis
+#'
+#' Default: "year"
+#' @param y String. Column name of data used to plot on the y-axis
+#'
+#' Default: "age"
+#' @param z String. Column name of data used to determine the fill color of the heatmap.
+#'
+#' Default: "estimate"
+#' @param xlab String. X-axis label
+#'
+#' Default: "Year"
+#' @param ylab String. Y-axis label. If NULL, it will be set to the name
+#'  of `y`.
+#'
+#' Default: NULL
+#' @param facet Character vector. Column name or names used for faceting
+#' (e.g. "year", "area", etc.)
+#'
+#' Default: NULL
+#' @param contours Numeric. Vector of contour levels to plot on the heatmap.
+#' If NULL, no contour lines are plotted.
+#'
+#' Default: NULL
+#' 
+#' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
+#'
+#'
+#' @returns Create a heatmap plot for a stock assessment report.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' plot_heatmap(dat,
+#'   x = "year",
+#'   y = "ageg",
+#'   z = "estimate",
+#'   xlab = "Year",
+#'   ylab = "Age",
+#'   facet = "fleet",
+#'   contours = c(0.1, 0.5, 0.99)
+#' )
+#' }
+plot_heatmap <- function(
+  dat,
+  x = "year",
+  y = "age",
+  z = "estimate",
+  xlab = "Year",
+  ylab = "Age",
+  facet = NULL,
+  contours = NULL,
+  ...
+){
+
+  # Caclaulate x-axis breaks
+  x_n_breaks <- axis_breaks(dat[[x]])
+  # Calculate y-axis breaks
+  y_n_breaks <- axis_breaks(dat[[y]])
+
+  plot <- ggplot2::ggplot()+
+    ggplot2::geom_tile(
+      data = dat,
+      ggplot2::aes(
+        x = .data[[x]],
+        y = .data[[y]],
+        color = .data[[z]],
+        fill = .data[[z]],
+      )
+    ) +
+    ggplot2::labs(
+      x = xlab,
+      y = ylab
+    ) + 
+    # Add axis breaks
+    ggplot2::scale_x_continuous(
+      breaks = x_n_breaks,
+      guide = ggplot2::guide_axis(minor.ticks = TRUE)
+    ) +
+    ggplot2::scale_y_continuous(
+      breaks = y_n_breaks,
+      guide = ggplot2::guide_axis(minor.ticks = TRUE)
+    ) +
+    # ggplot2::coord_cartesian(expand = FALSE)
+    # add noaa theme
+    theme_noaa()
+
+  if (length(facet) > 0) {
+    if (length(unique(dat$model)) > 1) facet <- c(facet, "model")
+    facet <- unique(gsub(" ", "_", facet))
+  }
+
+  if(!is.null(contours) && length(contours) > 0){
+    contour_data <- dat |>
+      dplyr::group_by(dplyr::across(dplyr::all_of(facet))) |>
+      dplyr::mutate(.contour_group = dplyr::cur_group_id()) |>
+      dplyr::ungroup()
+    plot  <- plot + ggplot2::geom_contour(
+      data = contour_data,
+      ggplot2::aes(
+        x = .data[[x]],
+        y = .data[[y]],
+        z = .data[[z]],
+        group = .data[[".contour_group"]]
+      ),
+      # color=c("green", "orange", "red"), 
+      breaks=contours
+    )
+  }
+
+  plot + facet_wrap_indexed(facet)
 }
 
 #------------------------------------------------------------------------------
@@ -1425,4 +1551,148 @@ plot_density <- function(
     })
   }
   final
+}
+
+#' Create a ggplot Legend grouped by fleet
+#' 
+#' Formats a complex ggplot legend for cases of time-varying
+#' aesthetic combinations involving fleets and time-blocs (currently
+#' only `plot_selectivity`)
+#' 
+#' @param plot A ggplot object containing line, ribbon, or ridge layers with fleet and block aesthetics.
+#' 
+#' @return A ggplot object with a grouped legend for fleet and block combinations.
+#' @seealso [plot_selectivity]
+#' 
+#' @export
+#' 
+#' @examples
+#' \dontrun{
+#'   plot <- plot_selectivity(example_data, geom="line")
+#'   plot <- add_grouped_legend(plot)+theme_noaa()
+#' }
+#' 
+add_grouped_legend <- function(plot) {
+  if (!ggplot2::is_ggplot(plot)) {
+    cli::cli_abort("{.arg plot} must be a ggplot object.")
+  }
+  layer_indexes <- which(vapply(plot$layers, function(layer) {
+    inherits(layer$geom, c("GeomPath", "GeomRibbon", "GeomRidgeline"))
+  }, logical(1)))
+  if (length(layer_indexes) == 0L) {
+    cli::cli_abort("{.arg plot} must contain a line, ribbon, or ridge layer.")
+  }
+
+  layer_data <- lapply(layer_indexes, function(i) {
+    plot$layers[[i]]$layer_data(plot$data)
+  })
+  if (!all(vapply(layer_data, is.data.frame, logical(1)))) {
+    cli::cli_abort("Line, ribbon, and ridge layers must have data frames.")
+  }
+  mapped_fill <- vapply(seq_along(layer_indexes), function(j) {
+    layer <- plot$layers[[layer_indexes[j]]]
+    nrow(layer_data[[j]]) > 0L &&
+      "fill" %in% layer$geom$aesthetics() &&
+      is.null(layer$aes_params$fill) &&
+      (!is.null(layer$mapping$fill) ||
+        (layer$inherit.aes && !is.null(plot$mapping$fill)))
+  }, logical(1))
+  for (j in seq_along(layer_indexes)) {
+    if (nrow(layer_data[[j]]) == 0L) {
+      plot$layers[[layer_indexes[j]]]$show.legend <- FALSE
+    }
+  }
+  has_fleet <- any(vapply(layer_data, function(dat) {
+    "fleet" %in% names(dat) && any(!is.na(dat$fleet))
+  }, logical(1)))
+
+  if (has_fleet) {
+    if (!all(vapply(layer_data, function(dat) {
+      all(c("fleet", "block") %in% names(dat))
+    }, logical(1)))) {
+      cli::cli_abort("Each line, ribbon, and ridge layer must contain {.field fleet} and {.field block}.")
+    }
+    layer_names <- unique(unlist(lapply(layer_data, names)))
+    key_col <- utils::tail(make.unique(c(layer_names, "fleet_block_key")), 1)
+    fleet_blocks <- dplyr::bind_rows(lapply(layer_data, function(dat) {
+      dplyr::distinct(dat, fleet, block)
+    })) |>
+      dplyr::distinct(fleet, block) |>
+      dplyr::mutate("{key_col}" := make.unique(as.character(glue::glue("{fleet}_{block}"))))
+
+    block_levels <- sort(unique(fleet_blocks$block[!is.na(fleet_blocks$block)]))
+    block_colors <- theme_noaa()$palette.colour.discrete(length(block_levels))
+    colors <- ifelse(
+      is.na(fleet_blocks$block),
+      "grey50",
+      block_colors[match(fleet_blocks$block, block_levels)]
+    )
+    color_values <- stats::setNames(colors, fleet_blocks[[key_col]])
+
+    for (j in seq_along(layer_indexes)) {
+      i <- layer_indexes[j]
+      plot$layers[[i]]$data <- dplyr::left_join(layer_data[[j]], fleet_blocks, by = c("fleet", "block"))
+      plot$layers[[i]]$mapping$colour <- ggplot2::aes(colour = .data[[key_col]])$colour
+      if (mapped_fill[j]) {
+        plot$layers[[i]]$mapping$fill <- ggplot2::aes(fill = .data[[key_col]])$fill
+      }
+      plot$layers[[i]]$mapping$group <- if ("model" %in% names(layer_data[[j]])) {
+        ggplot2::aes(group = interaction(.data[["model"]], .data[[key_col]], drop = TRUE))$group
+      } else {
+        ggplot2::aes(group = .data[[key_col]])$group
+      }
+    }
+
+    plot <- plot +
+      ggplot2::scale_color_manual(
+        values = color_values,
+        breaks = fleet_blocks[[key_col]],
+        labels = ifelse(is.na(fleet_blocks$block), "Missing block", fleet_blocks$block)
+      ) +
+      ggplot2::guides(
+        color = legendry::guide_legend_group(
+          key = legendry::key_group_lut(
+            fleet_blocks[[key_col]],
+            ifelse(is.na(fleet_blocks$fleet), "Missing fleet", fleet_blocks$fleet)
+          ),
+          title = "Block"
+        )
+      ) +
+      ggplot2::theme(legend.position = "right")
+    if (any(mapped_fill)) {
+      plot <- plot +
+        ggplot2::scale_fill_manual(
+          values = color_values,
+          breaks = fleet_blocks[[key_col]],
+          labels = ifelse(is.na(fleet_blocks$block), "Missing block", fleet_blocks$block)
+        ) +
+        ggplot2::guides(
+          fill = legendry::guide_legend_group(
+            key = legendry::key_group_lut(
+              fleet_blocks[[key_col]],
+              ifelse(is.na(fleet_blocks$fleet), "Missing fleet", fleet_blocks$fleet)
+            ),
+            title = "Block"
+          )
+        )
+    }
+  } else {
+    plot <- plot +
+      ggplot2::guides(
+        color = legendry::guide_legend_group(
+          key = legendry::key_group_split(": "),
+          title = "Block"
+        )
+      )
+    if (any(mapped_fill)) {
+      plot <- plot +
+        ggplot2::guides(
+          fill = legendry::guide_legend_group(
+            key = legendry::key_group_split(": "),
+            title = "Block"
+          )
+        )
+    }
+  }
+  plot
 }
