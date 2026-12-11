@@ -834,7 +834,7 @@ export_rda <- function(object = NULL,
 
     cli::cli_alert_success("{output_file_name} was exported.")
   }
-  
+
   lifecycle::deprecate_warn(
     when = "0.17.0",
     what = I("Automatic captions_alt_text.csv export"),

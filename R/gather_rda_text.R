@@ -7,36 +7,37 @@
 #' @examples
 #' \dontrun{
 #' save_all_plots(example_data)
-#' 
+#'
 #' gather_rda_text(
 #'   figures_tables_dir = getwd()
 #' )
 #' }
 gather_rda_text <- function(
-    figures_tables_dir = getwd()
-    ){
-  
+  figures_tables_dir = getwd()
+) {
   figures_rda_files <- list.files(
     file.path(figures_tables_dir, "figures"),
-    pattern = "\\.rda$", 
+    pattern = "\\.rda$",
     recursive = TRUE,
-    full.names = TRUE)
-  
+    full.names = TRUE
+  )
+
   tables_rda_files <- list.files(
     file.path(figures_tables_dir, "tables"),
     pattern = "\\.rda$",
     recursive = TRUE,
-    full.names = TRUE)
-  
+    full.names = TRUE
+  )
+
   rda_files <- c(figures_rda_files, tables_rda_files)
-  
+
   captions_alttext_df <- data.frame(
     file = character(),
     caption = character(),
     alt_text = character(),
     stringsAsFactors = FALSE
   )
-  
+
   # Loop through each .rda file
   for (file in 1:length(rda_files)) {
     load(rda_files[file])
@@ -54,10 +55,12 @@ gather_rda_text <- function(
     captions_alttext_df <- rbind(captions_alttext_df, row)
     cli::cli_alert_success("Processed {plot_name}")
   }
-  
-  write.csv(captions_alttext_df, 
-            file.path(figures_tables_dir,
-                      "all_captions_alttext.csv"),
-            row.names = FALSE)
-  
+
+  write.csv(captions_alttext_df,
+    file.path(
+      figures_tables_dir,
+      "all_captions_alttext.csv"
+    ),
+    row.names = FALSE
+  )
 }
