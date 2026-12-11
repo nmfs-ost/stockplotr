@@ -132,8 +132,8 @@ plot_biomass <- function(
   # TODO: check and add into process_data step to summarize when theres >1 label
   processing <- process_data(
     prepared_data,
-    group,
-    facet
+    group = group,
+    facet = facet
   )
 
   # variable <- processing[[1]]

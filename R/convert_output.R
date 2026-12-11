@@ -222,6 +222,7 @@ convert_output <- function(
       }
     }
 
+    model <- models[i]
     # Recognize model through file extension
     if (is.character(file) && tolower(stringr::str_extract(file, "\\.([^.]+)$")) == ".rds") {
       file <- readRDS(file)

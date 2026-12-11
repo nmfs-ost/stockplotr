@@ -275,19 +275,24 @@ conout_bam <- function(
               module_name = names(extract)
             )
         }
-        if (any(grepl(paste(fleet_names, collapse = "|"), df$label))) {
+        if (any(grepl(paste(fleet_names, collapse = "|"), tolower(df$label)))) {
           df <- df |>
             dplyr::mutate(
               fleet = dplyr::case_when(
-                grepl(paste(fleet_names, collapse = "|"), label) ~ stringr::str_extract(label, paste(fleet_names, collapse = "|")),
+                grepl(paste(fleet_names, collapse = "|"), tolower(label)) ~ stringr::str_extract(tolower(label), paste(fleet_names, collapse = "|")),
                 TRUE ~ NA
               ),
               label = dplyr::case_when(
                 is.na(fleet) ~ label,
-                TRUE ~ stringr::str_replace(label, paste(".", fleet_names, sep = "", collapse = "|"), "")
+                TRUE ~ stringr::str_replace(tolower(label), paste(".", fleet_names, sep = "", collapse = "|"), "")
               )
             )
         }
+
+        if(names(extract) == "like"){
+          df <- df|> dplyr::rename(likelihood = estimate)
+        }
+
         df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
         out_list[[names(extract)]] <- df
       }
