@@ -58,11 +58,6 @@ assign_wham_dimensions <- function(dat) {
     if (length(dim_info) > 0) {
       dim_info <- unlist(stringr::str_split(dim_info, stringr::fixed(".")))
       dim_order[[i]] <- dim_info
-      # assign values to names in dimensions as list
-      # dim_list <- list()
-      # for (j in seq_along(dim_info)) {
-      #   dim_list[[dim_info[j]]] <- get(dim_info[j])
-      # }
     } else {
       dim_order[[i]] <- NULL
       next
@@ -77,6 +72,20 @@ assign_wham_dimensions <- function(dat) {
     obj  <- rep[[nm]]
     
     # Skip if dim_order is empty ("") or if the object is not an array/matrix (e.g., selaa is a list)
+    # first check if vector then assing names from the dims
+    
+    if (is.vector(obj)) {
+      if (all(dims != "")) {
+        obj <- matrix(
+          obj, 
+          nrow = 1, 
+          dimnames = list("[1]", as.character(dim_list[[dims]]))
+        )
+        names(dimnames(obj)) <- c(dims, "") 
+      }
+      rep[[nm]]  <- obj
+      next
+    }
     if (all(dims == "") || is.null(dim(obj))) next
     
     # Look up the corresponding labels in dim_list (this preserves the dimension names!)
@@ -110,8 +119,21 @@ conout_wham <- function(
     dat <- file
   }
 
+  # check if n_stocks > 1
+  if (length(dat$inp$stock_names) > 1) {
+    cli::cli_abort("Currently only handling single stock models.")
+  }
+
   # assing dimensions before unpacking
   output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
+  residuals <- dat$osa
+  sdrep <- data.frame(
+    label = names(dat$sdrep$value),
+    estimate = dat$sdrep$value,
+    uncertainty = dat$sdrep$sd,
+    uncertainty_label = "log_sd",
+    module_name = "sdrep"
+  )
 
   # Manipulating data set
   # conditional statement for age or year
@@ -119,19 +141,94 @@ conout_wham <- function(
   # label is the name for that pulled set in list
   # if contains list then matrix of num years by num ages - then those are fleets?
 
-  # for loop
-  # apply same approach as BAM for now ?
-  # will need to id dimension and how to reshape from there
-  for (i in 1:length(output)) {
+  # for loop to unpack rep
+  rep_list <- list()
+  for (i in names(output)) {
     # Pull out the data
-    extract <- output[i]
-    # Pull label
-    label <- names(output[i])
-    # identify the dimensions of the vector/matrix/array
-    dimension <- dim(extract[[1]])
+    extract <- output[[i]]
+    
+    # Reformat data so dim names are a column and the labels are the values
+    if (!is.null(dimnames(extract))) {
+      dim_df <- as.data.frame.table(extract, responseName = "estimate")
+    } else if (!is.null(names(extract))) {
+      dim_df <- data.frame(
+        estimate = extract,
+        label = names(extract)
+      )
+    } else {
+      # Place for manual assignment of dimensions
+      if (i == "selaa") {
+        # TODO: determine what the element name is that I am calling dim here
+        if(is.list(extract)) {
+          list_labs <- paste0("dim_", seq_along(extract))
+        } else {
+          stop("not handling for condition atm")
+        }
+        extract <- setNames(extract, list_labs)
+        # dimensions for each element are: n_years_model and n_ages
+        extract <- lapply(extract, function(x) {
+          dimnames(x) <- list(
+            n_years_model = dat$inp$years,
+            n_ages = stringr::str_replace_all(dat$inp$ages.lab, "[\\+]*", "")
+          )
+          x
+        })
+        # combine elements of extract into single data frame
+        dim_df <- do.call(rbind, lapply(names(extract), function(nm) {
+          df <- as.data.frame.table(extract[[nm]], responseName = "estimate")
+          df$dim <- nm
+          df
+        }))
+      } else if (i %in% c("trans_mu_base", "log_fxspr_iter")) {
+        next
+      } else if (i == "log_spr_fxspr_static") {
+        if (length(extract) > 2) {
+          next
+        } else {
+          # test if the values are =
+          if (extract[1] == extract[2]) {
+            dim_df <- data.frame(
+              estimate = extract[1]
+            )
+          } else {
+            dim_df <- data.frame(
+              estimate = extract,
+              label = c(glue::glue("{i}_observed"), glue::glue("{i}_predicted"))
+            )
+          }
+        }
+      } else {
+        stop(sprintf("Manual dimension assignment not implemented for '%s'", i))
+      }
+    }
+    # rename columns if they exist in the dim_df
+    df <- dim_df |>
+      dplyr::rename(
+        dplyr::any_of(c(
+          year = "n_years_model",
+          fleet = "n_fleets",
+          index = "n_indices", # might need to change to fleet
+          stock = "n_stocks",
+          age = "n_ages",
+          area = "n_regions",
+          year_ecov = "n_years_Ecov",
+          ecov = "n_Ecov",
+          encov = "Encov",
+          season = "n_seasons"
+        ))
+      ) |>
+      # add label column if doesnt exist
+      dplyr::mutate(
+        label = ifelse("label" %in% names(dim_df), label, i),
+        module_name = "rep"
+      ) |>
+      # remove stock because already done a check in the beginning for single stock models
+      dplyr::select(-dplyr::any_of("stock"))
+    # TODO:uncomment out below once getting to std framework
+    # df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
+    rep_list[[i]] <- df
+  }
   
-  
-}
 }
 
 

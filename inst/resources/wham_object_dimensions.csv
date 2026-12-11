@@ -10,10 +10,10 @@ pred_stock_caa,n_fleets.n_stocks.n_years_model.n_ages,Predicted stock specific a
 trans_mu_base,n_stocks.n_ages.n_seasons.n_years_model.n_regions.n_regions,** movement parameters** - probably don’t need these,N,
 N1,n_stocks.n_regions.n_ages,Initial NAA per stock per region,Y,
 NAAPR0_static,n_stocks.n_ages.n_regions.n_regions,Stock specific unfished numbers-at-age-per-recruit (NAAPR) by region,Y,
-log_SPR_FXSPR_static,,Spawning biomass per recruit at FXSPR,Y,n_stocks+1
+log_SPR_FXSPR_static,n_stocks,Spawning biomass per recruit at FXSPR,Y,n_stocks+1
 log_index_resid,n_years_model.n_indices,Annual log residuals of indices,Y,
 log_FXSPR_iter,,,N,n_years_model.n_iter
-Log_F_total,n_years_model,Total fishing mortality,Y,
+Log_F_tot,n_years_model,Total fishing mortality,Y,
 Log_FAA_tot,n_years_model.n_ages,Total annual fishing mortality at age,Y,
 Nll_M,n_stocks.n_regions,Natural mortality NLL,Y,
 Ecov_obs,n_years_Ecov.n_Ecov,,Y,
@@ -31,7 +31,7 @@ Pred_log_catch,n_years_model.n_fleets,Predicted catch,Y,
 Pred_IAA,n_indices.n_years_model.n_ages,Predicted index at age,Y,
 NAA,n_stocks.n_regions.n_years_model.n_ages,Numbers at age,Y,
 Log_FAA_by_region,n_regions.n_years_model.n_ages,Annual fishing mortality at age by region,Y,
-Log_SPR0,,Annual unfished spawner per recruit,Y,n_years_model.(n_stocks+1)
+Log_SPR0,n_years_model.n_stocks,Annual unfished spawner per recruit,Y,n_years_model.(n_stocks+1)
 FAA,n_fleets.n_years_model.n_ages,Fleet specific fishing mortality at age,Y,
 Pred_NAA,n_stocks.n_regions.n_years_model.n_ages,Predicted numbers at age,Y,
 Seasonal_Ps_terminal_year,,** movement parameters** - probably don’t need these,N,n_stocks.n_seasons.n_ages.(n_regions+n_fleets+1).(n_regions+n_fleets+1)
@@ -47,15 +47,15 @@ FAA_by_region,n_regions.n_years_model.n_ages,Annual fishing mortality at age by 
 Selpars,,,N,
 Pred_log_indices,n_years_model.n_indices,Annual indices of abundance,Y,
 Nll_Ecov_obs,n_years_Ecov.Enecov,Ecological covariate NLL,Y,
-Log_YPR_FXSPR_static,,Average yield per recruit at FXSPR,Y,n_stocks.(n_fleets+1)
+Log_YPR_FXSPR_static,n_stocks.n_fleets,Average yield per recruit at FXSPR,Y,n_stocks.(n_fleets+1)
 Waa_ssb_static,n_stocks.n_ages,Average population WAA,N,
 Annual_SPR0AA,n_years_model.n_stocks.n_ages.n_regions.n_regions,,Y,
 Q,n_years_model.n_indices,Annual catchability coefficient,Y,
-All_NAA,,Numbers at age,Y,2.n_stocks.n_regions.n_years_model.n_ages
+All_NAA,n_stocks.n_regions.n_years_model.n_ages,Numbers at age,Y,2.n_stocks.n_regions.n_years_model.n_ages
 Mu,n_stocks.n_ages.n_seasons.n_years_model.n_regions.n_regions,** movement parameters** - probably don’t need these,N,
 Pred_N1,n_stocks.n_regions.n_ages,Predicted initial numbers at age,Y,
 Log_FXSPR_static,3,Fishing mortality yield XSPR,Y,
-Log_SSB_FXSPR,,Annual SSB at FXSPR,Y,n_years_model.(n_stocks+1)
+Log_SSB_FXSPR,n_years_model.n_stocks,Annual SSB at FXSPR,Y,n_years_model.(n_stocks+1)
 Log_FAA_XSPR,,Annual FAA at XSPR,Y,(n_fleets+n_regions+1).n_years_model.n_ages
 Waa_ssb,n_stocks.n_years_model.n_ages,Annual population waa,N,
 R_XSPR,n_years_model.n_stocks,Annual recruitment at XSPR,Y,
@@ -77,7 +77,7 @@ Nll_NAA,n_stocks.n_regions,NAA NLL,Y,
 Catch_Neff_out,n_years_model.n_fleets,Effective sample size of catch comps,Y,
 Logit_q_mat,n_years_model.n_indices,,N,
 Pred_catch,n_years_model.n_fleets,Predicted catch,Y,
-Log_SSB_FXSPR_static,,Equilibrium SSB at FSXPR,Y,1.(n_stocks+1)
+Log_SSB_FXSPR_static,n_stocks,Equilibrium SSB at FSXPR,Y,1.(n_stocks+1)
 Pred_stock_catch,n_fleets.n_stocks.n_years_model,Predicted catch by stock,Y,
 Nll_catch_acomp,n_years_model.n_fleets,Catch age comp NLL,Y,
 MAA,n_stocks.n_regions.n_years_model.n_ages,Natural mortality at age,Y,
@@ -85,6 +85,6 @@ SSB,n_years_model.n_stocks,Spawning biomass,Y,
 Selpars_re_mats,,Random effects on selectivity parameters,N,
 Nll_index_acomp,n_years_model.n_indices,Index age comps NLL,Y,
 All_NAA_1,,Initial numbers at age,Y,2.n_stocks.n_regions.n_years_model.n_ages
-Log_SPR_FXSPR,,Spawning biomass per recruit at FXSPR,Y,n_years_model.(n_stocks+1)
+Log_SPR_FXSPR,n_years_model.n_stocks,Spawning biomass per recruit at FXSPR,Y,n_years_model.(n_stocks+1)
 Pred_indices,n_years_model.n_indices,Predicted indices of abundance,Y,
-Log_SPR0_static,,Equilibrium unfished spawner per recruit,Y,1.(n_stocks+1)
+Log_SPR0_static,n_stocks,Equilibrium unfished spawner per recruit,Y,1.(n_stocks+1)
