@@ -50,29 +50,61 @@
 #' @export
 #'
 #' @examples
-#' plot_retrospective(
-#'   dat = ss3_simple,
-#'   end_years = 0:-5,
-#'   quantity = "spawning_biomass",
-#'   show_end_year_points = TRUE
-#' )
-#' plot_retrospective(
-#'   dat = ss3_simple,
-#'   end_years = 0:-5,
-#'   quantity = "spr",
-#'   show_end_year_points = TRUE,
-#'   interactive = FALSE,
-#'   module = "derived_quants"
-#' )
-#' plot_retrospective(
-#'   dat = ss3_simple,
-#'   end_years = 0:-5,
-#'   quantity = "spr",
-#'   show_end_year_points = TRUE,
-#'   mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
-#'   interactive = FALSE,
-#'   module = "derived_quants"
-#' )
+#' \dontrun{
+#'  ssb_est <- ss3_simple |>
+#'    dplyr::filter(
+#'      grepl("spawning_biomass|recruitment_deviations|spr", label),
+#'      !is.na(year),
+#'      abs(estimate) > 1e-7
+#'    )
+#' 
+#'  peel_and_randomize <- function(data, peel){
+#'      data |> 
+#'          dplyr::group_by(module_name, label) |>
+#'          dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
+#'          dplyr::mutate(
+#'              estimate = dplyr::case_when(
+#'                  year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
+#'                  TRUE ~ estimate
+#'              ),
+#'              model=paste0("retro-", peel)
+#'          )
+#'  }
+#'
+#'  data <- list(
+#'      retro_0 = ssb_est |> peel_and_randomize(0),
+#'      retro_1 = ssb_est |> peel_and_randomize(1),
+#'      retro_2 = ssb_est |> peel_and_randomize(2),
+#'      retro_3 = ssb_est |> peel_and_randomize(3),
+#'      retro_4 = ssb_est |> peel_and_randomize(4)
+#'  )
+#'
+#'  retro_dat <- Reduce(dplyr::bind_rows, data)
+#' 
+#'  plot_retrospective(
+#'    dat = retro_dat,
+#'    end_years = 0:-4,
+#'    quantity = "spawning_biomass",
+#'    show_end_year_points = TRUE
+#'  )
+#'  plot_retrospective(
+#'    dat = retro_dat,
+#'    end_years = 0:-4,
+#'    quantity = "spr",
+#'    show_end_year_points = TRUE,
+#'    interactive = FALSE,
+#'    module = "derived_quants"
+#'  )
+#'  plot_retrospective(
+#'    dat = retro_dat,
+#'    end_years = 0:-4,
+#'    quantity = "spr",
+#'    show_end_year_points = TRUE,
+#'    mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
+#'    interactive = FALSE,
+#'    module = "derived_quants"
+#'  )
+#' }
 plot_retrospective <- function(
   dat,
   end_years = NULL,
@@ -280,33 +312,51 @@ plot_retrospective <- function(
 #' @examples
 #' \dontrun{
 #'
-#' plot_retrospective_recruitment(
-#'   dat = ss3_simple,
-#'   end_years = 0:-5
-#' ) 
-#'    
-#' x <- list();
-#' x[[1]] <- r4ss::SS_output(fs::path(getwd(), "model_runs", "base_model"))
-#' for (y in 1:10) { # ten retrospective model runs
-#'   x[[length(x) + 1]] <- r4ss::SS_output(fs::path(getwd(), "model_runs", "base_model_retros", "retro", paste0("retro-", y))
-#' }
-#' names(x) <- paste0("retro-",0:10)
-#' retrospective_dat <- convert_output(x)
+#'  ssb_est <- ss3_simple |>
+#'    dplyr::filter(
+#'      grepl("spawning_biomass|recruitment_deviations|spr", label),
+#'      !is.na(year),
+#'      abs(estimate) > 1e-7
+#'    )
+#' 
+#'  peel_and_randomize <- function(data, peel){
+#'      data |> 
+#'          dplyr::group_by(module_name, label) |>
+#'          dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
+#'          dplyr::mutate(
+#'              estimate = dplyr::case_when(
+#'                  year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
+#'                  TRUE ~ estimate
+#'              ),
+#'              model=paste0("retro-", peel)
+#'          )
+#'  }
 #'
-#' plot_retrospective_recruitment(
-#'   dat = retrospective_dat,
-#'   end_years = 0:10, # ten years of retrospective peels
-#'   cohort_years = 2010:2024, # plot these 15 cohorts
-#'   relative = FALSE,
-#'   interactive = FALSE,
-#'   module = "recruit"
-#' )
+#'  data <- list(
+#'      retro_0 = ssb_est |> peel_and_randomize(0),
+#'      retro_1 = ssb_est |> peel_and_randomize(1),
+#'      retro_2 = ssb_est |> peel_and_randomize(2),
+#'      retro_3 = ssb_est |> peel_and_randomize(3),
+#'      retro_4 = ssb_est |> peel_and_randomize(4)
+#'  )
+#'
+#'  retro_dat <- Reduce(dplyr::bind_rows, data)
+#'
+#'  plot_retrospective_recruitment(
+#'    dat = retro_dat,
+#'    end_years = 0:-4, # four years of retrospective peels
+#'    cohort_years = 2015:2020, # plot these 4 cohorts
+#'    relative = FALSE,
+#'    interactive = FALSE,
+#'    module = "recruit"
+#'  )
 #' }
 plot_retrospective_recruitment <- function(
   dat,
   end_years = NULL,
   cohort_years = NULL,
   relative = FALSE,
+  era=NULL,
   module=NULL,
   model=NULL,
   group = "model",
@@ -352,7 +402,6 @@ plot_retrospective_recruitment <- function(
     label_name="recruitment_deviations",
     module = module,
     model = names(end_years),
-    era = era,
     interactive = interactive,
     geom = "line",
     group = group,

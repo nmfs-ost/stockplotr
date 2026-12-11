@@ -9,6 +9,7 @@ plot_retrospective_recruitment(
   end_years = NULL,
   cohort_years = NULL,
   relative = FALSE,
+  era = NULL,
   module = NULL,
   model = NULL,
   group = "model",
@@ -43,6 +44,12 @@ or to plot recruitment deviations relative to the value for which the most
 data is available. This creates a "funnel" plot.
 
 Default: FALSE}
+
+\item{era}{String. Era of data.
+
+Default: "time"
+
+Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -100,27 +107,44 @@ group or facet by the function arguments. @seealso \code{\link[=process_data]{pr
 \examples{
 \dontrun{
 
-plot_retrospective_recruitment(
-  dat = ss3_simple,
-  end_years = 0:-5
-) 
-   
-x <- list();
-x[[1]] <- r4ss::SS_output(fs::path(getwd(), "model_runs", "base_model"))
-for (y in 1:10) { # ten retrospective model runs
-  x[[length(x) + 1]] <- r4ss::SS_output(fs::path(getwd(), "model_runs", "base_model_retros", "retro", paste0("retro-", y))
-}
-names(x) <- paste0("retro-",0:10)
-retrospective_dat <- convert_output(x)
+ ssb_est <- ss3_simple |>
+   dplyr::filter(
+     grepl("spawning_biomass|recruitment_deviations|spr", label),
+     !is.na(year),
+     abs(estimate) > 1e-7
+   )
 
-plot_retrospective_recruitment(
-  dat = retrospective_dat,
-  end_years = 0:10, # ten years of retrospective peels
-  cohort_years = 2010:2024, # plot these 15 cohorts
-  relative = FALSE,
-  interactive = FALSE,
-  module = "recruit"
-)
+ peel_and_randomize <- function(data, peel){
+     data |> 
+         dplyr::group_by(module_name, label) |>
+         dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
+         dplyr::mutate(
+             estimate = dplyr::case_when(
+                 year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
+                 TRUE ~ estimate
+             ),
+             model=paste0("retro-", peel)
+         )
+ }
+
+ data <- list(
+     retro_0 = ssb_est |> peel_and_randomize(0),
+     retro_1 = ssb_est |> peel_and_randomize(1),
+     retro_2 = ssb_est |> peel_and_randomize(2),
+     retro_3 = ssb_est |> peel_and_randomize(3),
+     retro_4 = ssb_est |> peel_and_randomize(4)
+ )
+
+ retro_dat <- Reduce(dplyr::bind_rows, data)
+
+ plot_retrospective_recruitment(
+   dat = retro_dat,
+   end_years = 0:-4, # four years of retrospective peels
+   cohort_years = 2015:2020, # plot these 4 cohorts
+   relative = FALSE,
+   interactive = FALSE,
+   module = "recruit"
+ )
 }
 }
 \seealso{
