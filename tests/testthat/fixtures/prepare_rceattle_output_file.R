@@ -42,7 +42,7 @@ stopifnot(
 #   "index_hat", "catch_hat", "age_hat", "log_index_hat", "sel_at_age",
 #   "M_at_age"
 # )
-# 
+#
 # fixture <- structure(
 #   list(
 #     data_list = full$data_list[intersect(data_list_keep, names(full$data_list))],
