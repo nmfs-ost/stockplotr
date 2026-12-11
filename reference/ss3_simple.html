@@ -236,7 +236,7 @@ using <code>r4ss::ss_output</code> then standardized using <code><a href="conver
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more variables: uncertainty_label &lt;chr&gt;, uncertainty &lt;dbl&gt;, time &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   season &lt;chr&gt;, subseason &lt;int&gt;, birthseas &lt;chr&gt;, initial &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   likelihood &lt;dbl&gt;, platoon &lt;chr&gt;, age &lt;chr&gt;, bio_pattern &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   settlement &lt;chr&gt;, morph &lt;int&gt;, beg_mid &lt;chr&gt;, type &lt;lgl&gt;, factor &lt;lgl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   settlement &lt;chr&gt;, morph &lt;int&gt;, beg_mid &lt;chr&gt;, type &lt;chr&gt;, factor &lt;lgl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   part &lt;chr&gt;, kind &lt;chr&gt;, nsim &lt;lgl&gt;, bin &lt;lgl&gt;, age_a &lt;lgl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   length_bins &lt;dbl&gt;, count &lt;lgl&gt;, block &lt;chr&gt;, unit &lt;chr&gt;, model &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">ss3_simple</span><span class="op">$</span><span class="va">label</span><span class="op">)</span></span></span>
@@ -403,15 +403,21 @@ using <code>r4ss::ss_output</code> then standardized using <code><a href="conver
 <span class="r-out co"><span class="r-pr">#&gt;</span> [161] "Size_95%width"                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [162] "minage@sel=1"                         </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [163] "maxage@sel=1"                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [164] "spawning_biomass_zero"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [165] "length_composition_observed"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [166] "length_composition_predicted"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [167] "length_composition_pearson_residual"  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [168] "length_composition_sample_size"       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [169] "age_composition_observed"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [170] "age_composition_predicted"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [171] "age_composition_pearson_residual"     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [172] "age_composition_sample_size"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [164] "Catch"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [165] "Init_equ"                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [166] "Surv"                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [167] "Length"                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [168] "Age"                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [169] "sizeatage"                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [170] "spawning_biomass_zero"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [171] "length_composition_observed"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [172] "length_composition_predicted"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [173] "length_composition_pearson_residual"  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [174] "length_composition_sample_size"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [175] "age_composition_observed"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [176] "age_composition_predicted"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [177] "age_composition_pearson_residual"     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [178] "age_composition_sample_size"          </span>
 </code></pre></div>
     </div>
   </div>

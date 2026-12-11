@@ -181,6 +181,9 @@ using <code><a href="convert_output.html">stockplotr::convert_output()</a></code
 <dt>morph</dt>
 <dd><p>Indexing column of data</p></dd>
 
+<dt>beg_mid</dt>
+<dd><p>Whether a time series value refers to the beginning or middle of the season</p></dd>
+
 <dt>type</dt>
 <dd><p>Indexing column of data</p></dd>
 
@@ -211,8 +214,11 @@ using <code><a href="convert_output.html">stockplotr::convert_output()</a></code
 <dt>block</dt>
 <dd><p>Indexing column of data</p></dd>
 
+<dt>unit</dt>
+<dd><p>Units of the estimate when reported by the model</p></dd>
+
 <dt>model</dt>
-<dd><p>Indexing column of data</p></dd>
+<dd><p>Name of the model the row belongs to, assigned by convert_output()</p></dd>
 
 
 </dl></div>
@@ -248,21 +254,32 @@ using <code><a href="convert_output.html">stockplotr::convert_output()</a></code
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   age_a &lt;lgl&gt;, length_bins &lt;dbl&gt;, count &lt;lgl&gt;, block &lt;chr&gt;, unit &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   model &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">cod</span><span class="op">$</span><span class="va">label</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "pop_scalar"               "recruitment_sd"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "log_index_hat"            "biomass"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "spawning_biomass"         "exploitable_biomass"     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "biomass_depletion"        "ssb_depletion"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "log_biomass"              "log_spawning_biomass"    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "log_r"                    "recruitment"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "recruitment_parameters"   "init_dev"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "log_f"                    "index_log_q"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "sel_coff"                 "log_sel_slp"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "sel_inf"                  "recruitment_deviations"  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "index_observed"           "index_predicted"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "catch"                    "catch_predicted"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "composition_observed"     "composition_predicted"   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "age_to_length_conversion" "selectivity_age"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "natural_mortality"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "pop_scalar"                 "recruitment_sd"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "log_index_hat"              "biomass"                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "spawning_biomass"           "exploitable_biomass"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "biomass_depletion"          "ssb_depletion"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "log_biomass"                "log_spawning_biomass"      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "log_r"                      "recruitment"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "recruitment_parameters"     "init_dev"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "log_f"                      "index_log_q"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "sel_coff"                   "log_sel_slp"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "sel_inf"                    "recruitment_deviations"    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "index_observed"             "index_predicted"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "catch"                      "catch_predicted"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "composition_observed"       "composition_predicted"     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "age_to_length_conversion"   "selectivity_age"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "natural_mortality"          "index data"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31] "catch data"                 "composition data"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "caal data"                  "non-parametric selectivity"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [35] "selectivity deviates"       "catchability prior"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "catchability deviates"      "stock-recruit prior"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39] "initial abundance deviates" "recruitment deviates"      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "stock-recruit penalty"      "reference point penalties" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [43] "zero n-at-age penalty"      "m prior"                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "m random effects"           "ration"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [47] "ration penalties"           "stomach content data"      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "linkage-table priors"       "linkage random effects"    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [51] "initial equilibrium catch" </span>
 </code></pre></div>
     </div>
   </div>

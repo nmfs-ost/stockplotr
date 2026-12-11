@@ -105,7 +105,13 @@
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">process_data</span><span class="op">(</span><span class="va">dat</span>, group <span class="op">=</span> <span class="cn">NULL</span>, facet <span class="op">=</span> <span class="cn">NULL</span>, lbs <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">process_data</span><span class="op">(</span></span>
+<span>  <span class="va">dat</span>,</span>
+<span>  value_column <span class="op">=</span> <span class="st">"estimate"</span>,</span>
+<span>  group <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  facet <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  lbs <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -115,6 +121,13 @@
 <dl><dt id="arg-dat">dat<a class="anchor" aria-label="anchor" href="#arg-dat"></a></dt>
 <dd><p>Data frame. Pre-filtered data from <a href="filter_data.html">filter_data</a> following a
 long format data.</p></dd>
+
+
+<dt id="arg-value-column">value_column<a class="anchor" aria-label="anchor" href="#arg-value-column"></a></dt>
+<dd><p>String. The name of the column containing the values
+to be processed. For most data, this will be "estimate", but is "likelihood"
+for likelihood data,</p>
+<p>Default: "estimate"</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
