@@ -15,7 +15,7 @@
 #'
 #' @examples
 #' plot_natural_mortality(
-#'   dat = stockplotr:::example_data,
+#'   dat = stockplotr::example_data,
 #'   module = "Natural_Mortality",
 #'   interactive = FALSE
 #' )

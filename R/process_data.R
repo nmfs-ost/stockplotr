@@ -6,6 +6,12 @@
 #'
 #' @param dat Data frame. Pre-filtered data from \link[stockplotr]{filter_data} following a
 #' long format data.
+#' @param value_column String. The name of the column containing the values 
+#' to be processed. For most data, this will be "estimate", but is "likelihood"
+#' for likelihood data,
+#' 
+#' Default: "estimate"
+#' 
 #' @param group String. Indexing variable of the data.
 #' To remove any groups and summarize data across all factors, set
 #' group = "none". Setting group = NULL will keep any grouping
@@ -41,7 +47,7 @@
 #'
 #' @examples {
 #'   filtered <- stockplotr::filter_data(
-#'     dat = stockplotr:::example_data,
+#'     dat = stockplotr::example_data,
 #'     label_name = "fishing_mortality$",
 #'     geom = "line",
 #'     module = "TIME_SERIES"
@@ -50,6 +56,7 @@
 #' }
 process_data <- function(
   dat,
+  value_column = "estimate",
   group = NULL,
   facet = NULL,
   lbs = FALSE
@@ -97,7 +104,7 @@ process_data <- function(
   if (length(index_variables) > 0) {
     data <- data |>
       dplyr::select(tidyselect::all_of(c(
-        "label", "estimate", # "uncertainty", "uncertainty_label",
+        "label", value_column, # "uncertainty", "uncertainty_label",
         "estimate_upper", "estimate_lower",
         # need to maintain columns made from prep data
         "model", "group_var",
@@ -140,7 +147,7 @@ process_data <- function(
         tidyr::pivot_wider(
           id_cols = tidyselect::any_of(c("label", "year", "age", "model")),
           names_from = tidyselect::any_of(group),
-          values_from = estimate,
+          values_from = !!rlang::sym(value_column),
           values_fn = list
         )
     }
@@ -241,11 +248,11 @@ process_data <- function(
     # pivot data for 1st indexed data and check if all the same
     if (length(index_variables) > 0) {
       pivot_data <- data |>
-        dplyr::select(tidyselect::any_of(c("year", "age", "estimate", index_variables))) |>
+        dplyr::select(tidyselect::any_of(c("year", "age", value_column, index_variables))) |>
         tidyr::pivot_wider(
           id_cols = c(year),
           names_from = tidyselect::any_of(index_variables),
-          values_from = estimate
+          values_from = !!rlang::sym(value_column)
         ) |>
         suppressWarnings()
       column_data <- pivot_data[-1]
@@ -253,11 +260,11 @@ process_data <- function(
     } else {
       # Look at group_var and identify if there is a needed grouping or can just plot one year
       pivot_data <- data |>
-        dplyr::select(tidyselect::any_of(c("year", "age", "estimate", "group_var"))) |>
+        dplyr::select(tidyselect::any_of(c("year", "age", value_column, "group_var"))) |>
         tidyr::pivot_wider(
           id_cols = if ("year" %in% colnames(data)) "year" else NULL,
           names_from = group_var,
-          values_from = estimate
+          values_from = !!rlang::sym(value_column)
         ) |>
         suppressWarnings()
       # if (ncol(pivot_data) > 1) column_data <- pivot_data[-1] else column_data <- pivot_data
@@ -359,7 +366,7 @@ process_data <- function(
 #'
 #' @examples {
 #'   filtered <- filter_data(
-#'     dat = stockplotr:::example_data,
+#'     dat = stockplotr::example_data,
 #'     label = "landings",
 #'     geom = "line",
 #'     era = "time"

@@ -834,6 +834,12 @@ export_rda <- function(object = NULL,
 
     cli::cli_alert_success("{output_file_name} was exported.")
   }
+  
+  lifecycle::deprecate_warn(
+    when = "0.17.0",
+    what = I("Automatic captions_alt_text.csv export"),
+    details = "Exporting the captions_alt_text.csv file is deprecated because `asar` now reads captions and alt text directly from .rda files (following Quarto v1.9 and the deprecation of `asar::add_alttext()`). This csv duplicates data already stored in the .rda files and will be removed in a future release."
+  )
 }
 
 

@@ -30,6 +30,7 @@ A tibble (\code{tbl_df}, \code{tbl}, \code{data.frame}) with 589,809 rows and 36
 \item{bio_pattern}{Indexing column of data}
 \item{settlement}{Indexing column of data}
 \item{morph}{Indexing column of data}
+\item{beg_mid}{Whether a time series value refers to the beginning or middle of the season}
 \item{type}{Indexing column of data}
 \item{factor}{Indexing column of data}
 \item{part}{Indexing column of data}
@@ -40,7 +41,8 @@ A tibble (\code{tbl_df}, \code{tbl}, \code{data.frame}) with 589,809 rows and 36
 \item{length_bins}{Length bins for composition or other length based data}
 \item{count}{Indexing column of data}
 \item{block}{Indexing column of data}
-\item{model}{Indexing column of data}
+\item{unit}{Units of the estimate when reported by the model}
+\item{model}{Name of the model the row belongs to, assigned by convert_output()}
 }
 }
 \source{

@@ -37,6 +37,12 @@ Default: file.path(getwd(), "captions_alt_text.csv")}
 Adds a new row to an existing captions_alt_text.csv file with a label, type,
 caption, and alt_text for a figure or table not present in stockplotr.
 }
+\details{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Automatic export of \code{captions_alt_text.csv}
+is being deprecated and will be removed in a future release. Add captions and alt text
+directly to your \code{asar} figures and tables docs' code chunks instead. Inspect
+captions and alt text in .rda files with \code{stockplotr::gather_rda_text()}.
+}
 \examples{
 \dontrun{
 add_caption_alt_text(

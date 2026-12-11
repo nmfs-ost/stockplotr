@@ -69,15 +69,20 @@ year and y can vary for any time series quantity. Currently, grouping is
 restricted to one group where faceting can be any number of facets.
 }
 \examples{
-\dontrun{
-plot_timeseries(dat,
-  x = "year",
-  y = "estimate",
+# Total biomass over time, prepared as the plot_*() functions do
+dat <- filter_data(
+  dat = stockplotr::example_data,
+  label_name = "^biomass$",
   geom = "line",
-  xlab = "Year",
-  ylab = "Biomass",
-  group = "fleet",
-  facet = "area"
+  module = "TIME_SERIES",
+  interactive = FALSE
 )
-}
+processed <- process_data(dat)
+plot_timeseries(
+  dat = processed[[1]],
+  ylab = "Biomass (mt)",
+  group = processed[[2]],
+  facet = processed[[3]]
+) +
+  theme_noaa()
 }

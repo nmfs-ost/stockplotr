@@ -76,6 +76,7 @@
 #'   \item{bio_pattern}{Indexing column of data}
 #'   \item{settlement}{Indexing column of data}
 #'   \item{morph}{Indexing column of data}
+#'   \item{beg_mid}{Whether a time series value refers to the beginning or middle of the season}
 #'   \item{type}{Indexing column of data}
 #'   \item{factor}{Indexing column of data}
 #'   \item{part}{Indexing column of data}
@@ -86,7 +87,8 @@
 #'   \item{length_bins}{Length bins for composition or other length based data}
 #'   \item{count}{Indexing column of data}
 #'   \item{block}{Indexing column of data}
-#'   \item{model}{Indexing column of data}
+#'   \item{unit}{Units of the estimate when reported by the model}
+#'   \item{model}{Name of the model the row belongs to, assigned by convert_output()}
 #' }
 #'
 #' @keywords datasets
@@ -111,7 +113,7 @@
 #'
 #' @usage data(vermilion_snapper)
 #'
-#' @format A tibble (\code{tbl_df}, \code{tbl}, \code{data.frame}) with 35,881 rows and 35 variables:
+#' @format A tibble (\code{tbl_df}, \code{tbl}, \code{data.frame}) with 686,991 rows and 36 variables:
 #' \describe{
 #'   \item{label}{Standard name for estimate or value name}
 #'   \item{estimate}{Actual value of the label}
@@ -136,6 +138,7 @@
 #'   \item{bio_pattern}{Indexing column of data}
 #'   \item{settlement}{Indexing column of data}
 #'   \item{morph}{Indexing column of data}
+#'   \item{beg_mid}{Whether a time series value refers to the beginning or middle of the season}
 #'   \item{type}{Indexing column of data}
 #'   \item{factor}{Indexing column of data}
 #'   \item{part}{Indexing column of data}
@@ -146,6 +149,8 @@
 #'   \item{length_bins}{Length bins for composition or other length based data}
 #'   \item{count}{Indexing column of data}
 #'   \item{block}{Indexing column of data}
+#'   \item{unit}{Units of the estimate when reported by the model}
+#'   \item{model}{Name of the model the row belongs to, assigned by convert_output()}
 #' }
 #'
 #' @keywords datasets
