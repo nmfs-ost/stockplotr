@@ -145,6 +145,32 @@ table_likelihoods <- function(
       }
     ) |>
     theme_table()
+
+   # export figure to rda if argument = T
+  if (make_rda == TRUE) {
+    # Obtain relevant key quantities for captions/alt text
+    n.likelihood.models <- length(unique(total_likelihood_data$model))
+    likelihoods.extra.info <- ""
+    if(by_fleet)
+      likelihoods.extra.info <- "Likelihood components are broken down and grouped by fleet."
+
+    # calculate & export key quantities
+    export_kqs(n.likelihood.models, likelihoods.extra.info, dir = tables_dir)
+
+    # Add key quantities to captions/alt text
+    insert_kqs(n.likelihood.models, likelihoods.extra.info, dir = tables_dir)
+
+    print(gsub("table_", "", utils::tail(as.character(sys.call()[[1]]), n = 1)))
+    create_rda(
+      object = final,
+      # get name of function and remove "table_" from it
+      topic_label = gsub("table_", "", utils::tail(as.character(sys.call()[[1]]), n = 1)),
+      fig_or_table = "table",
+      dat = dat,
+      dir = tables_dir,
+      table_df = table_data
+    )
+  }
   
   final
 
