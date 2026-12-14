@@ -2,6 +2,7 @@ table_likelihoods <- function(
   dat,
   by_fleet = FALSE,
   summarise_fleets = FALSE,
+  remove_zeros = FALSE,
   interactive = TRUE,
   group = NULL,
   module = NULL,
@@ -104,6 +105,9 @@ table_likelihoods <- function(
               fleet = factor(fleet, levels=c(unique(dat$fleet)))
           )
     }
+
+  if(remove_zeros)
+      total_likelihood_data <- total_likelihood_data |> dplyr::filter(likelihood != 0)
 
   if(length(unique(total_likelihood_data$model)) > 1) {
     cli::cli_alert_info("Multiple models found.")
