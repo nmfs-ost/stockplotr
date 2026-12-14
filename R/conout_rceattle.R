@@ -404,6 +404,7 @@ conout_rceattle <- function(
       # Rceattle stores sex 1 as females, or both sexes when nsex = 1.
       sex_names <- if (nsex == 1) NA_character_ else c("female", "male")
       quantities_list <- list()
+      likelihoods_list <- list()
 
       if ("sel_at_age" %in% names(extract[[1]])) {
         sel <- extract[[1]][["sel_at_age"]][, seq_len(nsex), seq_along(ages), , drop = FALSE]
@@ -438,6 +439,31 @@ conout_rceattle <- function(
         quantities_list[["m_at_age"]] <- df_m
       }
 
+      if("jnll_comp" %in% names(extract[[1]])) {
+        jnll_comp_fleet <- extract[[1]][["jnll_comp"]]
+        jnll_comp_fleet_df <- jnll_comp_fleet |> 
+          as.data.frame() |>
+          tibble::rownames_to_column(var = "label") |>
+          tidyr::pivot_longer(cols=2:dplyr::last_col(), names_to="fleet", values_to="likelihood")
+
+        # jnll_comp_df <- jnll_comp_fleet_df |>
+        #   dplyr::group_by(label) |>
+        #   dplyr::summarise(estimate = sum(estimate), .groups = "drop") |>
+        #   dplyr::mutate(type = "values")
+
+        jnll_comp_fleet_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_fleet_df)))] <- NA
+        # jnll_comp_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_df)))] <- NA
+        
+        likelihoods_list[["jnll_comp_fleet"]] <- jnll_comp_fleet_df
+        # likelihoods_list[["jnll_comp"]] <- jnll_comp_df
+
+        # jnll_df <- data.frame(label="Total data", estimate=sum(jnll_comp_df$estimate), type="values")
+        # jnll_df[setdiff(tolower(names(out_new)), tolower(names(jnll_df)))] <- NA
+# 
+        # likelihoods_list[["jnll"]] <- jnll_df
+
+      }
+
       if (length(quantities_list) > 0) {
         out_list[[names(extract)]] <- Reduce(rbind, quantities_list) |>
           dplyr::mutate(
@@ -445,7 +471,14 @@ conout_rceattle <- function(
             age = as.character(age)
           )
       }
-    } else if (is.list(extract[[1]])) { # indicates vector and list
+
+      if (length(likelihoods_list) > 0) {
+        out_list[["likelihoods"]] <- Reduce(rbind, likelihoods_list) |>
+          dplyr::mutate(
+            module_name = "likelihoods"
+          )
+      }
+    }else if (is.list(extract[[1]])) { # indicates vector and list
       ##### remaining lmnts ####
       if (any(vapply(extract[[1]], is.matrix, FUN.VALUE = logical(1)))) {
         ##############################################################

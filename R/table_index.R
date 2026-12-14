@@ -32,10 +32,16 @@
 #'
 #' @returns A table of observed annual index of abundance plus error,
 #' stratified by fleet.
+#' 
 #' @details The input is from an assessment model output file
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a [gt::gt()] object or export an rda object
 #' containing a gt-based table, caption, and LaTeX-based table.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
+#' 
 #' @seealso [convert_output()], [filter_data()], [process_table()], [export_kqs()], [insert_kqs()], [create_rda()]
 #' @export
 #'
@@ -62,6 +68,8 @@ table_index <- function(
   make_rda = FALSE,
   tables_dir = getwd()
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   # TODO: do group and facet need to be uncommented and updated?
@@ -165,14 +173,6 @@ table_index <- function(
       scale_amount = 1,
       table_df = final
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

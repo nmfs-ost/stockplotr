@@ -40,11 +40,6 @@
 #' in the file path provided.
 #'
 #' Default: NULL
-#' @param start_year Number. First year of the model, for FIMS output only.
-#' FIMS reports years as indices (1 = first model year), which are converted
-#' to years when `start_year` is given.
-#'
-#' Default: NULL (years are left as indices)
 #'
 #' @author Samantha Bredeck
 #'
@@ -92,7 +87,6 @@ convert_output <- function(
   models = NULL,
   fleet_names = NULL,
   save_dir = NULL,
-  start_year = NULL,
   file = lifecycle::deprecated(),
   model = lifecycle::deprecated()
 ) {
@@ -228,6 +222,7 @@ convert_output <- function(
       }
     }
 
+    model <- models[i]
     # Recognize model through file extension
     if (is.character(file) && tolower(stringr::str_extract(file, "\\.([^.]+)$")) == ".rds") {
       file <- readRDS(file)
@@ -276,12 +271,12 @@ convert_output <- function(
           if (any(grepl("wham_version", names(file)))) {
             cli::cli_alert_info("Processing WHAM output file...")
             "wham"
-          } else if (any(grepl("SEDAR", file))) {
-            cli::cli_alert_info("Processing BAM output file...")
-            "bam"
-          } else {
+          } else if (any(grepl("Data_File", names(file)))) {
             cli::cli_alert_info("Processing SS3 r4ss output file...")
             "ss3"
+          } else { #  (any(grepl("SEDAR", file)))
+            cli::cli_alert_info("Processing BAM output file...")
+            "bam"
           }
         },
         cli::cli_abort("Unknown file type. Please indicate model.")
@@ -314,7 +309,7 @@ convert_output <- function(
       cli::cli_abort("JABBA output not currently compatible.")
       #### FIMS ####
     } else if (model == "fims") {
-      out_new <- conout_fims(file = file, out_new = out_new, start_year = start_year)
+      out_new <- conout_fims(file = file, out_new = out_new)
       #### Rceattle ####
     } else if (model == "rceattle") {
       out_new <- conout_rceattle(file = file, out_new = out_new, fleet_names = fleet_names)

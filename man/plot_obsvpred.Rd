@@ -69,3 +69,22 @@ A plot of observed vs. predicted data for a stock assessment report.
 \description{
 Plot observed vs. predicted data
 }
+\examples{
+# Observed (points) and predicted (line) index of one fleet
+dat <- filter_data(
+  dat = stockplotr::vermilion_snapper,
+  label_name = "^index_(observed|predicted)$",
+  geom = "line",
+  group = "fleet",
+  interactive = FALSE
+)
+processed <- process_data(dat, group = "fleet")
+plot_obsvpred(
+  dat = subset(processed[[1]], !is.na(estimate) & group_var == "rhb"),
+  observed_label = "index_observed",
+  predicted_label = "index_predicted",
+  ylab = "Index",
+  group = processed[[2]]
+) +
+  theme_noaa()
+}

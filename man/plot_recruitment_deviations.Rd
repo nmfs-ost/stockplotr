@@ -70,6 +70,10 @@ The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object
 containing associated caption and alternative text for the figure.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \note{
 All plotting functions automatically recognize indexing variables and will
@@ -77,12 +81,12 @@ use them in groupings and/or facetting.
 }
 \examples{
 plot_recruitment_deviations(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   interactive = FALSE,
   size = 1.5
 )
 plot_recruitment_deviations(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   era = "early",
   interactive = FALSE,
   shape = 2

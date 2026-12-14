@@ -23,7 +23,8 @@ test_that("plot_retrospective with SS3 models", {
   retro <- plot_retrospective(
     dat = dat,
     end_years = 0:5,
-    module = "derived_quants"
+    module = "derived_quants",
+    interactive = FALSE
   )
 
   built <- ggplot2::ggplot_build(retro)

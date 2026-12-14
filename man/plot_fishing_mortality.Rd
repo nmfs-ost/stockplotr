@@ -106,17 +106,21 @@ The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object
 containing associated caption and alternative text for the figure.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_fishing_mortality(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   ref_line = c("target" = 0.2),
   group = "fleet",
   interactive = FALSE,
   module = "TIME_SERIES"
 )
 plot_fishing_mortality(
-  dat = stockplotr:::example_data,
+  dat = stockplotr::example_data,
   ref_line = c("target" = 0.2),
   group = "none",
   interactive = FALSE,

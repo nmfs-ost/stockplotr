@@ -36,6 +36,10 @@
 #' but the locally blocked rows are retained to preserve distinct time blocks.
 #' Heatmaps and ridge plots use wrapped facets for requested and detected
 #' indexing variables and separate panels for multiple models.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @seealso [convert_output()], [filter_data()], [process_data()], [plot_timeseries()], [export_kqs()], [insert_kqs()], [create_rda()]
 #'
@@ -70,6 +74,8 @@ plot_selectivity <- function(
   figures_dir = getwd(),
   ...
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
 
   geom <- match.arg(geom, c("line", "heatmap", "ridge"))
@@ -386,14 +392,6 @@ plot_selectivity <- function(
       dat = dat,
       dir = figures_dir
     )
-  }
-
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-
-  if (exists("selected_model")) {
-    rm(selected_model, envir = .GlobalEnv)
   }
 
   final

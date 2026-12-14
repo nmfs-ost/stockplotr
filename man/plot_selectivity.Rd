@@ -107,6 +107,10 @@ for automatic grouping and facet detection. Its grouping metadata is used,
 but the locally blocked rows are retained to preserve distinct time blocks.
 Heatmaps and ridge plots use wrapped facets for requested and detected
 indexing variables and separate panels for multiple models.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_selectivity(

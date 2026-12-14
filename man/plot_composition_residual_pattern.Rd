@@ -55,6 +55,10 @@ residuals ordered by year (when \code{by = "bin"}) or by bin (when
 When all residuals have the same sign, the p-value is the probability of
 that happening by chance, \eqn{2 \times 0.5^n}.
 Residuals are summarized separately for each fleet and sex.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_composition_residual_pattern(bigskate_lencomp)

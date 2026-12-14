@@ -1,5 +1,7 @@
 # AFSC Tier Table
 table_afsc_tier <- function() {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # REMINDERS: add in code that
   # -adds make_rda and tables_dir as arguments
   # -defines topic_label, fig_or_table; and

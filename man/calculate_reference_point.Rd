@@ -27,3 +27,10 @@ the value of the reference point name found in the dat file.
 \description{
 Calculate reference value point
 }
+\examples{
+# Spawning biomass at MSY ("spawning_biomass_msy" in the label column)
+calculate_reference_point(
+  dat = stockplotr::example_data,
+  reference_name = "spawning biomass msy"
+)
+}

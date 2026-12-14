@@ -70,6 +70,10 @@ adapted for Dirichlet-multinomial or other likelihoods.
 
 Without expected values, only the observed means are plotted. Without
 sample sizes, no intervals or weights are shown.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \section{Equivalent plots in other packages}{
 
