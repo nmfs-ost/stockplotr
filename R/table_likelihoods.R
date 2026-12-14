@@ -94,7 +94,14 @@ table_likelihoods <- function(
   ) |> dplyr::filter(
     !grepl("laplace_obj_fun", label), # get ride of SS3 lapalce objective function component
     !grepl(paste(bam_throw_away, collapse="|"), label) # get rid of weird BAM components
-  )
+  ) |>
+    dplyr::select(label, fleet, likelihood, model) |>
+    dplyr::mutate(
+      fleet = dplyr::case_when(
+        is.na(fleet) ~ "Other Components",
+        TRUE ~ fleet
+      )
+    )
 
   model_total_likelihood_data <- prepared_data |> 
     agg_likelihood(group_by = "model") |>
@@ -122,8 +129,7 @@ table_likelihoods <- function(
       fleet = factor(fleet, levels=c("total", unique(prepared_data$fleet))),
       label = stringr::str_to_sentence(label),
       likelihood = round(likelihood, digits)
-    ) |>
-    dplyr::select(label, fleet, likelihood, model)
+    ) 
 
   if(remove_zeros)
       likelihood_data <- likelihood_data |> dplyr::filter(likelihood != 0)
