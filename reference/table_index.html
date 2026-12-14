@@ -207,6 +207,9 @@ stratified by fleet.</p>
 translated to a standardized output (<a href="convert_output.html">convert_output</a>).
 There are options to return a <code><a href="https://gt.rstudio.com/reference/gt.html" class="external-link">gt::gt()</a></code> object or export an rda object
 containing a gt-based table, caption, and LaTeX-based table.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>

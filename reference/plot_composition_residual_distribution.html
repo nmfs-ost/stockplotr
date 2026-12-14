@@ -167,6 +167,9 @@ fit supports. Pearson residuals for compositions are not expected to be
 exactly normally distributed, especially for bins with small expected
 proportions or small sample sizes, so treat departures in the tails with
 some caution.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>

@@ -177,6 +177,9 @@ rda files ("tables") that will be created if the argument <code>make_rda</code> 
     <h2>Details</h2>
     <p>We would like to thank Dan Hennen for sharing his projections table
 function code, which served as the foundation for this function.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
 
     <div id="ref-examples">

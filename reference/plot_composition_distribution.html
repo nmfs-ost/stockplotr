@@ -181,6 +181,9 @@ proportions. Females and males are colored with the two ends of
 <p>If more than one fleet is plotted without aggregating, panels are
 created for every fleet and year combination; use <code>fleet</code> to focus on one
 fleet at a time.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
     <div id="equivalent-plots-in-other-packages">
     <h2>Equivalent plots in other packages</h2>

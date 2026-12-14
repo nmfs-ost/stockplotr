@@ -185,6 +185,9 @@ fleet; multiplying it by the current variance adjustment gives the
 <code>Recommend_var_adj</code> reported by Stock Synthesis.</p>
 <p>Effective sample sizes from this formula are not appropriate for
 compositions fit with a Dirichlet-multinomial likelihood.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
     <div id="equivalent-plots-in-other-packages">
     <h2>Equivalent plots in other packages</h2>

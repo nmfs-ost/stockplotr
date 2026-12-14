@@ -186,6 +186,16 @@ the rda will be exported to the folder indicated in the argument "figures_dir".<
     <h2>Value</h2>
     <p>A ggplot object.</p>
     </div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>The input is from an assessment model output file
+translated to a standardized output (<a href="convert_output.html">convert_output</a>).
+There are options to return a <code>ggplot2</code> object or export an .rda object
+containing associated caption and alternative text for the figure.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>

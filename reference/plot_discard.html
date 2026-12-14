@@ -273,6 +273,9 @@ the predicted discards, they show the range in which observations are
 expected given the fit and the observation error; observed discards
 outside the ribbon are poorly fit. Discards with another type of
 uncertainty are drawn without intervals.</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
     <div id="note">
     <h2>Note</h2>

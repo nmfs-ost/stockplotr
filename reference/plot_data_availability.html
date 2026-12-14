@@ -179,10 +179,12 @@ in alphabetical order from top to bottom. To plot only some fleets, filter
 (landings), "index", "age_comp", and "length_comp"; <code>timing</code> is the year,
 and observations coded as missing (-999) are not data. Other types of
 input (e.g., "weight_at_age") are not observations and are not shown.</p>
-<p>All
-modules are plotted, so <code>interactive</code> is not used; it is accepted for
+<p>All modules are plotted, so <code>interactive</code> is not used; it is accepted for
 consistency with the other plotting functions (e.g., in
 <code><a href="save_all_plots.html">save_all_plots()</a></code>).</p>
+<p>Plotting and table functions remove <code>selected_model</code> and <code>selected_module</code>
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.</p>
     </div>
 
     <div id="ref-examples">
