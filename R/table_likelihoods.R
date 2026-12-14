@@ -122,7 +122,8 @@ table_likelihoods <- function(
   }
   
   final <- table_data |>
-    dplyr::rename(Component=label) |>
+    dplyr::mutate(label = stringr::str_to_sentence(label)) |>
+    # dplyr::rename(Component=label) |>
     gt::gt(
       rowname_col = "label",
       groupname_col = "fleet",
