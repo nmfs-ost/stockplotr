@@ -25,25 +25,25 @@ table_likelihoods <- function(
   }
 
   if(by_fleet){
-      cli::cli_alert_info("Plotting likelihood components by fleet.")
-      facet <- "fleet"
-      group_by <- c("model", "fleet")
-    }else{
-      group_by <- c("model")
-    }
+    cli::cli_alert_info("Plotting likelihood components by fleet.")
+    facet <- "fleet"
+    group_by <- c("model", "fleet")
+  }else{
+    group_by <- c("model")
+  }
 
-    bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
+  bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
 
-    # This is specifically for FIMS which stores likelihood data without
-    # a specific likelihood module.
-    if("likelihoods" %notin% unique(dat$module_name)){
-        dat <- dat |> dplyr::mutate(
-            module_name = dplyr::case_when(
-                !is.na(likelihood) ~ "likelihood",
-                TRUE ~ module_name
-            )
-        )
-    }
+  # This is specifically for FIMS which stores likelihood data without
+  # a specific likelihood module.
+  if("likelihoods" %notin% unique(dat$module_name)){
+      dat <- dat |> dplyr::mutate(
+          module_name = dplyr::case_when(
+              !is.na(likelihood) ~ "likelihood",
+              TRUE ~ module_name
+          )
+      )
+  }
 
   prepared_data <- filter_data(
     dat = dat,
@@ -77,20 +77,20 @@ table_likelihoods <- function(
         dplyr::ungroup()
     }
 
-    total_likelihood_data <- fleetagg_likelihood |> 
-      dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
-      dplyr::summarise(
-          likelihood = sum(likelihood, na.rm=TRUE)
-      ) |>
-      dplyr::mutate(
-        label="total",
-      ) |>
-      dplyr::bind_rows(fleetagg_likelihood) |>
-      # This ensures that likelihood components that are not directly
-      # attributed to a fleet get a human readable name ("None")
-      dplyr::mutate(
-        likelihood = round(likelihood, digits = digits)
-      )
+  total_likelihood_data <- fleetagg_likelihood |> 
+    dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
+    dplyr::summarise(
+        likelihood = sum(likelihood, na.rm=TRUE)
+    ) |>
+    dplyr::mutate(
+      label="total",
+    ) |>
+    dplyr::bind_rows(fleetagg_likelihood) |>
+    # This ensures that likelihood components that are not directly
+    # attributed to a fleet get a human readable name ("None")
+    dplyr::mutate(
+      likelihood = round(likelihood, digits = digits)
+    )
 
    if(by_fleet && summarise_fleets){
       total_likelihood_data <- total_likelihood_data |> 
