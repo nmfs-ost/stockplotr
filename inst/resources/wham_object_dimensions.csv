@@ -63,8 +63,8 @@ Sel_static,n_fleets.n_ages,Average selectivity-at-age by fleet,N,
 Pred_CAA,n_fleets.n_years_model.n_ages,Predicted catch at age,Y,
 Log_FXSPR,,Fishing mortality resulting in XSPR,Y,n_years_model
 Log_Y_FXSPR,,Annual fishing mortality resulting in XSPR,Y,n_years_model.(n_fleets+n_regions+1)
-NAA_spawn,n_stocks.n_years.n_ages,Annual spawning numbers at age,Y,
-NAA_devs,n_stocks.n_regions.n_years.n_ages,NAA deviations,Y,
+NAA_spawn,n_stocks.n_years_model.n_ages,Annual spawning numbers at age,Y,
+NAA_devs,n_stocks.n_regions.n_years_model.n_ages,NAA deviations,Y,
 Pred_catch_paa,n_fleets.n_years_model.n_ages,Predicted catch proportions at age,Y,
 Pred_index_paa,n_indices.n_years_model.n_ages,Predicted index proportions at age,Y,
 Fbar,,Average fishing mortality,Y,n_years_model.(n_fleets+n_regions+1)
