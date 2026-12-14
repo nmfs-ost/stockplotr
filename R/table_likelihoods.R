@@ -124,9 +124,12 @@ table_likelihoods <- function(
   final <- table_data |>
     dplyr::rename(Component=label) |>
     gt::gt(
-      groupname_col="fleet",
+      rowname_col = "label",
+      groupname_col = "fleet",
       omit_na_group = TRUE,
     ) |>
+    gt::tab_stubhead(label = "Component") |>
+    gt::tab_stub_indent(rows=dplyr::everything()) |>
     gt::sub_missing(missing_text = "--") |>
     gt::tab_options(
       row_group.font.weight = "bold"
