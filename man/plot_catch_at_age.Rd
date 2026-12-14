@@ -92,6 +92,11 @@ Plot catch-at-age
 This plot is made only when catch or landings are explicitly named
 in the output file. The current plot function does not combine all sources of
 catch.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
+
 The input is from an assessment model output file
 translated to a standardized output (\link[stockplotr]{convert_output}).
 There are options to return a \code{ggplot2} object or export an .rda object

@@ -4,6 +4,8 @@
 #' realized growth-derived output.
 #' 
 #' @inheritParams plot_spawning_biomass
+#' @inherit plot_spawning_biomass details
+#' 
 #' @param ... Arguments called from \link[ggridges]{geom_density_ridges}
 #' @examples
 #' \dontrun{
@@ -27,6 +29,8 @@ plot_age_to_length_conversion <- function(
   interactive = TRUE,
   ...
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Filter data for age-to-length conversion
   prepared_data <- filter_data(
     dat = dat,
@@ -220,11 +224,7 @@ plot_age_to_length_conversion <- function(
       dir = figures_dir
     )
   } #end make_rda
-  
-  if (exists("selected_module")) {
-    rm(selected_module, envir = .GlobalEnv)
-  }
-  
+
   # Output final plot
   plt
 }

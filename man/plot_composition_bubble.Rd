@@ -60,6 +60,10 @@ positive residuals (observed > expected) and open bubbles are negative
 residuals (observed < expected), with bubble area proportional to the
 absolute value of the residual. The maximum absolute residual for each
 panel is included in the panel label.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \section{Equivalent plots in other packages}{
 

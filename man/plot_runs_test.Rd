@@ -69,6 +69,10 @@ area, season, subseason, month, or sex becomes separate series (e.g.,
 predicted value are reported in a message, and output from more than one
 model or with values that cannot be told apart is an error. Years with no
 observed index (BAM reports every year) are not observations.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_runs_test(stockplotr::example_data, interactive = FALSE)

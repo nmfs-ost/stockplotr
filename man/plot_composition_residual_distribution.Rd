@@ -51,6 +51,10 @@ fit supports. Pearson residuals for compositions are not expected to be
 exactly normally distributed, especially for bins with small expected
 proportions or small sample sizes, so treat departures in the tails with
 some caution.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_composition_residual_distribution(bigskate_lencomp)

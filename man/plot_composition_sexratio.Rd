@@ -62,6 +62,10 @@ adds to every bin) is subtracted from the observed and expected values
 first, so bins with no fish observed are omitted. When \code{aggregate = TRUE}, female and male
 compositions are summed across years (weighted by sample size when
 available) before calculating ratios.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \section{Equivalent plots in other packages}{
 
