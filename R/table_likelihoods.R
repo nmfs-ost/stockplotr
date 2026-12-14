@@ -1,3 +1,51 @@
+#' Plot likelihood components as a horizontal bar chart
+#' 
+#' Plot likelihood components as a horizontal bar chart.
+#' 
+#' @details The `example_data` dataset is not currently compatible.
+#'
+#' @inheritParams table_landings
+#' 
+#' @param by_fleet Logical, whether to break likelihood components into
+#' fleet specific groupings. Fleet names become subheader groups in table.
+#' 
+#' Default: FALSE
+#' 
+#' @param summarise_fleets Logical, whether to aggregate fleet specific 
+#' likelihood components into an additional "total" likelihood entry. 
+#' 
+#' Default: FALSE
+#' 
+#' @param remove_zeros Logical, whether to remove likelihood components that
+#' are 0. This simplifies tables by removing likelihood components that
+#' are not contributing to the likelihood.
+#' 
+#' Default: TRUE
+#' 
+#' 
+#' @return A table showing the value of likelihood components, optionally
+#' across fleets.
+#' 
+#' @export 
+#' 
+#' @examples
+#' \dontrun{
+#' 
+#' # `example_data` not presently compatible
+#' 
+#' table_likelihoods(
+#'   ss3_simple
+#' )
+#' table_likelihoods(
+#'   ss3_simple,
+#'   by_fleet = TRUE
+#' )
+#' table_likelihoods(
+#'   ss3_simple,
+#'   by_fleet = TRUE,
+#'   summarise_fleets = TRUE,
+#' )
+#' }
 table_likelihoods <- function(
   dat,
   by_fleet = FALSE,

@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_likelihoods.R
 \name{plot_likelihoods}
 \alias{plot_likelihoods}
-\title{Plot likelihood components as a horizontal bar chart}
+\title{Creates table of likelihood components}
 \usage{
 plot_likelihoods(
   dat,
@@ -12,7 +12,7 @@ plot_likelihoods(
   show_values = FALSE,
   group = NULL,
   facet = NULL,
-  model = NULL,
+  model = "all",
   interactive = TRUE,
   make_rda = FALSE,
   figures_dir = getwd(),
@@ -54,14 +54,8 @@ Set group = "none" to summarize data over all indexing values.
 Default: NULL
 Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL}
 
-\item{facet}{Character vector. Column name or names used for faceting.
-
-Default: NULL}
-
-\item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
-If selecting >1 model, place them in a vector like c("model1", "model2").
-
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+\item{model}{Character. Model name found in \code{dat$model}. If NULL, one model
+is selected interactively when possible, or the first available model is used.}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
@@ -72,21 +66,14 @@ make an automated caption and alternative text in the form of an \code{rda} obje
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
 Default: \code{FALSE}.}
-
-\item{figures_dir}{Path. Path to the "figures" folder.
-
-Default: \code{getwd()}
-
-The folder is created within the path if it does not exist.}
-
-\item{...}{Arguments called from \link[ggplot2]{geom_line} or \link[ggplot2]{geom_point}}
 }
 \value{
 A plot showing the value of likelihood components, optionally
 across fleets.
 }
 \description{
-Plot likelihood components as a horizontal bar chart.
+Generates a table of likelihood components for multiple models,
+optionally grouped by fleet.
 }
 \details{
 The \code{example_data} dataset is not currently compatible.
