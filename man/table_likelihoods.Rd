@@ -6,7 +6,6 @@
 \usage{
 table_likelihoods(
   dat,
-  by_fleet = FALSE,
   summarise_fleets = FALSE,
   remove_zeros = FALSE,
   interactive = TRUE,
@@ -25,11 +24,6 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{by_fleet}{Logical, whether to break likelihood components into
-fleet specific groupings. Fleet names become subheader groups in table.
-
-Default: FALSE}
-
 \item{summarise_fleets}{Logical, whether to aggregate fleet specific
 likelihood components into an additional "total" likelihood entry.
 
@@ -45,12 +39,12 @@ Default: TRUE}
 
 Default: \code{FALSE}}
 
-\item{group}{String. Single column that groups the data.
+\item{group}{String, how to group likelihood components. If
+"fleet", subheader rows for each fleet will be created in the table.
 
-Set group = "none" to summarize data over all indexing values.
+Default: NULL (no grouping)
 
-Default: NULL
-Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL}
+Default: FALSE}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").

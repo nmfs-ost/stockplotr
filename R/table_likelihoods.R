@@ -6,8 +6,10 @@
 #'
 #' @inheritParams table_landings
 #' 
-#' @param by_fleet Logical, whether to break likelihood components into
-#' fleet specific groupings. Fleet names become subheader groups in table.
+#' @param group String, how to group likelihood components. If
+#' "fleet", subheader rows for each fleet will be created in the table.
+#' 
+#' Default: NULL (no grouping)
 #' 
 #' Default: FALSE
 #' 
@@ -48,7 +50,6 @@
 #' }
 table_likelihoods <- function(
   dat,
-  by_fleet = FALSE,
   summarise_fleets = FALSE,
   remove_zeros = FALSE,
   interactive = TRUE,
@@ -60,26 +61,11 @@ table_likelihoods <- function(
   tables_dir = getwd()
 ){
 
-  bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
-
-  # This is specifically for FIMS which stores likelihood data without
-  # a specific likelihood module.
-  if("likelihoods" %notin% unique(dat$module_name)){
-    dat <- dat |> dplyr::mutate(
-        module_name = dplyr::case_when(
-            !is.na(likelihood) ~ "likelihood",
-            TRUE ~ module_name
-        )
-    )
-  }
-
-  if(by_fleet){
-    cli::cli_alert_info("Plotting likelihood components by fleet.")
-    facet <- "fleet"
-    group_by <- c("model", "fleet")
-  }else{
-    group_by <- c("model")
-  }
+  if(!is.null(group)) 
+    group <- match.arg(group, c("none", "model", "fleet"), several.ok = FALSE)
+  
+  by_fleet <- "fleet" %in% group
+  group_by <- unique(c("model", group))
 
   bam_throw_away <- c("w\\.", "^w_", "*_weight", "lk_total", "lk_unwgt_data", "gradient_max")
 
@@ -110,71 +96,51 @@ table_likelihoods <- function(
     !grepl(paste(bam_throw_away, collapse="|"), label) # get rid of weird BAM components
   )
 
-    
-  if(!by_fleet){
-    fleetagg_likelihood <- prepared_data |>
-      dplyr::group_by(label, model) |>
-      dplyr::summarise(likelihood=sum(likelihood)) |>
-      dplyr::ungroup() |>
-      dplyr::mutate(
-        fleet = NA_character_
-      )
-  }else{
-    fleetagg_likelihood <- prepared_data |>
-      dplyr::group_by(label, fleet, model) |>
-      dplyr::summarise(likelihood=sum(likelihood)) |>
-      dplyr::ungroup() |>
-      dplyr::mutate(
-        fleet = dplyr::case_when(is.na(fleet) ~ "Other", TRUE ~ fleet)
-      )
-  }
-
-  total_likelihood_data <- fleetagg_likelihood |> 
-    dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
-    dplyr::summarise(
-        likelihood = sum(likelihood, na.rm=TRUE)
-    ) |>
+  model_total_likelihood_data <- prepared_data |> 
+    agg_likelihood(group_by = "model") |>
     dplyr::mutate(
-      label="total",
-    ) |>
-    dplyr::bind_rows(fleetagg_likelihood) |>
-    # This ensures that likelihood components that are not directly
-    # attributed to a fleet get a human readable name ("None")
-    dplyr::mutate(
-      likelihood = round(likelihood, digits = digits)
+        fleet=NA_character_,
+        label = "total"
     )
 
-   if(by_fleet && summarise_fleets){
-      total_likelihood_data <- total_likelihood_data |> 
-          dplyr::group_by(model) |>
-          dplyr::summarise(
-              fleet=NA_character_,
-              label = "Total",
-              likelihood = sum(likelihood)
-          ) |> dplyr::bind_rows(total_likelihood_data) |>
-          dplyr::mutate(
-              fleet = factor(fleet, levels=c(unique(total_likelihood_data$fleet)))
-          )
-    }
+  component_total_likelihood_data <- prepared_data |> 
+    agg_likelihood(group_by = c("label", group_by))
+    
+  fleet_total_likelihood_data <- prepared_data |> 
+    agg_likelihood(group_by = group_by) |>
+    dplyr::mutate(
+      label="total",
+    )
+
+  likelihood_data <- dplyr::bind_rows(
+    model_total_likelihood_data,
+    if(!by_fleet) component_total_likelihood_data else data.frame(),
+    if(by_fleet && summarise_fleets) fleet_total_likelihood_data else data.frame(),
+    if(by_fleet) prepared_data else data.frame(),
+  ) |>
+    dplyr::mutate(
+      fleet = factor(fleet, levels=c("total", unique(prepared_data$fleet))),
+      label = stringr::str_to_sentence(label),
+      likelihood = round(likelihood, digits)
+    ) |>
+    dplyr::select(label, fleet, likelihood, model)
 
   if(remove_zeros)
-      total_likelihood_data <- total_likelihood_data |> dplyr::filter(likelihood != 0)
+      likelihood_data <- likelihood_data |> dplyr::filter(likelihood != 0)
 
-  if(length(unique(total_likelihood_data$model)) > 1) {
+  if(length(unique(likelihood_data$model)) > 1) {
     cli::cli_alert_info("Multiple models found.")
-    table_data <- total_likelihood_data |>
+    table_data <- likelihood_data |>
       tidyr::pivot_wider(
         names_from = model,
         values_from = likelihood
       )
   }else{
-    table_data <- total_likelihood_data |>
+    table_data <- likelihood_data |>
       dplyr::select(label, fleet, likelihood)
   }
   
   final <- table_data |>
-    dplyr::mutate(label = stringr::str_to_sentence(label)) |>
-    # dplyr::rename(Component=label) |>
     gt::gt(
       rowname_col = "label",
       groupname_col = "fleet",
