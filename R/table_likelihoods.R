@@ -63,20 +63,23 @@ table_likelihoods <- function(
   )
 
     
-    if(!by_fleet){
-      fleetagg_likelihood <- prepared_data |>
-        dplyr::group_by(label, model) |>
-        dplyr::summarise(likelihood=sum(likelihood)) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-          fleet = NA_character_
-        )
-    }else{
-      fleetagg_likelihood <- prepared_data |>
-        dplyr::group_by(label, fleet, model) |>
-        dplyr::summarise(likelihood=sum(likelihood)) |>
-        dplyr::ungroup()
-    }
+  if(!by_fleet){
+    fleetagg_likelihood <- prepared_data |>
+      dplyr::group_by(label, model) |>
+      dplyr::summarise(likelihood=sum(likelihood)) |>
+      dplyr::ungroup() |>
+      dplyr::mutate(
+        fleet = NA_character_
+      )
+  }else{
+    fleetagg_likelihood <- prepared_data |>
+      dplyr::group_by(label, fleet, model) |>
+      dplyr::summarise(likelihood=sum(likelihood)) |>
+      dplyr::ungroup() |>
+      dplyr::mutate(
+        fleet = dplyr::case_when(is.na(fleet) ~ "Other", TRUE ~ fleet)
+      )
+  }
 
   total_likelihood_data <- fleetagg_likelihood |> 
     dplyr::group_by(dplyr::across(dplyr::all_of(group_by))) |>
@@ -102,7 +105,7 @@ table_likelihoods <- function(
               likelihood = sum(likelihood)
           ) |> dplyr::bind_rows(total_likelihood_data) |>
           dplyr::mutate(
-              fleet = factor(fleet, levels=c(unique(dat$fleet)))
+              fleet = factor(fleet, levels=c(unique(total_likelihood_data$fleet)))
           )
     }
 
@@ -118,7 +121,7 @@ table_likelihoods <- function(
       )
   }else{
     table_data <- total_likelihood_data |>
-      dplyr::select(label, likelihood)
+      dplyr::select(label, fleet, likelihood)
   }
   
   final <- table_data |>
@@ -138,7 +141,7 @@ table_likelihoods <- function(
     gt::text_transform(
       locations = gt::cells_row_groups(),
       fn = function(x) {
-        paste0("Fleet: ", x)
+        ifelse(x=="Other", "Other Components", paste0("Fleet: ", x))
       }
     ) |>
     theme_table()
