@@ -40,7 +40,7 @@ Default: TRUE}
 Default: \code{FALSE}}
 
 \item{group}{String, how to group likelihood components. If
-"fleet", subheader rows for each fleet will be created in the table.
+"fleet", sub-header rows for each fleet will be created in the table.
 
 Default: NULL (no grouping)
 
