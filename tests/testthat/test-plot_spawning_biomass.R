@@ -40,6 +40,29 @@ test_that("plot_spawning_biomass generates plots without errors", {
   )
 })
 
+test_that("plot_data_availability removes selection variables from the global environment", {
+  selection_variables <- c("selected_model", "selected_module")
+  existing_variables <- selection_variables[
+    selection_variables %in% ls(.GlobalEnv, all.names = TRUE)
+  ]
+  existing_values <- mget(existing_variables, envir = .GlobalEnv, inherits = FALSE)
+  on.exit({
+    rm(
+      list = intersect(selection_variables, ls(.GlobalEnv, all.names = TRUE)),
+      envir = .GlobalEnv
+    )
+    list2env(existing_values, envir = .GlobalEnv)
+  }, add = TRUE)
+
+  assign("selected_model", "existing model", envir = .GlobalEnv)
+  assign("selected_module", "existing module", envir = .GlobalEnv)
+
+  plot_spawning_biomass(stockplotr::ss3_simple, interactive = FALSE)
+
+  expect_false(exists("selected_model", envir = .GlobalEnv, inherits = FALSE))
+  expect_false(exists("selected_module", envir = .GlobalEnv, inherits = FALSE))
+})
+
 test_that("plot_spawning_biomass plots all models by default", {
   testthat::local_mocked_bindings(interactive = function() TRUE, .package = "base")
   testthat::local_mocked_bindings(

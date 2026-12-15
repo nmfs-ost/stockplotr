@@ -65,6 +65,10 @@ Generates a table showing assumed and projected years of Catch, SB, and F.
 \details{
 We would like to thank Dan Hennen for sharing his projections table
 function code, which served as the foundation for this function.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 table_projections(

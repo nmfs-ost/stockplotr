@@ -69,6 +69,10 @@ fleet; multiplying it by the current variance adjustment gives the
 
 Effective sample sizes from this formula are not appropriate for
 compositions fit with a Dirichlet-multinomial likelihood.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \section{Equivalent plots in other packages}{
 

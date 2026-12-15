@@ -100,6 +100,10 @@ more than one area, season, subseason, month, or sex becomes separate
 series, and observations without a positive observed and predicted value
 are reported in a message. Scaled residuals also need a standard error;
 observations without one are reported in a message.
+
+Plotting and table functions remove \code{selected_model} and \code{selected_module}
+from the global environment when they finish, including when they error.
+Any existing global variables with these names are also removed.
 }
 \examples{
 plot_joint_residuals(stockplotr::example_data, interactive = FALSE)

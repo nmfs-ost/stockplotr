@@ -48,6 +48,10 @@
 #' series, and observations without a positive observed and predicted value
 #' are reported in a message. Scaled residuals also need a standard error;
 #' observations without one are reported in a message.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @references Francis, R.I.C.C. 2011. Data weighting in statistical
 #' fisheries stock assessment models. Canadian Journal of Fisheries and
@@ -76,6 +80,8 @@ plot_joint_residuals <- function(
   make_rda = FALSE,
   figures_dir = getwd()
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   check_data(dat)
   resid <- index_residuals(dat, fleet = fleet, module = module, interactive = interactive)
   if (scaled) {

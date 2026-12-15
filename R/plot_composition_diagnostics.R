@@ -37,6 +37,10 @@
 #'
 #' Effective sample sizes from this formula are not appropriate for
 #' compositions fit with a Dirichlet-multinomial likelihood.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @references McAllister, M.K., and Ianelli, J.N. (1997). Bayesian stock
 #' assessment using catch-age data and the sampling-importance resampling
@@ -62,6 +66,8 @@ plot_composition_samples <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   # Older converted Stock Synthesis output has only the per-composition fit
   # tables, not compositions by bin
   if (is_ss3_fit_summary(dat) && !has_bin_comps(dat)) {
@@ -187,6 +193,10 @@ plot_composition_samples <- function(
 #' exactly normally distributed, especially for bins with small expected
 #' proportions or small sample sizes, so treat departures in the tails with
 #' some caution.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @seealso [plot_composition_residuals()], [plot_composition_residual_pattern()],
 #' [prepare_composition_data()]
@@ -203,6 +213,8 @@ plot_composition_residual_distribution <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   type <- match.arg(type)
   comps <- comp_residuals_or_abort(dat, comp_type = comp_type, fleet = fleet)
   facet_vars <- c(if (length(unique(comps$comp_type)) > 1) "comp_type", "fleet")
@@ -256,6 +268,10 @@ plot_composition_residual_distribution <- function(
 #' When all residuals have the same sign, the p-value is the probability of
 #' that happening by chance, \eqn{2 \times 0.5^n}.
 #' Residuals are summarized separately for each fleet and sex.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @seealso [plot_composition_residuals()], [plot_composition_residual_distribution()],
 #' [prepare_composition_data()]
@@ -272,6 +288,8 @@ plot_composition_residual_pattern <- function(
   ncol = NULL,
   direction = "v"
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   by <- match.arg(by)
   comps <- comp_residuals_or_abort(dat, comp_type = comp_type, fleet = fleet)
   bin_label <- comp_bin_label(comps)
@@ -362,6 +380,10 @@ plot_composition_residual_pattern <- function(
 #' sample sizes varies between sexes. Length bins with no observations or no
 #' sample size are omitted. Plot one fleet at a time with `fleet`, and subset
 #' years by filtering `dat`.
+#' 
+#' Plotting and table functions remove `selected_model` and `selected_module`
+#' from the global environment when they finish, including when they error.
+#' Any existing global variables with these names are also removed.
 #'
 #' @section Equivalent plots in other packages:
 #' r4ss: `r4ss::SSplotComps()` subplot 12 (Andre's plots of
@@ -389,6 +411,8 @@ plot_composition_andre <- function(
   fleet = NULL,
   ncol = NULL
 ) {
+  on.exit(clear_plot_selections(), add = TRUE)
+
   comps <- prepare_composition_data(dat, comp_type = "age", fleet = fleet, conditional = TRUE)
   if (length(unique(comps$fleet)) > 1) {
     cli::cli_alert_info(
