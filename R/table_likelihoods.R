@@ -228,3 +228,26 @@ table_likelihoods <- function(
   final
 
 }
+
+table_likelihoods(
+  yellrock_sens_models,
+  group = "fleet",
+  summarise_fleets = TRUE,
+  remove_zeros = TRUE
+)
+
+# table_likelihoods(
+#   yellrock_sens_models, 
+#   remove_zeros=TRUE, 
+#   by_fleet=TRUE, 
+#   summarise_fleets=TRUE,
+#   make_rda=TRUE
+# )
+
+agg_likelihood <- function(data, group_by){
+  data |>
+    dplyr::summarise(
+      likelihood = sum(likelihood, na.rm=TRUE),
+      .by = group_by
+    )
+}
