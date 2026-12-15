@@ -248,15 +248,23 @@ conout_wham <- function(
   rep_list <- list()
   # skip
   skip_vars <- c(
-    "ecov_obs_sigma", #missing in sheet
-    "log_faa_xspr_static", #missing in sheet
+    "ecov_obs_sigma", # missing in sheet
+    "log_faa_xspr_static", # missing in sheet
     "ecov_x", # no dimensions in sheet
     "fracyr_ssb_all", # complex dimensions
     "seasonal_ps_terminal_year", # complex dimensions
     "annual_ps", # complex dimensions
     "nll_sel", # what does scalar mean?
     "qaa", # missing dimensions in sheet
-    "log_y_fxspr_static" # missing dimensions in sheet
+    "log_y_fxspr_static", # missing dimensions in sheet
+    "log_fxspr_iter_static", # don't know what n_inter represents
+    "selpars", # missing dimensions in sheet
+    "nll_ecov_obs", # undefined dimensions
+    "all_naa", "all_naa_1", # defined dimensions, but unsure of 2x meaning
+    "log_faa_xspr", # complex dimensions; name duplicated in dims sheet
+    "log_y_fxspr", # complex dimensions
+    "fbar", # complex dimensions
+    "selpars_re_mats" # no dimensions in sheet
   )
   for (i in names(output)) {
     if (i %in% skip_vars) next
@@ -296,6 +304,11 @@ conout_wham <- function(
           df$dim <- nm
           df
         }))
+      } else if (i %in% c("log_fxspr_static", "nll", "nll_ecov_obs_sig")) {
+        dim_df <- data.frame(
+          estimate = extract,
+          label = i
+        )
       } else if (i %in% c("trans_mu_base", "log_fxspr_iter")) {
         next
       } else if (i == "log_spr_fxspr_static") {
@@ -341,12 +354,23 @@ conout_wham <- function(
       ) |>
       # remove stock because already done a check in the beginning for single stock models
       dplyr::select(-dplyr::any_of("stock"))
+    # check if fleet column and index column are present at the same time, if not, rename all index instances to fleet otherwise, give warning
+    if ("fleet" %in% names(df) & "index" %in% names(df)) {
+      cli::cli_alert_warning("Both 'fleet' and 'index' columns present in '{i}'. Renaming 'index' to 'fleet'.")
+      df <- df |>
+        dplyr::rename(fleet = index)
+    } else if ("index" %in% names(df)) {
+      cli::cli_alert_info("Renaming 'index' column to 'fleet' in '{i}'.")
+      df <- df |>
+        dplyr::rename(fleet = index)
+    }
     # TODO:uncomment out below once getting to std framework
     # df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
     rep_list[[i]] <- df
-  }
-  
-}
+  } # close loop
+  rep_new <- do.call(rbind, rep_list)
+} # close function
+
 
 
 # Export all output variable names

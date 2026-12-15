@@ -61,7 +61,7 @@ Waa_ssb,n_stocks.n_years_model.n_ages,Annual population waa,N,
 R_XSPR,n_years_model.n_stocks,Annual recruitment at XSPR,Y,
 Sel_static,n_fleets.n_ages,Average selectivity-at-age by fleet,N,
 Pred_CAA,n_fleets.n_years_model.n_ages,Predicted catch at age,Y,
-Log_FXSPR,,Fishing mortality resulting in XSPR,Y,n_years_model
+Log_FXSPR,n_years_model,Fishing mortality resulting in XSPR,Y,
 Log_Y_FXSPR,,Annual fishing mortality resulting in XSPR,Y,n_years_model.(n_fleets+n_regions+1)
 NAA_spawn,n_stocks.n_years_model.n_ages,Annual spawning numbers at age,Y,
 NAA_devs,n_stocks.n_regions.n_years_model.n_ages,NAA deviations,Y,
