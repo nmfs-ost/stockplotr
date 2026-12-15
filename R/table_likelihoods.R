@@ -147,16 +147,49 @@ table_likelihoods <- function(
   }
   
   final <- table_data |>
+    # this arrangement is a hack to show total likelihoods at top of table always
+    dplyr::arrange(desc(is.na(fleet)), fleet) |>
     gt::gt(
-      rowname_col = "label",
-      groupname_col = "fleet",
-      omit_na_group = TRUE,
+      rowname_col = c("fleet", "label"),
+      # groupname_col = "fleet",
+      rownames_to_stub = FALSE,
+      row_group_as_column = TRUE,
+      omit_na_group = TRUE
     ) |>
-    gt::tab_stubhead(label = "Component") |>
-    gt::tab_stub_indent(rows=dplyr::everything()) |>
+    gt::tab_stubhead(label = c("Fleet", "Component")) |>
+    gt::tab_stub_indent(rows = gt::everything()) |>
+    gt::tab_spanner(label="Model", columns = gt::everything()) |>
+    gt::fmt_number() |>
     gt::sub_missing(missing_text = "--") |>
+    gt::cols_align_decimal() |>
+    gt::cols_align(align ="left", columns = "label") |>
+    gt::tab_style(
+      style = list(
+        gt::cell_borders(
+          sides = c("top", "bottom"),
+          color = "#dddddd",
+          weight = gt::px(3)
+        )
+      ),
+      locations = gt::cells_body(
+        columns = gt::everything(),
+        rows = 1
+      )
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_stub(rows=1),
+      style = list(
+        gt::cell_borders(sides = c("top", "bottom"), color = "#dddddd", weight = gt::px(3))
+      )
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_stub(),
+      style = list(
+        gt::cell_text(v_align="top")
+      )
+    ) |>
     gt::tab_options(
-      row_group.font.weight = "bold"
+      stub.font.weight = "bold"
     ) |>
     gt::text_transform(
       locations = gt::cells_row_groups(),
@@ -194,4 +227,12 @@ table_likelihoods <- function(
   
   final
 
+}
+
+agg_likelihood <- function(data, group_by){
+  data |>
+    dplyr::summarise(
+      likelihood = sum(likelihood, na.rm=TRUE),
+      .by = group_by
+    )
 }
