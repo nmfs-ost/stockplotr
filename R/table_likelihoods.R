@@ -158,7 +158,7 @@ table_likelihoods <- function(
     ) |>
     gt::tab_stubhead(label = c("Fleet", "Component")) |>
     gt::tab_stub_indent(rows = gt::everything()) |>
-    gt::tab_spanner(label="Model", columns = gt::everything()) |>
+    # gt::tab_spanner(label="Model", columns = gt::everything()) |>
     gt::fmt_number() |>
     gt::sub_missing(missing_text = "--") |>
     gt::cols_align_decimal() |>
