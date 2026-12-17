@@ -234,14 +234,14 @@ conout_wham <- function(
 
   # assing dimensions before unpacking
   output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
-  residuals <- dat$osa
-  sdrep <- data.frame(
-    label = names(dat$sdrep$value),
-    estimate = dat$sdrep$value,
-    uncertainty = dat$sdrep$sd,
-    uncertainty_label = "log_sd",
-    module_name = "sdrep"
-  )
+  # residuals <- dat$osa # not sure this is needed
+  # sdrep <- data.frame(
+  #   label = names(dat$sdrep$value),
+  #   estimate = dat$sdrep$value,
+  #   uncertainty = dat$sdrep$sd,
+  #   uncertainty_label = "log_sd",
+  #   module_name = "sdrep"
+  # ) # not sure about this either, but I think it is needed for the uncertainty column in the final output
 
   # Manipulating data set
   # for loop to unpack rep
@@ -274,7 +274,20 @@ conout_wham <- function(
     
     # Reformat data so dim names are a column and the labels are the values
     if (!is.null(dimnames(extract))) {
-      dim_df <- as.data.frame.table(extract, responseName = "estimate")
+      if (length(extract) == 1) {
+        dim_df <- data.frame(
+          estimate = extract[[1]],
+          label = paste(names(dimnames(extract)), collapse = "_")
+        )
+      } else if (nrow(extract) == 1 && length(names(dimnames(extract))[!names(dimnames(extract)) == ""]) < 2) {
+        dim_df <- data.frame(
+          estimate = extract[1, ],
+          label = colnames(extract)
+        ) |>
+          dplyr::rename("{names(dimnames(extract))[1]}" := label)
+      } else {
+        dim_df <- as.data.frame.table(extract, responseName = "estimate")
+      }
     } else if (!is.null(names(extract))) {
       dim_df <- data.frame(
         estimate = extract,
@@ -283,6 +296,7 @@ conout_wham <- function(
     } else {
       # Place for manual assignment of dimensions
       if (i == "selaa") {
+        next # skipping for now because of complexity of dimensions
         # TODO: determine what the element name is that I am calling dim here
         if(is.list(extract)) {
           list_labs <- paste0("dim_", seq_along(extract))
@@ -354,6 +368,11 @@ conout_wham <- function(
       ) |>
       # remove stock because already done a check in the beginning for single stock models
       dplyr::select(-dplyr::any_of("stock"))
+    # remove n_regions.1 if present and matches area
+    if ("n_regions.1" %in% names(df) & all(df$n_regions.1 == df$area)) {
+      df <- df |>
+        dplyr::select(-dplyr::any_of("n_regions.1"))
+    }
     # check if fleet column and index column are present at the same time, if not, rename all index instances to fleet otherwise, give warning
     if ("fleet" %in% names(df) & "index" %in% names(df)) {
       cli::cli_alert_warning("Both 'fleet' and 'index' columns present in '{i}'. Renaming 'index' to 'fleet'.")
@@ -365,46 +384,13 @@ conout_wham <- function(
         dplyr::rename(fleet = index)
     }
     # TODO:uncomment out below once getting to std framework
-    # df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
+    df[setdiff(tolower(names(out_new)), tolower(names(df)))] <- NA
     rep_list[[i]] <- df
   } # close loop
-  rep_new <- do.call(rbind, rep_list)
+  # check for dfs in rep_list that have > or < number of columns than out_new
+  # col_mismatch <- rep_list |> purrr::keep(\(df) ncol(df) != ncol(out_new))
+  # Combine into single df
+  # rep_new <- 
+  do.call(rbind, rep_list)
 } # close function
 
-
-
-# Export all output variable names
-# Break apart input names
-# I think this was a part of extracting all input variable names from the nested input list and output for standardizing names
-# in_var_names <- c()
-# for (i in 1:length(names(inpu))) {
-#   # check if list
-#   if (is.list(input[[i]]) & !is.null(names(input[[i]]))) {
-#     # extract var name and add to vector
-#     sub_var <- names(input[i])
-#     sub_var_df <- input[[i]]
-#     in_var_names <- c(in_var_names, sub_var)
-#     # check throughout list if another nested list
-#     for (j in 1:length(names(sub_var_df))) {
-#       var_next <- names(sub_var_df[j])
-#       var_next_df <- sub_var_df[[j]]
-#       # if is a list and has names within the names, add to the in_var_names
-#       if (is.list(var_next_df) & !is.null(names(var_next_df))) {
-#         # add to vector
-#         in_var_names <- c(in_var_names, var_next, names(var_next_df))
-#       } else {
-#         # add name for var_next to list
-#         in_var_names <- c(in_var_names, var_next)
-#       }
-#     }
-#   } else {
-#     # extract name
-#     sub_var <- names(input[i])
-#     # add to vector
-#     in_var_names <- c(in_var_names, sub_var)
-#   }
-# }
-# var_names <- data.frame(
-#   input_names = in_var_names,
-#   output_names = c(names(output), rep(NA, length(in_var_names) - length(names(output))))
-# )

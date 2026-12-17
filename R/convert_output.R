@@ -295,12 +295,7 @@ convert_output <- function(
       out_new <- conout_bam(file = file, out_new = out_new, fleet_names = fleet_names)
       #### WHAM ----
     } else if (model == "wham") {
-      # This is how Bai read the ASAP output
-      # asap_output conversion written by Bai Li
-      # asap_output <- dget(file.path(casedir, "output", subdir, paste("s", keep_sim_id[om_sim], sep = ""), "asap3.rdat"))
-      # setwd(file.path(casedir, "output", subdir, paste("s", keep_sim_id[om_sim], sep = "")))
-      # asap_std <- readRep("asap3", suffix = ".std")
-      cli::cli_abort("WHAM output not currently compatible.")
+      out_new <- conout_wham(file = file, out_new = out_new) # , fleet_names = fleet_names
       #### AMAK ####
     } else if (model == "amak") {
       cli::cli_abort("AMAK output not currently compatible.")
