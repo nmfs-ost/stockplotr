@@ -1,16 +1,16 @@
 # Development script for WHAM converter
 # Example
 # Haddock
-had.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/Gulf of Maine Haddock"
-had.obj <- "GOMHADwham2024MTA.rds"
-output_file <- file.path(had.dir, had.obj)
+# had.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/Gulf of Maine Haddock"
+# had.obj <- "GOMHADwham2024MTA.rds"
+# output_file <- file.path(had.dir, had.obj)
 
-# More complex example for testing
-proj.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/test_projection.rda"
+# # More complex example for testing
+# proj.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/test_projection.rda"
 
-# read in WHAM model object
-haddock <- readRDS(output_file)
-load(proj.dir) # proj
+# # read in WHAM model object
+# haddock <- readRDS(output_file)
+# load(proj.dir) # proj
 
 deduplicate_nstocks <- function(arr, nstocks_axis, tol = 1e-12) {
   dims <- dim(arr)

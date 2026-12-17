@@ -322,7 +322,7 @@ convert_output <- function(
     # con_file <- glue::glue("~/GitHub/stockplotr/inst/resources/{model}_var_names.csv")
     var_names_sheet <- utils::read.csv(con_file, na.strings = "")
 
-    if (tolower(model) == "bam") {
+    if (tolower(model) %in% c("bam", "wham")) {
       var_names_sheet <- var_names_sheet |>
         dplyr::mutate(label = tolower(label))
     }
