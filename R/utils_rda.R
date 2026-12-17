@@ -428,9 +428,23 @@ export_kqs <- function(..., dir = getwd()) {
 #' @param ... Key quantities whose values should be added to the
 #' exported "captions_alt_text.csv"
 #'
-#' @param dir String directory to write "captions_alt_text.csv" to.
+#' @param dir String. Directory in which to export "captions_alt_text.csv".
 #'
-#' DEFAULT: getwd()
+#' Default: getwd()
+#' 
+#' @param multimodel Logical. TRUE/FALSE; does the figure or table contain
+#' data from multiple models?
+#' 
+#' Default: FALSE
+#' 
+#' @param plot_label String. Label used to identify the figure or table in the
+#' captions_alt_text.csv file.
+#' 
+#' Default: NULL
+#' 
+#' @param multi_caption String. Caption for multimodel figures or tables.
+#' 
+#' @param multi_alttext String. Alt text for multimodel figures.
 #'
 #' @returns Exports a file ("captions_alt_text.csv") containing captions
 #' and alternative text for figures and tables, with key quantities inserted
@@ -460,11 +474,11 @@ insert_kqs <- function(..., dir = getwd(), multimodel = FALSE, plot_label = NULL
     # replace values in alt text column
     caps_alttext <- caps_alttext |>
       dplyr::mutate(
-        caption_multimodel = if_else(caps_alttext$label == plot_label,
+        caption_multimodel = dplyr::if_else(caps_alttext$label == plot_label,
           multi_caption,
           caption_multimodel)) |>
       dplyr::mutate(
-        alt_text_multimodel = if_else(caps_alttext$label == plot_label,
+        alt_text_multimodel = dplyr::if_else(caps_alttext$label == plot_label,
           multi_alttext,
           alt_text_multimodel))
 
