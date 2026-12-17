@@ -38,13 +38,13 @@ likelihood_source <- function(dat) {
 
   # This is specifically for FIMS which stores likelihood data without
   # a specific likelihood module.
-  if("likelihoods" %notin% unique(dat$module_name)){
-      dat <- dat |> dplyr::mutate(
-          module_name = dplyr::case_when(
-              !is.na(likelihood) ~ "likelihood",
-              TRUE ~ module_name
-          )
+  if ("likelihoods" %notin% unique(dat$module_name)) {
+    dat <- dat |> dplyr::mutate(
+      module_name = dplyr::case_when(
+        !is.na(likelihood) ~ "likelihood",
+        TRUE ~ module_name
       )
+    )
   }
 
   dat |>
@@ -58,24 +58,23 @@ likelihood_source <- function(dat) {
 
 # Non-zero likelihood components as plot_likelihoods() plots them, with
 # components that are not attributed to a fleet assigned to fleet "None".
-expected_components <- function(source, by_fleet=FALSE) {
-
-  if(!by_fleet){
-      prepared_data3 <- source |>
-        #   dplyr::distinct(label, fleet, likelihood, model) |>
-        dplyr::group_by(label, model) |>
-        dplyr::summarise(likelihood=sum(likelihood)) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-          fleet = "None"
-        )
-    }else{
-      prepared_data3 <- source |>
-        #   dplyr::distinct(label, fleet, likelihood, model) |>
-        dplyr::group_by(label, fleet, model) |>
-        dplyr::summarise(likelihood=sum(likelihood)) |>
-        dplyr::ungroup()
-    }
+expected_components <- function(source, by_fleet = FALSE) {
+  if (!by_fleet) {
+    prepared_data3 <- source |>
+      #   dplyr::distinct(label, fleet, likelihood, model) |>
+      dplyr::group_by(label, model) |>
+      dplyr::summarise(likelihood = sum(likelihood)) |>
+      dplyr::ungroup() |>
+      dplyr::mutate(
+        fleet = "None"
+      )
+  } else {
+    prepared_data3 <- source |>
+      #   dplyr::distinct(label, fleet, likelihood, model) |>
+      dplyr::group_by(label, fleet, model) |>
+      dplyr::summarise(likelihood = sum(likelihood)) |>
+      dplyr::ungroup()
+  }
 
   prepared_data3 |>
     dplyr::mutate(fleet = dplyr::coalesce(fleet, "None")) |>
@@ -97,8 +96,7 @@ expected_totals <- function(source, by_fleet = FALSE) {
 }
 
 sorted_plot_data <- function(p, by_fleet = FALSE) {
-  
-  if(!by_fleet){
+  if (!by_fleet) {
     p$data <- p$data |>
       dplyr::mutate(fleet = "None")
   }
@@ -110,7 +108,7 @@ sorted_plot_data <- function(p, by_fleet = FALSE) {
 }
 
 test_that("plot_likelihoods plots total likelihood components from the packaged datasets", {
-  dats <-  packaged_likelihood_cases()
+  dats <- packaged_likelihood_cases()
   for (case in dats) {
     p <- suppressMessages(plot_likelihoods(case$dat, interactive = FALSE))
     source <- likelihood_source(case$dat)
@@ -144,7 +142,8 @@ test_that("plot_likelihoods plots total likelihood components from the packaged 
 test_that("plot_likelihoods facets fleet likelihood contributions from the packaged datasets", {
   for (case in packaged_likelihood_cases()) {
     p <- suppressMessages(plot_likelihoods(
-      case$dat, by_fleet = TRUE, interactive = FALSE
+      case$dat,
+      by_fleet = TRUE, interactive = FALSE
     ))
     source <- likelihood_source(case$dat)
     components <- expected_components(source, by_fleet = TRUE)
@@ -169,7 +168,8 @@ test_that("plot_likelihoods facets fleet likelihood contributions from the packa
 test_that("plot_likelihoods summarises packaged dataset fleets into a Total facet", {
   for (case in packaged_likelihood_cases()) {
     p <- suppressMessages(plot_likelihoods(
-      case$dat, by_fleet = TRUE, summarise_fleets = TRUE, interactive = FALSE
+      case$dat,
+      by_fleet = TRUE, summarise_fleets = TRUE, interactive = FALSE
     ))
     source <- likelihood_source(case$dat)
     per_fleet <- dplyr::bind_rows(
@@ -226,7 +226,8 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
   # Model selection is pattern based, so "Simple" selects all three fixture
   # models
   p <- suppressMessages(plot_likelihoods(
-    dat, model = "Simple", interactive = FALSE
+    dat,
+    model = "Simple", interactive = FALSE
   ))
   totals <- expected_totals(source)
   expected <- dplyr::bind_rows(expected_components(source), totals) |>
@@ -244,17 +245,18 @@ test_that("plot_likelihoods compares likelihood components across multiple SS3 m
   expect_setequal(built$plot$scales$get_scales("fill")$get_limits(), models)
 
   p_fleet <- suppressMessages(plot_likelihoods(
-    dat, model = "Simple", by_fleet = TRUE, interactive = FALSE
+    dat,
+    model = "Simple", by_fleet = TRUE, interactive = FALSE
   ))
   fleet_totals <- expected_totals(source, by_fleet = TRUE)
   expected_fleet <- dplyr::bind_rows(
-    expected_components(source, by_fleet=TRUE),
+    expected_components(source, by_fleet = TRUE),
     fleet_totals
   ) |>
     dplyr::arrange(model, fleet, label, likelihood)
 
   expect_s3_class(p_fleet, "ggplot")
-  expect_equal(sorted_plot_data(p_fleet, by_fleet=TRUE), expected_fleet)
+  expect_equal(sorted_plot_data(p_fleet, by_fleet = TRUE), expected_fleet)
   expect_equal(sum(p_fleet$data$label == "total"), nrow(fleet_totals))
 
   built_fleet <- ggplot2::ggplot_build(p_fleet)

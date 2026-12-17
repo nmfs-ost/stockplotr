@@ -33,11 +33,9 @@ test_that("retrospective_recruitment generates plots without errors", {
   expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2))
   expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2, relative = TRUE))
   expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-10, relative = FALSE, interactive = FALSE))
-
 })
 
 test_that("squid plot labels each cohort at the appropriate endpoint", {
-  
   prepared <- create_retro_data()
   testthat::local_mocked_bindings(
     check_data = function(...) NULL,

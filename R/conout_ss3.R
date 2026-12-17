@@ -995,7 +995,7 @@ conout_ss3 <- function(
             # ID dimensions and assign
             df1 <- as.data.frame.table(extract, responseName = "value", stringsAsFactors = FALSE)
             colnames(df1)[1:3] <- c("len_bins", "age", "slice_label")
-            
+
             # Dynamically extract all "Key: Value" pairs and pivot
             df2 <- df1 |>
               # Match every 'Word: Number' pair (supporting decimals and negative numbers)
@@ -1021,7 +1021,7 @@ conout_ss3 <- function(
             # I believe this is the only ones
             rename_map <- c(
               season = "seas",
-              subseason = "sub_seas" ,
+              subseason = "sub_seas",
               estimate = "value"
               # gp = "growth_pattern"
             )
@@ -1029,7 +1029,8 @@ conout_ss3 <- function(
               dplyr::rename(dplyr::any_of(rename_map)) |>
               dplyr::mutate(
                 module_name = parm_sel,
-                label = "age_to_length_conversion")
+                label = "age_to_length_conversion"
+              )
             df3[setdiff(tolower(names(out_new)), tolower(names(df3)))] <- NA
             # Add to out list
             out_list[[parm_sel]] <- df3
@@ -1061,24 +1062,24 @@ conout_ss3 <- function(
             # df2[setdiff(tolower(names(out_new)), tolower(names(df2)))] <- NA
 
             # out_list[[parm_sel]] <- df2
-          } else if(parm_sel == "likelihoods_by_fleet"){
+          } else if (parm_sel == "likelihoods_by_fleet") {
             df1 <- extract
             df2 <- df1 |>
               dplyr::filter(!grepl("use|skip|lambda", Label)) |>
-              dplyr::rename(label=Label) |>
+              dplyr::rename(label = Label) |>
               dplyr::select(-ALL) |>
               tidyr::pivot_longer(
                 cols = -label,
                 names_to = "fleet",
                 values_to = "likelihood"
               ) |>
-              tidyr::separate(col=label, into=c("label", "type"), sep="_(?=lambda|like|N)", remove=FALSE, extra="merge") |>
-              dplyr::mutate(module_name="likelihoods")
+              tidyr::separate(col = label, into = c("label", "type"), sep = "_(?=lambda|like|N)", remove = FALSE, extra = "merge") |>
+              dplyr::mutate(module_name = "likelihoods")
 
-              df2[setdiff(tolower(names(out_new)), tolower(names(df2)))] <- NA
-              
-              out_list[[parm_sel]] <- df2
-          } #else
+            df2[setdiff(tolower(names(out_new)), tolower(names(df2)))] <- NA
+
+            out_list[[parm_sel]] <- df2
+          } # else
           else if (parm_sel == "DEFINITIONS") {
             # Extract start year and end year for iding era
             start_year <- as.numeric(extract[which(apply(extract, 1, function(row) any(row == "Start_year:"))), 2])

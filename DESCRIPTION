@@ -55,6 +55,8 @@ Imports:
 Suggests:
     FIMS,
     flextable,
+    ggdist,
+    ggrepel,
     ggridges,
     here,
     kableExtra,
@@ -62,15 +64,13 @@ Suggests:
     quarto,
     r4ss,
     rmarkdown,
-    ggrepel,
-    ggdist,
     testthat (>= 3.0.0)
 VignetteBuilder: 
     knitr
 Remotes:
     NOAA-FIMS/FIMS,
     r4ss/r4ss
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: save_all_plots*, convert_output*

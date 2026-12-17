@@ -6,12 +6,12 @@
 #'
 #' @param dat Data frame. Pre-filtered data from \link[stockplotr]{filter_data} following a
 #' long format data.
-#' @param value_column String. The name of the column containing the values 
+#' @param value_column String. The name of the column containing the values
 #' to be processed. For most data, this will be "estimate", but is "likelihood"
 #' for likelihood data,
-#' 
+#'
 #' Default: "estimate"
-#' 
+#'
 #' @param group String. Indexing variable of the data.
 #' To remove any groups and summarize data across all factors, set
 #' group = "none". Setting group = NULL will keep any grouping

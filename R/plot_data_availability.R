@@ -43,7 +43,7 @@
 #' All modules are plotted, so `interactive` is not used; it is accepted for
 #' consistency with the other plotting functions (e.g., in
 #' [save_all_plots()]).
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
