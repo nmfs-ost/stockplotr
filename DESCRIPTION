@@ -42,6 +42,7 @@ Imports:
     ggplot2 (>= 4.0.0),
     glue,
     gt,
+    legendry (>= 0.3.0),
     lifecycle,
     purrr,
     rlang,
