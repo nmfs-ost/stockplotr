@@ -9,6 +9,7 @@ create_rda(
   topic_label,
   fig_or_table,
   dat,
+  multimodel = FALSE,
   dir = getwd(),
   ref_line = "msy",
   scale_amount = 1,
@@ -26,6 +27,11 @@ Options: "figure" or "table"}
 
 \item{dat}{Data frame. Data which will fill in captions and
 alternative text for the object}
+
+\item{multimodel}{Logical. TRUE/FALSE; indicate whether the \code{object} contains
+multiple models.
+
+Default: FALSE}
 
 \item{dir}{Path. Directory to where the rda will be saved
 
@@ -65,5 +71,5 @@ create_rda(
 }
 }
 \seealso{
-\code{\link[=export_rda]{export_rda()}}, \code{\link[=extract_caps_alttext]{extract_caps_alttext()}}
+\code{\link[=export_rda]{export_rda()}}
 }

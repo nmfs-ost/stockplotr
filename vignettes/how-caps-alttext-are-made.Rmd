@@ -58,7 +58,7 @@ Finally, the function exports the updated dataframe as a new .csv, or overwrites
 
 The function `create_rda()` creates an R data ("rda") file containing a package with 1) the figure or table, 2) caption, 3) alternative text (if a figure) OR a LaTeX version of a table (if a table). To make this package of files, the following steps occur:
 
-1. The `extract_caps_alttext()` function selects the appropriate captions and alternative text from captions_alt_text.csv when a figure or table. 
+1. The function selects the appropriate captions and alternative text from captions_alt_text.csv when a figure or table. 
 
 2. The `export_rda()` function exports the rda package.
 
