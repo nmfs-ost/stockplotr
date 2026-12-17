@@ -40,7 +40,8 @@ test_that("stock recruitment uses the selected models for both series", {
     dplyr::mutate(stockplotr::example_data, model = "model2")
   )
   plot <- plot_stock_recruitment(
-    dat, model = "model2", interactive = FALSE,
+    dat,
+    model = "model2", interactive = FALSE,
     spawning_biomass_label = "mt", recruitment_label = "mt"
   )
   expect_equal(unique(plot$layers[[1]]$data$model), "model2")

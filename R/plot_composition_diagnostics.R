@@ -37,7 +37,7 @@
 #'
 #' Effective sample sizes from this formula are not appropriate for
 #' compositions fit with a Dirichlet-multinomial likelihood.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -193,7 +193,7 @@ plot_composition_samples <- function(
 #' exactly normally distributed, especially for bins with small expected
 #' proportions or small sample sizes, so treat departures in the tails with
 #' some caution.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -268,7 +268,7 @@ plot_composition_residual_distribution <- function(
 #' When all residuals have the same sign, the p-value is the probability of
 #' that happening by chance, \eqn{2 \times 0.5^n}.
 #' Residuals are summarized separately for each fleet and sex.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -380,7 +380,7 @@ plot_composition_residual_pattern <- function(
 #' sample sizes varies between sexes. Length bins with no observations or no
 #' sample size are omitted. Plot one fleet at a time with `fleet`, and subset
 #' years by filtering `dat`.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.

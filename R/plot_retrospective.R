@@ -39,7 +39,7 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -55,59 +55,59 @@
 #'
 #' @examples
 #' \dontrun{
-#'  ssb_est <- ss3_simple |>
-#'    dplyr::filter(
-#'      grepl("spawning_biomass|recruitment_deviations|spr", label),
-#'      !is.na(year),
-#'      abs(estimate) > 1e-7
-#'    )
-#' 
-#'  peel_and_randomize <- function(data, peel){
-#'      data |> 
-#'          dplyr::group_by(module_name, label) |>
-#'          dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
-#'          dplyr::mutate(
-#'              estimate = dplyr::case_when(
-#'                  year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
-#'                  TRUE ~ estimate
-#'              ),
-#'              model=paste0("retro-", peel)
-#'          )
-#'  }
+#' ssb_est <- ss3_simple |>
+#'   dplyr::filter(
+#'     grepl("spawning_biomass|recruitment_deviations|spr", label),
+#'     !is.na(year),
+#'     abs(estimate) > 1e-7
+#'   )
 #'
-#'  data <- list(
-#'      retro_0 = ssb_est |> peel_and_randomize(0),
-#'      retro_1 = ssb_est |> peel_and_randomize(1),
-#'      retro_2 = ssb_est |> peel_and_randomize(2),
-#'      retro_3 = ssb_est |> peel_and_randomize(3),
-#'      retro_4 = ssb_est |> peel_and_randomize(4)
-#'  )
+#' peel_and_randomize <- function(data, peel) {
+#'   data |>
+#'     dplyr::group_by(module_name, label) |>
+#'     dplyr::filter(year <= max(year, na.rm = TRUE) - peel) |>
+#'     dplyr::mutate(
+#'       estimate = dplyr::case_when(
+#'         year >= max(year, na.rm = TRUE) - 3 ~ estimate * rnorm(1),
+#'         TRUE ~ estimate
+#'       ),
+#'       model = paste0("retro-", peel)
+#'     )
+#' }
 #'
-#'  retro_dat <- Reduce(dplyr::bind_rows, data)
-#' 
-#'  plot_retrospective(
-#'    dat = retro_dat,
-#'    end_years = 0:-4,
-#'    quantity = "spawning_biomass",
-#'    show_end_year_points = TRUE
-#'  )
-#'  plot_retrospective(
-#'    dat = retro_dat,
-#'    end_years = 0:-4,
-#'    quantity = "spr",
-#'    show_end_year_points = TRUE,
-#'    interactive = FALSE,
-#'    module = "derived_quants"
-#'  )
-#'  plot_retrospective(
-#'    dat = retro_dat,
-#'    end_years = 0:-4,
-#'    quantity = "spr",
-#'    show_end_year_points = TRUE,
-#'    mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
-#'    interactive = FALSE,
-#'    module = "derived_quants"
-#'  )
+#' data <- list(
+#'   retro_0 = ssb_est |> peel_and_randomize(0),
+#'   retro_1 = ssb_est |> peel_and_randomize(1),
+#'   retro_2 = ssb_est |> peel_and_randomize(2),
+#'   retro_3 = ssb_est |> peel_and_randomize(3),
+#'   retro_4 = ssb_est |> peel_and_randomize(4)
+#' )
+#'
+#' retro_dat <- Reduce(dplyr::bind_rows, data)
+#'
+#' plot_retrospective(
+#'   dat = retro_dat,
+#'   end_years = 0:-4,
+#'   quantity = "spawning_biomass",
+#'   show_end_year_points = TRUE
+#' )
+#' plot_retrospective(
+#'   dat = retro_dat,
+#'   end_years = 0:-4,
+#'   quantity = "spr",
+#'   show_end_year_points = TRUE,
+#'   interactive = FALSE,
+#'   module = "derived_quants"
+#' )
+#' plot_retrospective(
+#'   dat = retro_dat,
+#'   end_years = 0:-4,
+#'   quantity = "spr",
+#'   show_end_year_points = TRUE,
+#'   mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
+#'   interactive = FALSE,
+#'   module = "derived_quants"
+#' )
 #' }
 plot_retrospective <- function(
   dat,
@@ -274,17 +274,17 @@ plot_retrospective <- function(
 #' each model.
 #'
 #' Default: 0
-#' 
+#'
 #' @param cohort_years Integer. Vector of cohort years (year in which recruitment
 #' occurred), to plot. May include forecast years. May be of different length than
 #' `end_years`.
-#' 
+#'
 #' Default: NULL (most recent `length(end_years)` cohorts)
 #'
-#' @param relative Logical. TRUE/FALSE; Whether to plot traditional squid plot, 
-#' or to plot recruitment deviations relative to the value for which the most 
+#' @param relative Logical. TRUE/FALSE; Whether to plot traditional squid plot,
+#' or to plot recruitment deviations relative to the value for which the most
 #' data is available. This creates a "funnel" plot.
-#' 
+#'
 #' Default: FALSE
 #'
 #' @param group String. Single column that groups the data.
@@ -310,60 +310,59 @@ plot_retrospective <- function(
 #' @examples
 #' \dontrun{
 #'
-#'  ssb_est <- ss3_simple |>
-#'    dplyr::filter(
-#'      grepl("spawning_biomass|recruitment_deviations|spr", label),
-#'      !is.na(year),
-#'      abs(estimate) > 1e-7
-#'    )
-#' 
-#'  peel_and_randomize <- function(data, peel){
-#'      data |> 
-#'          dplyr::group_by(module_name, label) |>
-#'          dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
-#'          dplyr::mutate(
-#'              estimate = dplyr::case_when(
-#'                  year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
-#'                  TRUE ~ estimate
-#'              ),
-#'              model=paste0("retro-", peel)
-#'          )
-#'  }
+#' ssb_est <- ss3_simple |>
+#'   dplyr::filter(
+#'     grepl("spawning_biomass|recruitment_deviations|spr", label),
+#'     !is.na(year),
+#'     abs(estimate) > 1e-7
+#'   )
 #'
-#'  data <- list(
-#'      retro_0 = ssb_est |> peel_and_randomize(0),
-#'      retro_1 = ssb_est |> peel_and_randomize(1),
-#'      retro_2 = ssb_est |> peel_and_randomize(2),
-#'      retro_3 = ssb_est |> peel_and_randomize(3),
-#'      retro_4 = ssb_est |> peel_and_randomize(4)
-#'  )
+#' peel_and_randomize <- function(data, peel) {
+#'   data |>
+#'     dplyr::group_by(module_name, label) |>
+#'     dplyr::filter(year <= max(year, na.rm = TRUE) - peel) |>
+#'     dplyr::mutate(
+#'       estimate = dplyr::case_when(
+#'         year >= max(year, na.rm = TRUE) - 3 ~ estimate * rnorm(1),
+#'         TRUE ~ estimate
+#'       ),
+#'       model = paste0("retro-", peel)
+#'     )
+#' }
 #'
-#'  retro_dat <- Reduce(dplyr::bind_rows, data)
+#' data <- list(
+#'   retro_0 = ssb_est |> peel_and_randomize(0),
+#'   retro_1 = ssb_est |> peel_and_randomize(1),
+#'   retro_2 = ssb_est |> peel_and_randomize(2),
+#'   retro_3 = ssb_est |> peel_and_randomize(3),
+#'   retro_4 = ssb_est |> peel_and_randomize(4)
+#' )
 #'
-#'  plot_retrospective_recruitment(
-#'    dat = retro_dat,
-#'    end_years = 0:-4, # four years of retrospective peels
-#'    cohort_years = 2015:2020, # plot these 4 cohorts
-#'    relative = FALSE,
-#'    interactive = FALSE,
-#'    module = "recruit"
-#'  )
+#' retro_dat <- Reduce(dplyr::bind_rows, data)
+#'
+#' plot_retrospective_recruitment(
+#'   dat = retro_dat,
+#'   end_years = 0:-4, # four years of retrospective peels
+#'   cohort_years = 2015:2020, # plot these 4 cohorts
+#'   relative = FALSE,
+#'   interactive = FALSE,
+#'   module = "recruit"
+#' )
 #' }
 plot_retrospective_recruitment <- function(
   dat,
   end_years = NULL,
   cohort_years = NULL,
   relative = FALSE,
-  era=NULL,
-  module=NULL,
-  model=NULL,
+  era = NULL,
+  module = NULL,
+  model = NULL,
   group = "model",
-  interactive=TRUE,
+  interactive = TRUE,
   make_rda = FALSE,
   figures_dir = getwd(),
   ...
 ) {
-
   check_data(dat)
 
   n_models <- length(unique(dat$model))
@@ -371,10 +370,10 @@ plot_retrospective_recruitment <- function(
   if (is.null(end_years)) end_years <- rep(0, n_models)
   if (length(end_years) != n_models && n_models > 1) {
     cli::cli_alert_info("Different number of end_years ({length(end_years)}) and available models ({n_models}).")
-    if(length(end_years) < n_models) {
+    if (length(end_years) < n_models) {
       cli::cli_alert_info("Padding `end_years` with zeros to match number of models.")
       end_years <- c(end_years, rep(0, n_models - length(end_years)))
-    }else{
+    } else {
       cli::cli_alert_info("Truncating `end_years` to match number of models.")
       end_years <- end_years[1:n_models]
     }
@@ -397,7 +396,7 @@ plot_retrospective_recruitment <- function(
 
   prepared_data <- filter_data(
     dat,
-    label_name="recruitment_deviations",
+    label_name = "recruitment_deviations",
     module = module,
     model = names(end_years),
     interactive = interactive,
@@ -406,8 +405,8 @@ plot_retrospective_recruitment <- function(
     allow_multiple_models = TRUE
   )
 
-  if(is.null(cohort_years)){
-    cohort_years <- (max(prepared_data$year)-n_models):max(prepared_data$year)
+  if (is.null(cohort_years)) {
+    cohort_years <- (max(prepared_data$year) - n_models):max(prepared_data$year)
   }
 
   squid_dat <- prepared_data |>
@@ -416,7 +415,7 @@ plot_retrospective_recruitment <- function(
     # dplyr::select(estimate, year, model, era) |>
     dplyr::mutate(max_year = max(year)) |>
     split(~year) |>
-    purrr::imap(function(df, index){
+    purrr::imap(function(df, index) {
       df |>
         dplyr::mutate(cohort_age = max_year - year - dplyr::row_number() + 1) |>
         dplyr::filter(cohort_age >= 0)
@@ -424,13 +423,13 @@ plot_retrospective_recruitment <- function(
     purrr::list_rbind()
 
   # Convert from squid to funnel plot
-  if(relative){
+  if (relative) {
     squid_dat <- squid_dat |>
       dplyr::group_by(year) |>
       dplyr::mutate(
-        estimate = estimate-estimate[cohort_age==max(cohort_age)],
-        estimate_lower = estimate_lower-estimate_lower[cohort_age==max(cohort_age)],
-        estimate_upper = estimate_upper-estimate_upper[cohort_age==max(cohort_age)]
+        estimate = estimate - estimate[cohort_age == max(cohort_age)],
+        estimate_lower = estimate_lower - estimate_lower[cohort_age == max(cohort_age)],
+        estimate_upper = estimate_upper - estimate_upper[cohort_age == max(cohort_age)]
       )
   }
 
@@ -440,73 +439,72 @@ plot_retrospective_recruitment <- function(
     dplyr::mutate(
       # if relative=TRUE, place labels at the youngest cohort age; otherwise, place them at the oldest cohort age.
       cohort_label = ifelse(
-        cohort_age == (if (relative) min(cohort_age) else max(cohort_age)) & !duplicated(cohort_age), 
-        as.character(year), 
+        cohort_age == (if (relative) min(cohort_age) else max(cohort_age)) & !duplicated(cohort_age),
+        as.character(year),
         ""
       )
     ) |>
     dplyr::ungroup() |>
     dplyr::mutate(
-      cohort_year=factor(year),
-      cohort_age=factor(cohort_age, levels=0:max(squid_dat$cohort_age))
+      cohort_year = factor(year),
+      cohort_age = factor(cohort_age, levels = 0:max(squid_dat$cohort_age))
     )
 
-  plt <- ggplot2::ggplot(squid_dat)+
+  plt <- ggplot2::ggplot(squid_dat) +
     ggdist::geom_lineribbon(
       ggplot2::aes(
-        x=cohort_age, 
-        y=estimate, ymin=estimate_lower, ymax=estimate_upper, 
-        color=cohort_year, group=cohort_year, fill=cohort_year
-      ), 
-      linewidth=0.75, alpha=0.3
-    )+
+        x = cohort_age,
+        y = estimate, ymin = estimate_lower, ymax = estimate_upper,
+        color = cohort_year, group = cohort_year, fill = cohort_year
+      ),
+      linewidth = 0.75, alpha = 0.3
+    ) +
     ggplot2::geom_point(
-      ggplot2::aes(x=cohort_age, y=estimate, color=cohort_year), 
-      size=2
-    )+ 
-    ggplot2::geom_hline(yintercept=0.0, linetype="solid", color="gray")+
+      ggplot2::aes(x = cohort_age, y = estimate, color = cohort_year),
+      size = 2
+    ) +
+    ggplot2::geom_hline(yintercept = 0.0, linetype = "solid", color = "gray") +
     ggrepel::geom_text_repel(
-      ggplot2::aes(x=cohort_age, y=estimate, label=cohort_label, color=cohort_year),
-      nudge_x=ifelse(squid_dat$cohort_label == "", 0, if (relative) -0.25 else 0.25),
-      direction="y", hjust=if (relative) 1 else 0, point.padding=0.25, box.padding=0.3,
-      max.overlaps=Inf, show.legend=FALSE, seed=1
-    )+
-    ggplot2::scale_x_discrete(expand=ggplot2::expansion(add=if (relative) c(1.5, 0.6) else c(0.6, 1.5)))+
+      ggplot2::aes(x = cohort_age, y = estimate, label = cohort_label, color = cohort_year),
+      nudge_x = ifelse(squid_dat$cohort_label == "", 0, if (relative) -0.25 else 0.25),
+      direction = "y", hjust = if (relative) 1 else 0, point.padding = 0.25, box.padding = 0.3,
+      max.overlaps = Inf, show.legend = FALSE, seed = 1
+    ) +
+    ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = if (relative) c(1.5, 0.6) else c(0.6, 1.5))) +
     ggplot2::scale_y_continuous(
-      limits=c(
-        min(-1,min(squid_dat$estimate*1.5)), 
-        max(1, max(squid_dat$estimate*1.5))
+      limits = c(
+        min(-1, min(squid_dat$estimate * 1.5)),
+        max(1, max(squid_dat$estimate * 1.5))
       )
-    )+
+    ) +
     ggplot2::guides(
-      color=ggplot2::guide_legend("Cohort Year"),
-      fill=ggplot2::guide_legend("Cohort Year")
-    )+
-    ggplot2::labs(x="Cohort Age", y="Recruitment Deviation")+
+      color = ggplot2::guide_legend("Cohort Year"),
+      fill = ggplot2::guide_legend("Cohort Year")
+    ) +
+    ggplot2::labs(x = "Cohort Age", y = "Recruitment Deviation") +
     theme_noaa()
 
-    if (make_rda) {
-      create_rda(
-        object = plt,
-        topic_label = glue::glue("squid_retrospective_{quantity}"),
-        fig_or_table = "figure",
-        dat = NULL,
-        dir = figures_dir,
-        ref_line = ifelse(!is.null(names(ref_line)), names(ref_line), ref_line),
-        scale_amount = scale_amount
-      )
+  if (make_rda) {
+    create_rda(
+      object = plt,
+      topic_label = glue::glue("squid_retrospective_{quantity}"),
+      fig_or_table = "figure",
+      dat = NULL,
+      dir = figures_dir,
+      ref_line = ifelse(!is.null(names(ref_line)), names(ref_line), ref_line),
+      scale_amount = scale_amount
+    )
 
-      cli::cli_alert_danger("No captions, alt text, or key quantities were stored at this time.")
-    }
+    cli::cli_alert_danger("No captions, alt text, or key quantities were stored at this time.")
+  }
 
-    if (exists("selected_module")) {
-      rm(selected_module, envir = .GlobalEnv)
-    }
+  if (exists("selected_module")) {
+    rm(selected_module, envir = .GlobalEnv)
+  }
 
-    if (exists("selected_model")) {
-      rm(selected_model, envir = .GlobalEnv)
-    }
+  if (exists("selected_model")) {
+    rm(selected_model, envir = .GlobalEnv)
+  }
 
-    plt
-
+  plt
 }

@@ -38,7 +38,7 @@
 #' If more than one fleet is plotted without aggregating, panels are
 #' created for every fleet and year combination; use `fleet` to focus on one
 #' fleet at a time.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -192,7 +192,7 @@ plot_composition_distribution <- function(
 #' residuals (observed < expected), with bubble area proportional to the
 #' absolute value of the residual. The maximum absolute residual for each
 #' panel is included in the panel label.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -366,7 +366,7 @@ plot_composition_residuals <- function(dat, ...) {
 #' first, so bins with no fish observed are omitted. When `aggregate = TRUE`, female and male
 #' compositions are summed across years (weighted by sample size when
 #' available) before calculating ratios.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -537,7 +537,7 @@ plot_composition_sexratio <- function(
 #'
 #' Without expected values, only the observed means are plotted. Without
 #' sample sizes, no intervals or weights are shown.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
