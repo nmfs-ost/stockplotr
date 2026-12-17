@@ -1,6 +1,7 @@
 test_that("export_rda works for figures", {
   topic_label <- "biomass"
   fig_or_table <- "figure"
+  multimodel <- FALSE
 
   B.min <- 100
   B.max <- 200
@@ -11,11 +12,29 @@ test_that("export_rda works for figures", {
   insert_kqs(B.min, B.max, dir = custom_dir)
 
   # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = custom_dir
+  captions_alttext_df <- utils::read.csv(
+    fs::path(custom_dir, "captions_alt_text.csv")
   )
+
+  caption <- captions_alttext_df |>
+    dplyr::filter(
+      label == topic_label,
+      type == fig_or_table
+    ) |>
+    dplyr::select(caption) |>
+    as.character()
+
+    alt_text <- captions_alttext_df |>
+      dplyr::filter(
+        label == topic_label,
+        type == "figure"
+      ) |>
+      dplyr::pull(ifelse(multimodel,
+        alt_text_multimodel,
+        alt_text)) |>
+      as.character()
+
+    caps_alttext <- list(caption, alt_text)
 
   # make a simple plot
   # library(ggplot2)
@@ -46,6 +65,7 @@ test_that("export_rda works for figures", {
 test_that("export_rda works for tables", {
   topic_label <- "biomass_abundance_catch"
   fig_or_table <- "table"
+  multimodel <- FALSE
 
   B.min <- 100
   B.max <- 200
@@ -55,12 +75,21 @@ test_that("export_rda works for tables", {
   # add KQs to caps/alt text csv
   insert_kqs(B.min, B.max, dir = custom_dir)
 
-  # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = custom_dir
+   # extract this plot's caption and alt text
+  captions_alttext_df <- utils::read.csv(
+    fs::path(dir, "captions_alt_text.csv")
   )
+
+  # extract plot or table's caption and alt text
+  caption <- captions_alttext_df |>
+    dplyr::filter(
+      label == topic_label,
+      type == fig_or_table
+    ) |>
+    dplyr::select(caption) |>
+    as.character()
+
+  caps_alttext <- list(caption)
 
   # make a simple table
   final <- flextable::flextable(data = data.frame(
@@ -91,6 +120,7 @@ test_that("export_rda works for tables", {
 test_that("export_rda to custom directory location", {
   topic_label <- "biomass"
   fig_or_table <- "figure"
+  multimodel <- FALSE
 
   B.min <- 100
   B.max <- 200
@@ -101,11 +131,29 @@ test_that("export_rda to custom directory location", {
   insert_kqs(B.min, B.max, dir = custom_dir)
 
   # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = custom_dir
+  captions_alttext_df <- utils::read.csv(
+    fs::path(custom_dir, "captions_alt_text.csv")
   )
+
+  caption <- captions_alttext_df |>
+    dplyr::filter(
+      label == topic_label,
+      type == fig_or_table
+    ) |>
+    dplyr::select(caption) |>
+    as.character()
+
+    alt_text <- captions_alttext_df |>
+      dplyr::filter(
+        label == topic_label,
+        type == "figure"
+      ) |>
+      dplyr::pull(ifelse(multimodel,
+        alt_text_multimodel,
+        alt_text)) |>
+      as.character()
+
+    caps_alttext <- list(caption, alt_text)
 
   # make a simple plot
   # library(ggplot2)

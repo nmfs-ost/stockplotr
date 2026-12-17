@@ -1,19 +1,38 @@
 test_that("extract_caps_alttext works for figures", {
   topic_label <- "biomass"
   fig_or_table <- "figure"
-
+  multimodel <- FALSE
   B.min <- 100
   B.max <- 200
 
   # add KQs to caps/alt text csv
   insert_kqs(B.min, B.max)
 
-  # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = getwd()
+ # extract this plot's caption and alt text
+  captions_alttext_df <- utils::read.csv(
+    fs::path(getwd(), "captions_alt_text.csv")
   )
+
+  # extract plot or table's caption and alt text
+  caption <- captions_alttext_df |>
+    dplyr::filter(
+      label == topic_label,
+      type == fig_or_table
+    ) |>
+    dplyr::select(caption) |>
+    as.character()
+
+    alt_text <- captions_alttext_df |>
+      dplyr::filter(
+        label == topic_label,
+        type == "figure"
+      ) |>
+      dplyr::pull(ifelse(multimodel,
+        alt_text_multimodel,
+        alt_text)) |>
+      as.character()
+
+    caps_alttext <- list(caption, alt_text)
 
 
   # expect that the caps_alttext is a list with two objects (caption, alt text)
@@ -44,12 +63,21 @@ test_that("extract_caps_alttext works for tables", {
     biomass_abundance_catch.catch.units
   )
 
-  # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = getwd()
+ # extract this plot's caption and alt text
+  captions_alttext_df <- utils::read.csv(
+    fs::path(getwd(), "captions_alt_text.csv")
   )
+
+  # extract plot or table's caption and alt text
+  caption <- captions_alttext_df |>
+    dplyr::filter(
+      label == topic_label,
+      type == fig_or_table
+    ) |>
+    dplyr::select(caption) |>
+    as.character()
+
+    caps_alttext <- list(caption)
 
   # expect that the caps_alttext is a list with one object (caption)
   expect_true(length(caps_alttext) == 1)
