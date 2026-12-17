@@ -77,7 +77,7 @@ test_that("export_rda works for tables", {
 
    # extract this plot's caption and alt text
   captions_alttext_df <- utils::read.csv(
-    fs::path(dir, "captions_alt_text.csv")
+    fs::path(custom_dir, "captions_alt_text.csv")
   )
 
   # extract plot or table's caption and alt text

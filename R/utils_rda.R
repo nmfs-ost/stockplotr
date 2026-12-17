@@ -443,7 +443,7 @@ export_kqs <- function(..., dir = getwd()) {
 #'   F.max
 #' )
 #' }
-insert_kqs <- function(..., dir = getwd(), multimodel = FALSE, plot_label = NULL) {
+insert_kqs <- function(..., dir = getwd(), multimodel = FALSE, plot_label = NULL, multi_caption = NULL, multi_alttext = NULL) {
   if (file.exists(fs::path(dir, "captions_alt_text.csv"))) {
     cli::cli_alert_info("Captions/alternative text file (captions_alt_text.csv) exists. Newly calculated key quantities will be added to it.", wrap = TRUE)
     caps_alttext <- utils::read.csv(fs::path(dir, "captions_alt_text.csv"))
@@ -460,8 +460,12 @@ insert_kqs <- function(..., dir = getwd(), multimodel = FALSE, plot_label = NULL
     # replace values in alt text column
     caps_alttext <- caps_alttext |>
       dplyr::mutate(
+        caption_multimodel = if_else(caps_alttext$label == plot_label,
+          multi_caption,
+          caption_multimodel)) |>
+      dplyr::mutate(
         alt_text_multimodel = if_else(caps_alttext$label == plot_label,
-          ...,
+          multi_alttext,
           alt_text_multimodel))
 
     # export df with updated captions and alt text to csv
@@ -619,7 +623,9 @@ create_rda <- function(
       label == topic_label,
       type == fig_or_table
     ) |>
-    dplyr::select(caption) |>
+    dplyr::pull(ifelse(multimodel,
+        caption_multimodel,
+        caption)) |>
     as.character()
 
   if (fig_or_table == "figure") {

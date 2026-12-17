@@ -190,10 +190,14 @@ plot_recruitment <- function(
         paste(glue::glue_data(model_limits, "Model {model} recruitment spans from {recruitment.min} to {recruitment.max} {recruitment.units}."), collapse = " ")
       )
 
+      caption1 <- cli::format_inline("Estimated recruitment by the {model_count} assessment model{?s} each year in {recruitment.units}.")
+
       # alter insert_kqs() so it can insert the new alt text directly into a new column
-      insert_kqs(alt_text1,
+      insert_kqs(
         multimodel = TRUE,
-        plot_label = "recruitment")
+        plot_label = "recruitment",
+        multi_caption = caption1,
+        multi_alttext = alt_text1)
 
         # TODO: decide whether to add multiple models' key quantities into the csv (via export_kqs()). A con of doing so would be potential confusion or incompatibility with extract_sis_data(), which assumes the final model's data is in that csv. And adding multiple models' data will also require better metadata labelling of each model to ensure clear identification.
       
