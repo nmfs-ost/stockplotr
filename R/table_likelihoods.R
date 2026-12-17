@@ -145,18 +145,23 @@ table_likelihoods <- function(
     table_data <- likelihood_data |>
       dplyr::select(label, fleet, likelihood)
   }
+
+  table_data <- if(by_fleet) {
+    # this arrangement is a hack to show total likelihoods at top of table always
+    table_data |> dplyr::arrange(desc(is.na(fleet)), fleet)
+  } else {
+    table_data |> dplyr::select(-fleet)
+  }
   
   final <- table_data |>
-    # this arrangement is a hack to show total likelihoods at top of table always
-    dplyr::arrange(desc(is.na(fleet)), fleet) |>
     gt::gt(
-      rowname_col = c("fleet", "label"),
+      rowname_col = if(by_fleet) c("fleet", "label") else "label",
       # groupname_col = "fleet",
       rownames_to_stub = FALSE,
       row_group_as_column = TRUE,
       omit_na_group = TRUE
     ) |>
-    gt::tab_stubhead(label = c("Fleet", "Component")) |>
+    gt::tab_stubhead(label = if(by_fleet) c("Fleet", "Component") else "Component") |>
     gt::tab_stub_indent(rows = gt::everything()) |>
     # gt::tab_spanner(label="Model", columns = gt::everything()) |>
     gt::fmt_number() |>
