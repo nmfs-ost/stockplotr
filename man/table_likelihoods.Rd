@@ -2,7 +2,7 @@
 % Please edit documentation in R/table_likelihoods.R
 \name{table_likelihoods}
 \alias{table_likelihoods}
-\title{Plot likelihood components as a horizontal bar chart}
+\title{Create table of likelihood components}
 \usage{
 table_likelihoods(
   dat,
@@ -78,7 +78,8 @@ A table showing the value of likelihood components, optionally
 across fleets.
 }
 \description{
-Plot likelihood components as a horizontal bar chart.
+Generates a table summarizing likelihood components, optionally by fleet,
+across multiple models.
 }
 \details{
 The \code{example_data} dataset is not currently compatible.
@@ -93,11 +94,11 @@ table_likelihoods(
 )
 table_likelihoods(
   ss3_simple,
-  by_fleet = TRUE
+  group = "fleet"
 )
 table_likelihoods(
   ss3_simple,
-  by_fleet = TRUE,
+  group = "fleet",
   summarise_fleets = TRUE,
 )
 }

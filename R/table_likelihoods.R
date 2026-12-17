@@ -1,6 +1,7 @@
-#' Plot likelihood components as a horizontal bar chart
+#' Create table of likelihood components
 #' 
-#' Plot likelihood components as a horizontal bar chart.
+#' Generates a table summarizing likelihood components, optionally by fleet,
+#' across multiple models.
 #' 
 #' @details The `example_data` dataset is not currently compatible.
 #'
@@ -40,11 +41,11 @@
 #' )
 #' table_likelihoods(
 #'   ss3_simple,
-#'   by_fleet = TRUE
+#'   group = "fleet"
 #' )
 #' table_likelihoods(
 #'   ss3_simple,
-#'   by_fleet = TRUE,
+#'   group = "fleet",
 #'   summarise_fleets = TRUE,
 #' )
 #' }
