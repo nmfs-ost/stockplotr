@@ -239,6 +239,6 @@ agg_likelihood <- function(data, group_by){
   data |>
     dplyr::summarise(
       likelihood = sum(likelihood, na.rm=TRUE),
-      .by = group_by
+      .by = dplyr::all_of(group_by)
     )
 }

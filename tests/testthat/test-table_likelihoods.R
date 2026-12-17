@@ -70,7 +70,7 @@ test_that("table_likelihoods creates fleet-aggregated tables for packaged models
       dplyr::arrange(label)
     actual_components <- table_data[
       table_data$label != "Total",
-      c("label", "fleet", "likelihood"),
+      c("label", "likelihood"),
       drop = FALSE
     ] |>
       dplyr::arrange(label)
