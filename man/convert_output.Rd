@@ -9,7 +9,6 @@ convert_output(
   models = NULL,
   fleet_names = NULL,
   save_dir = NULL,
-  start_year = NULL,
   file = lifecycle::deprecated(),
   model = lifecycle::deprecated()
 )
@@ -45,12 +44,6 @@ saved file name is not indicated, the file will be saved as "std_output.rda"
 in the file path provided.
 
 Default: NULL}
-
-\item{start_year}{Number. First year of the model, for FIMS output only.
-FIMS reports years as indices (1 = first model year), which are converted
-to years when \code{start_year} is given.
-
-Default: NULL (years are left as indices)}
 
 \item{file}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 This argument was deprecated in favor of the \code{files} argument in order

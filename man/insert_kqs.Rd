@@ -4,7 +4,7 @@
 \alias{insert_kqs}
 \title{Insert key quantities into the captions and alternative text file}
 \usage{
-insert_kqs(..., dir = getwd())
+insert_kqs(..., dir = getwd(), multimodel = FALSE, plot_label = NULL)
 }
 \arguments{
 \item{...}{Key quantities whose values should be added to the

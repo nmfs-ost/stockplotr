@@ -19,8 +19,7 @@ export_rda(
 Default: NULL}
 
 \item{caps_alttext}{Data frame or list. The object containing a figure's caption and alternative
-text, in a list, or a table's caption, likely generated with
-stockplotr::extract_caps_alttext().
+text, in a list, or a table's caption.
 
 Default: NULL}
 
@@ -53,7 +52,6 @@ a table's gt-based table, caption, and LaTeX-based table.
 }
 \description{
 Export a figure/table, and its caption and alternative text, to an rda object.
-Typically used after stockplotr::extract_caps_alttext().
 }
 \examples{
 \dontrun{
@@ -76,5 +74,5 @@ export_rda(
 }
 }
 \seealso{
-\code{\link[=create_rda]{create_rda()}}, \code{\link[=extract_caps_alttext]{extract_caps_alttext()}}
+\code{\link[=create_rda]{create_rda()}}
 }

@@ -443,7 +443,7 @@ export_kqs <- function(..., dir = getwd()) {
 #'   F.max
 #' )
 #' }
-insert_kqs <- function(..., dir = getwd()) {
+insert_kqs <- function(..., dir = getwd(), multimodel = FALSE, plot_label = NULL) {
   if (file.exists(fs::path(dir, "captions_alt_text.csv"))) {
     cli::cli_alert_info("Captions/alternative text file (captions_alt_text.csv) exists. Newly calculated key quantities will be added to it.", wrap = TRUE)
     caps_alttext <- utils::read.csv(fs::path(dir, "captions_alt_text.csv"))
@@ -451,13 +451,27 @@ insert_kqs <- function(..., dir = getwd()) {
     if (!dir.exists(dir)) {
       dir.create(dir)
     }
-
     caps_alttext <- utils::read.csv(
       system.file("resources", "captions_alt_text_template.csv", package = "stockplotr")
     )
   }
 
-  create_patterns <- function(...) {
+  if (multimodel){
+    # replace values in alt text column
+    caps_alttext <- caps_alttext |>
+      dplyr::mutate(
+        alt_text_multimodel = if_else(caps_alttext$label == plot_label,
+          ...,
+          alt_text_multimodel))
+
+    # export df with updated captions and alt text to csv
+    utils::write.csv(
+      x = caps_alttext,
+      file = fs::path(dir, "captions_alt_text.csv"),
+      row.names = FALSE
+    )
+  } else {
+ create_patterns <- function(...) {
     # Capture the names from the ellipsis
     arg_names <- sapply(rlang::enexprs(...), as.character)
 
@@ -530,6 +544,7 @@ insert_kqs <- function(..., dir = getwd()) {
       replaced_vals[i, 2]
     ))
   }
+  }
 }
 
 
@@ -543,6 +558,12 @@ insert_kqs <- function(..., dir = getwd()) {
 #'
 #' @param dat Data frame. Data which will fill in captions and
 #' alternative text for the object
+#' 
+#' @param multimodel Logical. TRUE/FALSE; indicate whether the `object` contains
+#' multiple models.
+#' 
+#' Default: FALSE
+#' 
 #' @param dir Path. Directory to where the rda will be saved
 #'
 #' Default: the working directory (`getwd()`)
@@ -564,7 +585,7 @@ insert_kqs <- function(..., dir = getwd()) {
 #'
 #' @returns An rda package for a plot or table object. Requires an
 #' object from the R environment such as a ggplot or flextable object.
-#' @seealso [export_rda()], [extract_caps_alttext()]
+#' @seealso [export_rda()]
 #' @export
 #'
 #' @examples \dontrun{
@@ -581,79 +602,13 @@ create_rda <- function(
   topic_label, # REQUIRED
   fig_or_table, # REQUIRED
   dat, # REQUIRED: only one dat file to base captions and alt text from
+  multimodel = FALSE,
   dir = getwd(),
   ref_line = "msy",
   scale_amount = 1,
   table_df = NULL
 ) {
   # extract this plot's caption and alt text
-  caps_alttext <- extract_caps_alttext(
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    dir = dir
-  )
-
-  if (fig_or_table == "table") {
-    latex_table <- create_latex_table(
-      data = table_df,
-      caption = caps_alttext[1],
-      label = "landings_latex"
-    )
-  }
-
-  export_rda(
-    object = object,
-    caps_alttext = caps_alttext,
-    figures_tables_dir = dir,
-    topic_label = topic_label,
-    fig_or_table = fig_or_table,
-    latex_table = latex_table
-  )
-}
-
-#------------------------------------------------------------------------------
-
-#' Extract captions and alternative texts
-#'
-#' Extract a figure or table's caption and alternative text for usage when
-#' generating a figure or table. Typically used before stockplotr::export_rda().
-#'
-#' @param topic_label String. Figure or table label. These
-#' labels are found in the "label" column of the "captions_alt_text.csv" file
-#' and are used to link the figure or table with its caption/alt text.
-#'
-#' Default: NULL
-#'
-#' @param fig_or_table String. Indicates whether the plot is a figure or table.
-#'
-#' Default: NULL
-#'
-#' @param dir Path. The directory containing the "captions_alt_text.csv" file.
-#'
-#' Default: the working directory (`getwd()`)
-#'
-#' @returns A figure's caption and alternative text, in a list, or a table's caption.
-#' @seealso [export_rda()], [create_rda()]
-#' @export
-#'
-#' @examples
-#' \dontrun{
-#' extract_caps_alttext(
-#'   topic_label = "biomass",
-#'   fig_or_table = "figure",
-#'   dir = here::here()
-#' )
-#'
-#' extract_caps_alttext(
-#'   topic_label = "biomass_abundance_catch",
-#'   fig_or_table = "table",
-#'   dir = getwd()
-#' )
-#' }
-extract_caps_alttext <- function(topic_label = NULL,
-                                 fig_or_table = NULL,
-                                 dir = getwd()) {
-  # import csv with captions and alt text
   captions_alttext_df <- utils::read.csv(
     fs::path(dir, "captions_alt_text.csv")
   )
@@ -673,18 +628,32 @@ extract_caps_alttext <- function(topic_label = NULL,
         label == topic_label,
         type == "figure"
       ) |>
-      dplyr::select(alt_text) |>
+      dplyr::pull(ifelse(multimodel,
+        alt_text_multimodel,
+        alt_text)) |>
       as.character()
 
-    caps_alttext_list <- list(
-      caption,
-      alt_text
-    )
+    caps_alttext <- list(caption, alt_text)
   } else {
-    caps_alttext_list <- list(caption)
+    caps_alttext <- list(caption)
   }
 
-  return(caps_alttext_list)
+  if (fig_or_table == "table") {
+    latex_table <- create_latex_table(
+      data = table_df,
+      caption = caps_alttext[1],
+      label = "table_latex"
+    )
+  }
+
+  export_rda(
+    object = object,
+    caps_alttext = caps_alttext,
+    figures_tables_dir = dir,
+    topic_label = topic_label,
+    fig_or_table = fig_or_table,
+    latex_table = latex_table
+  )
 }
 
 #------------------------------------------------------------------------------
@@ -692,15 +661,13 @@ extract_caps_alttext <- function(topic_label = NULL,
 #' Export a figure or table to rda
 #'
 #' Export a figure/table, and its caption and alternative text, to an rda object.
-#' Typically used after stockplotr::extract_caps_alttext().
 #'
 #' @param object Object. The final figure (ggplot) or table (flextable) object.
 #'
 #' Default: NULL
 #'
 #' @param caps_alttext Data frame or list. The object containing a figure's caption and alternative
-#' text, in a list, or a table's caption, likely generated with
-#' stockplotr::extract_caps_alttext().
+#' text, in a list, or a table's caption.
 #'
 #' Default: NULL
 #'
@@ -729,7 +696,7 @@ extract_caps_alttext <- function(topic_label = NULL,
 #'
 #' @returns An rda file with a figure's ggplot, caption, and alternative text, or
 #' a table's gt-based table, caption, and LaTeX-based table.
-#' @seealso [create_rda()], [extract_caps_alttext()]
+#' @seealso [create_rda()]
 #'
 #' @export
 #'
