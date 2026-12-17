@@ -36,7 +36,7 @@ test_that("residual_stat gives the RMSE and the SDNR with its critical value", {
 test_that("plot_joint_residuals overlays indices with the statistic, boxplots, and smoother", {
   resid <- index_residuals(stockplotr::example_data, interactive = FALSE)
   stat <- residual_stat(resid)
-  p <- plot_joint_residuals(stockplotr::example_data, interactive = FALSE)
+  expect_no_warning(p <- plot_joint_residuals(stockplotr::example_data, interactive = FALSE))
   layer <- function(p, geom) p$layers[[which(sapply(p$layers, function(l) inherits(l$geom, geom)))]]$data
   expect_setequal(levels(p$data$index), paste0(stat$series[1:2], " (", stat$value[1:2], ")"))
   expect_equal(layer(p, "GeomLabel")$text, stat$text[3])
