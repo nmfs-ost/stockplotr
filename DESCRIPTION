@@ -68,9 +68,10 @@ Suggests:
 VignetteBuilder: 
     knitr
 Remotes:
+    jmw86069/colorjam,
     NOAA-FIMS/FIMS,
     r4ss/r4ss
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: save_all_plots*, convert_output*

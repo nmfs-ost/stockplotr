@@ -55,7 +55,7 @@ gather_rda_text <- function(
     cli::cli_alert_success("Processed {plot_name}")
   }
   
-  write.csv(captions_alttext_df, 
+    utils::write.csv(captions_alttext_df, 
             file.path(figures_tables_dir,
                       "all_captions_alttext.csv"),
             row.names = FALSE)

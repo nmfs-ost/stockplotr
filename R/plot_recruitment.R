@@ -166,24 +166,48 @@ plot_recruitment <- function(
 
   # Make RDA
   if (make_rda) {
-    # Obtain relevant key quantities for captions/alt text
+    # key quantities for all datasets (one or more models)
     recruitment.units <- as.character(unit_label)
-    recruitment.start.year <- min(recruitment$year)
-    recruitment.end.year <- max(recruitment$year)
-    recruitment.min <- min(recruitment$predicted_recruitment) |> round(digits = 3)
-    recruitment.max <- max(recruitment$predicted_recruitment) |> round(digits = 3)
-
-    # calculate & export key quantities
-    export_kqs(
-      recruitment.units,
-      recruitment.start.year,
-      recruitment.end.year,
-      recruitment.min,
-      recruitment.max,
-      dir = figures_dir
+    models_shown <- prepared_data$model |> unique()
+    model_count <- length(models_shown)
+    model_colors <- colorjam::closestRcolor(
+      unique(ggplot2::layer_data(final, i = 2)$colour)
     )
+    multimodel <- ifelse(model_count > 1, TRUE, FALSE)
+    
+    # key quantities for multimodel datasets
+    if (multimodel){
+      model_limits <- recruitment |>
+        dplyr::group_by(model) |>
+        dplyr::summarise(recruitment.end.year = as.integer(min(year)),
+          recruitment.start.year = as.integer(max(year)),
+          recruitment.min = round(min(predicted_recruitment), digits = 3),
+          recruitment.max = round(max(predicted_recruitment), digits = 3))
+      
+      alt_text1 <- paste(
+        cli::format_inline("Line graph showing the assessment model-estimated recruitment in {recruitment.units} for each year for {model_count} assessment model{?s}. The x axis shows years and the y axis shows recruitment in {recruitment.units}."),
+        paste(glue::glue_data(model_limits, "Model {model} spans from {recruitment.start.year} to {recruitment.end.year}."), collapse = " "),
+        paste(glue::glue_data(model_limits, "Model {model} recruitment spans from {recruitment.min} to {recruitment.max} {recruitment.units}."), collapse = " ")
+      )
 
-    # Add key quantities to captions/alt text
+      caption1 <- cli::format_inline("Estimated recruitment by the {model_count} assessment model{?s} each year in {recruitment.units}.")
+
+      # alter insert_kqs() so it can insert the new alt text directly into a new column
+      insert_kqs(
+        multimodel = TRUE,
+        plot_label = "recruitment",
+        multi_caption = caption1,
+        multi_alttext = alt_text1)
+
+        # TODO: decide whether to add multiple models' key quantities into the csv (via export_kqs()). A con of doing so would be potential confusion or incompatibility with extract_sis_data(), which assumes the final model's data is in that csv. And adding multiple models' data will also require better metadata labelling of each model to ensure clear identification.
+      
+    } else {
+      recruitment.start.year <- min(recruitment$year)
+      recruitment.end.year <- max(recruitment$year)
+      recruitment.min <- min(recruitment$predicted_recruitment) |> round(digits = 3)
+      recruitment.max <- max(recruitment$predicted_recruitment) |> round(digits = 3)
+
+      # Add key quantities to captions/alt text
     insert_kqs(
       recruitment.units,
       recruitment.start.year,
@@ -192,7 +216,17 @@ plot_recruitment <- function(
       recruitment.max,
       dir = figures_dir
     )
-
+      
+        # calculate & export key quantities
+    export_kqs(
+      recruitment.units,
+      recruitment.start.year,
+      recruitment.end.year,
+      recruitment.min,
+      recruitment.max,
+      dir = figures_dir
+    )
+    }
 
     create_rda(
       object = final,
@@ -200,6 +234,7 @@ plot_recruitment <- function(
       topic_label = gsub("plot_", "", utils::tail(as.character(sys.call()[[1]]), n = 1)),
       fig_or_table = "figure",
       dat = dat,
+      multimodel = multimodel,
       dir = figures_dir
     )
   }

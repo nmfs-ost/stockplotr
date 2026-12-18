@@ -4,15 +4,36 @@
 \alias{insert_kqs}
 \title{Insert key quantities into the captions and alternative text file}
 \usage{
-insert_kqs(..., dir = getwd())
+insert_kqs(
+  ...,
+  dir = getwd(),
+  multimodel = FALSE,
+  plot_label = NULL,
+  multi_caption = NULL,
+  multi_alttext = NULL
+)
 }
 \arguments{
 \item{...}{Key quantities whose values should be added to the
 exported "captions_alt_text.csv"}
 
-\item{dir}{String directory to write "captions_alt_text.csv" to.
+\item{dir}{String. Directory in which to export "captions_alt_text.csv".
 
-DEFAULT: getwd()}
+Default: getwd()}
+
+\item{multimodel}{Logical. TRUE/FALSE; does the figure or table contain
+data from multiple models?
+
+Default: FALSE}
+
+\item{plot_label}{String. Label used to identify the figure or table in the
+captions_alt_text.csv file.
+
+Default: NULL}
+
+\item{multi_caption}{String. Caption for multimodel figures or tables.}
+
+\item{multi_alttext}{String. Alt text for multimodel figures.}
 }
 \value{
 Exports a file ("captions_alt_text.csv") containing captions
