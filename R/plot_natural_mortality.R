@@ -44,7 +44,7 @@ plot_natural_mortality <- function(
 
   prepared_data <- filter_data(
     dat,
-    label_name = "natural_mortality",
+    label_name = "^natural_mortality",
     era = era,
     group = group,
     facet = facet,
