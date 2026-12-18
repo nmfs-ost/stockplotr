@@ -112,7 +112,7 @@ convert_output <- function(
   # Is user inputs a single model file and doesn't wrap it as a list object
   # First check handles WHAM and Rceattle models, second check handles single model input,
   # final check handles FIMS models
-  if(any(grepl("Data_File|data_list|info|TMBfilename", names(files))) || is.character(files) || is.data.frame(files)){
+  if(any(grepl("Data_File|data_list|info|TMBfilename|par", names(files))) || is.character(files) || is.data.frame(files)){
     cli::cli_alert("`files` is a single model. Converting to list object.")
     files <- list(files)
     names(files) <- "model_1"

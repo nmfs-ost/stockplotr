@@ -1,16 +1,16 @@
 # Development script for WHAM converter
 # Example
 # Haddock
-# had.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/Gulf of Maine Haddock"
-# had.obj <- "GOMHADwham2024MTA.rds"
-# output_file <- file.path(had.dir, had.obj)
+had.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/Gulf of Maine Haddock"
+had.obj <- "GOMHADwham2024MTA.rds"
+output_file <- file.path(had.dir, had.obj)
 
 # # More complex example for testing
-# proj.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/test_projection.rda"
+proj.dir <- "~/Stock Assessment Workflow/Scoping/Assessment Models/WHAM/test_projection.rda"
 
 # # read in WHAM model object
-# haddock <- readRDS(output_file)
-# load(proj.dir) # proj
+haddock <- readRDS(output_file)
+load(proj.dir) # proj
 
 deduplicate_nstocks <- function(arr, nstocks_axis, tol = 1e-12) {
   dims <- dim(arr)
@@ -234,6 +234,7 @@ conout_wham <- function(
 
   # assing dimensions before unpacking
   output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
+
   # residuals <- dat$osa # not sure this is needed
   # sdrep <- data.frame(
   #   label = names(dat$sdrep$value),
@@ -390,7 +391,11 @@ conout_wham <- function(
   # check for dfs in rep_list that have > or < number of columns than out_new
   # col_mismatch <- rep_list |> purrr::keep(\(df) ncol(df) != ncol(out_new))
   # Combine into single df
-  # rep_new <- 
-  do.call(rbind, rep_list)
+  rep_new <- do.call(rbind, rep_list)
+  # manually add recruitment -- found as first age in naa matrix
+  recruitment <- rep_new |>
+    dplyr::filter(label == "naa" & age == min(unique(rep_new$age), na.rm = TRUE)) |>
+    dplyr::mutate(label = "recruitment")
+  rbind(rep_new, recruitment)
 } # close function
 

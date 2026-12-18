@@ -1,6 +1,6 @@
 param_name,Dimensions,Description,Keep,complex_dims
 L,n_years_model.n_regions,Extra mortality,,
-selAA,,,N,
+selAA,,selectivity,N,n_years_model.n_ages
 FAA_static,n_fleets.n_ages,Average fleet specific FAA across timeseries,N,
 waa_catch_static,n_fleets.n_ages,Average fleet specific WAA acoss timeseries,N,
 NAA_index,n_stocks.n_indices.n_years_model.n_ages,Predicted stock-specific NAA by index,Y,
@@ -44,7 +44,7 @@ NAAPR_FXSPR_static,n_stocks.n_ages.n_regions.n_regions,Equilibrium Numbers at ag
 Log_Y_FXSPR_static,,,Y,
 Log_FXSPR_iter_static,,,Y,n_iter
 FAA_by_region,n_regions.n_years_model.n_ages,Annual fishing mortality at age by region,Y,
-Selpars,,,N,
+Selpars,,selectivity,Y,n_fleets.n_years_model.n_ages
 Pred_log_indices,n_years_model.n_indices,Annual indices of abundance,Y,
 Nll_Ecov_obs,n_years_Ecov.Enecov,Ecological covariate NLL,Y,
 Log_YPR_FXSPR_static,n_stocks.n_fleets,Average yield per recruit at FXSPR,Y,n_stocks.(n_fleets+1)
