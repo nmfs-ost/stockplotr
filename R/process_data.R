@@ -10,24 +10,24 @@
 #' to be processed. For most data, this will be "estimate", but is "likelihood"
 #' for likelihood data,
 #' 
-#' Default: "estimate"
+#' Default: `r paste(deparse(formals(process_data)[["value_column"]]), collapse = " ")`
 #' 
 #' @param group String. Indexing variable of the data.
 #' To remove any groups and summarize data across all factors, set
 #' group = "none". Setting group = NULL will keep any grouping
 #' variables identified in the data by the function.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(process_data)[["group"]]), collapse = " ")`
 #'
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #' @param facet Character vector. Faceting variable(s) of the data.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(process_data)[["facet"]]), collapse = " ")`
 #' @param lbs Logical. TRUE/FALSE; indicate whether to convert the y-axis values from
 #' kilograms to pounds. The default units match the default in the
 #' unit_label argument - 'metric tons'.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(process_data)[["lbs"]]), collapse = " ")`
 #'
 #' @returns List of 3 objects:
 #' \item{data}{A data frame of the processed data ready for plotting.}
@@ -349,14 +349,14 @@ process_data <- function(
 #' @inheritParams process_data
 #' @param label String. Label value or values used to filter the data.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(process_table)[["label"]]), collapse = " ")`
 #' @param digits Number. Numeric value indicating the number of rounding digits.
 #'
-#' Default: 2
+#' Default: `r paste(deparse(formals(process_table)[["digits"]]), collapse = " ")`
 #' @param method String. Method for summarizing data when group
 #' is set to "none".
 #'
-#' Default: "sum"
+#' Default: `r paste(deparse(formals(process_table)[["method"]]), collapse = " ")`
 #'
 #' Options: "sum" or "mean"
 #' @returns A dataframe of processed data ready for formatting into a table.

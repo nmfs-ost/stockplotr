@@ -5,27 +5,31 @@
 #' @details The `example_data` dataset is not currently compatible.
 #'
 #' @inheritParams plot_spawning_biomass
+#' @param model Character vector. Model names to include in the plot. If NULL, model selection follows the interactive setting.
+#'
+#' Default: `r paste(deparse(formals(plot_likelihoods)[["model"]]), collapse = " ")`
+#'
 #' 
 #' @param by_fleet Logical, whether to plot fleet specific likelihood
 #' components or not
 #' 
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(plot_likelihoods)[["by_fleet"]]), collapse = " ")`
 #' 
 #' @param summarise_fleets Logical, whether to aggregate fleet specific 
 #' likelihood components into an additional "total" likelihood when plotting
 #' fleet specific likelihoods. Only applied when `by_fleet=TRUE`.
 #' 
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(plot_likelihoods)[["summarise_fleets"]]), collapse = " ")`
 #' 
 #' @param remove_zeros Logical, whether to remove likelihood components that
 #' are 0. This simplifies the plots by removing likelihood components that
 #' are not contributing to the likelihood.
 #' 
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(plot_likelihoods)[["remove_zeros"]]), collapse = " ")`
 #' 
 #' @param show_values Logical, whether to display the likelihood values on the bars.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(plot_likelihoods)[["show_values"]]), collapse = " ")`
 #' 
 #' @return A plot showing the value of likelihood components, optionally
 #' across fleets.

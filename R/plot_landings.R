@@ -1,7 +1,11 @@
 #' Plot observed and predicted landings
 #'
 #' @inheritParams plot_spawning_biomass
-#' @param geom String. How the landings are drawn. Default: "line".
+#' @param lbs `r lifecycle::badge('deprecated')` Logical. Whether to convert values from kilograms to pounds.
+#'
+#' Default: `r paste(deparse(formals(plot_landings)[["lbs"]]), collapse = " ")`
+#'
+#' @param geom String. How the landings are drawn. Default: `r paste(deparse(formals(plot_landings)[["geom"]]), collapse = " ")`.
 #' Options: "line" draws the predicted landings as lines (with intervals as
 #' ribbons) and the observed landings as points, or the observed landings as
 #' lines when there are no predicted landings to show; "bar" draws the
@@ -14,13 +18,13 @@
 #' only when they differ from the observed landings by more than `tolerance`.
 #' @param interval Number. Coverage of the intervals drawn as ribbons around
 #' the lines (e.g., 0.95), based on the observation error of the landings.
-#' NULL draws no intervals. Default: 0.95
+#' NULL draws no intervals. Default: `r paste(deparse(formals(plot_landings)[["interval"]]), collapse = " ")`
 #' @param tolerance Number. The predicted landings are shown only when the
 #' range of their differences from the observed landings is more than this
 #' proportion of the largest observed landings, as in `r4ss::SSplotCatch()`.
 #' Models that fit the landings almost exactly (e.g., Stock Synthesis with a
 #' small catch standard error) otherwise show two identical series. Use 0 to
-#' always show the predicted landings. Default: 0.001 (0.1%)
+#' always show the predicted landings. Default: `r paste(deparse(formals(plot_landings)[["tolerance"]]), collapse = " ")` (0.1%)
 #' @param ... Arguments passed to the geom that draws the main series
 #' ([ggplot2::geom_line()] for the predicted landings, [ggplot2::geom_col()]
 #' for bars, e.g., `position = "stack"`).

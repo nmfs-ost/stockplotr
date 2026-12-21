@@ -3,7 +3,7 @@
 #' @inheritParams plot_abundance_at_age
 #' @param unit_label String. Units of catch used to label the axis
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_catch_at_age)[["unit_label"]]), collapse = " ")`
 #'
 #' @param scale_amount Number. A number describing how much to scale down the catch at
 #' age. Please choose a value ranging from 1-1,000,000,000 (one billion) in orders
@@ -12,22 +12,22 @@
 #' hundreds of the 'unit_label'. This scale will be reflected
 #' in the legend label if proportional is set to FALSE.
 #'
-#' Default: 1
+#' Default: `r paste(deparse(formals(plot_catch_at_age)[["scale_amount"]]), collapse = " ")`
 #'
 #' @param era String. Era of data.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_catch_at_age)[["era"]]), collapse = " ")`
 #'
 #' Options: "early", "time", "fore" (forecast), or NULL (all data)
 #'
 #' @param interactive Logical. TRUE/FALSE; indicate whether the environment is interactive.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_catch_at_age)[["interactive"]]), collapse = " ")`
 #'
 #' @param module Character vector. (Optional) Module name found in `dat$module_name`.
 #' If selecting >1 module, place them in a vector like c("module1", "module2").
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_catch_at_age)[["module"]]), collapse = " ")`
 #'
 #' If the interactive and >1 module_name is found, user will select the
 #' module_name in the console. @seealso [filter_data()]

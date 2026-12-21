@@ -1,6 +1,19 @@
 #' Plot spawning potential ratio (SPR)
 #'
 #' @inheritParams plot_spawning_biomass
+#' @param ref_line String or named vector. Reference point name (and value if
+#' custom). When multiple models are being compared, a reference line for each
+#' model will appear, if desired. The following options can be used to customize
+#' the reference line:
+#' 1. all lines are comparing same ref_line = "msy", ref_line = "target", ref_line = "unfished", etc
+#' 2. custom input vector - ref_line = c("sable23_msy"=30, "sable25_msy"=40) -- user must indicate which model in label otherwise it will assign in order of dat
+#' 3. input vector of labels - ref_line = c("msy", "target")
+#'
+#' Default: `r paste(deparse(formals(plot_spr)[["ref_line"]]), collapse = " ")`
+#'
+#' Options: (including, but not limited to) "target", "msy", and "unfished"
+#' If the reference point is not found in the data, set ref_line = c("name" = value).
+#'
 #'
 #' @param ylab String. Y-axis label to show.
 #'

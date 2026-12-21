@@ -8,17 +8,17 @@
 #' sis_ts_template.csv files or, if present, the location of the
 #' existing sis_assmt_template.csv file.
 #'
-#' Default: The working directory.
+#' Default: `r paste(deparse(formals(extract_sis_data)[["sis_data_dir"]]), collapse = " ")`
 #'
 #' @param key_quantities_dir Path. Location of the existing key_quantities.csv
 #' file.
 #'
-#' Default: The working directory.
+#' Default: `r paste(deparse(formals(extract_sis_data)[["key_quantities_dir"]]), collapse = " ")`
 #'
 #' @param figures_tables_dir Path. Location of the existing 'figures' and
 #' 'tables' directories.
 #'
-#' Default: The working directory.
+#' Default: `r paste(deparse(formals(extract_sis_data)[["figures_tables_dir"]]), collapse = " ")`
 #'
 #' @details See the "Automating data extraction for SIS" vignette for a
 #' detailed overview of the workflow and requirements for this function.

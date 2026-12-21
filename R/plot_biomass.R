@@ -3,7 +3,7 @@
 #' @inheritParams plot_spawning_biomass
 #' @param unit_label String. Biomass units
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_biomass)[["unit_label"]]), collapse = " ")`
 #' @param ref_line String. Type of reference point to
 #'   compare biomass to. The default `"msy"` looks for
 #'   `"biomass_msy"` in the `"label"` column of `dat`. The actual
@@ -12,7 +12,7 @@
 #'   default list to ensure that the label on the figure looks correct
 #'   regardless of how it is specified in `dat`.
 #'
-#' Default: "msy"
+#' Default: `r paste(deparse(formals(plot_biomass)[["ref_line"]]), collapse = " ")`
 #'
 #' Options: Including, but not limited to: "target", "MSY", "unfished"
 #' @returns A plot showing total biomass.

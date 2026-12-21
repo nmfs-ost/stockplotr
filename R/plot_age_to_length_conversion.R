@@ -6,6 +6,10 @@
 #' @inheritParams plot_spawning_biomass
 #' @inherit plot_spawning_biomass details
 #' 
+#' @param unit_label String. Units of the length values used in the plot.
+#'
+#' Default: `r paste(deparse(formals(plot_age_to_length_conversion)[["unit_label"]]), collapse = " ")`
+#'
 #' @param ... Arguments called from \link[ggridges]{geom_density_ridges}
 #' @examples
 #' \dontrun{
