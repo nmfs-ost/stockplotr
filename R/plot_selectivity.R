@@ -3,7 +3,7 @@
 #' @inheritParams plot_spawning_biomass
 #' @param unit_label units for length-based selectivity.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_selectivity)[["unit_label"]]), collapse = " ")`
 #'
 #' @returns A plot showing selectivity by age or length.
 #'

@@ -14,12 +14,12 @@
 #'
 #' @param alt_text String. Figure alternative text. Unnecessary for text-based tables.
 #'
-#' Default: ""
+#' Default: `r paste(deparse(formals(add_caption_alt_text)[["alt_text"]]), collapse = " ")`
 #'
 #' @param dir Path. Path to the existing captions_alt_text.csv file that will be
 #' updated with the new caption and alt text.
 #'
-#' Default: file.path(getwd(), "captions_alt_text.csv")
+#' Default: `r paste(deparse(formals(add_caption_alt_text)[["dir"]]), collapse = " ")`
 #'
 #' @export
 #' 

@@ -41,13 +41,13 @@ Default: NULL}
 
 \item{era}{String. Era of data.
 
-Default: "time"
+Default: NULL
 
 Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{group}{A string of a single column that groups the data.
 
@@ -87,11 +87,11 @@ model will be selected.}
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{tables_dir}{The location of the folder containing the table
 rda files ("tables") that will be created if the argument \code{make_rda} = TRUE.
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 A table of biomass, abundance, catch, and spawning biomass.

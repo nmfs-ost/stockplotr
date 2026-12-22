@@ -10,7 +10,7 @@ gather_rda_text(figures_tables_dir = getwd())
 \item{figures_tables_dir}{Path. Location of the existing 'figures' and
 'tables' directories.
 
-Default: The working directory.}
+Default: getwd()}
 }
 \value{
 A csv with existing rda plot names, captions, and alternative text exported to the \code{figures_tables_dir}.

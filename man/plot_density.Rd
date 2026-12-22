@@ -21,20 +21,20 @@ the target label from \link[stockplotr]{filter_data}}
 
 \item{x}{String. Column name of data used to plot on the x-axis
 
-Default: "year"}
+Default: "length_bins"}
 
 \item{y}{String. Column name of data used to plot on the y-axis
 
-Default: "estimate"}
+Default: "age"}
 
 \item{xlab}{String. X-axis label
 
-Default: "Year"}
+Default: "Length bin"}
 
 \item{ylab}{String. Y-axis label. If NULL, it will be set to the name
 of \code{y}.
 
-Default: NULL}
+Default: "Age"}
 
 \item{facet}{Character vector. Column name or names used for faceting
 (e.g. "year", "area", etc.)
@@ -48,7 +48,6 @@ Default: NULL}
 \item{group}{String. Single column that groups the data.
 Currently can only have one level of grouping.
 
-Default: NULL
 Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL}
 }
 \value{

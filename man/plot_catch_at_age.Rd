@@ -52,11 +52,11 @@ Default: 1}
 size are relative to one another while when set to FALSE, point size
 is relative to z
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -75,12 +75,12 @@ Default: "all" (all models). Set to NULL for interactive selection when availabl
 a list with the figure/table, caption, and alternative text (if figure). If TRUE,
 the .rda will be exported to the folder indicated in the argument "rda_dir".
 
-Default: \code{FALSE}}
+Default: FALSE}
 
 \item{figures_dir}{Path. Folder containing the generated .rda files
 ("rda_files") that will be created if the argument \code{make_rda} = TRUE.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 A plot showing catch or landings at age

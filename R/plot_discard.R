@@ -1,25 +1,42 @@
 #' Plot observed and predicted discards
 #'
 #' @inheritParams plot_spawning_biomass
-#' @param geom String. How the discards are drawn. Default: "line".
+#' @param lbs `r lifecycle::badge('deprecated')` Logical. Whether to convert values from kilograms to pounds.
+#'
+#' Default: `r paste(deparse(formals(plot_discard)[["lbs"]]), collapse = " ")`
+#'
+#' @param geom String. How the discards are drawn.
+#' 
+#' Default: `r paste(deparse(formals(plot_discard)[["geom"]]), collapse = " ")`.
+#' 
 #' Options: "line" draws the predicted discards as lines (with intervals as
 #' ribbons) and the observed discards as points, or the observed discards as
 #' lines when there are no predicted discards to show; "bar" draws the
 #' observed discards of each fleet as side-by-side bars for each year (pass
 #' `position = "stack"` to stack them); "point" draws the observed discards
 #' as points.
-#' @param predicted Logical. TRUE (Default) or FALSE; show the discards
+#' 
+#' @param predicted Logical. TRUE/FALSE; show the discards
 #' predicted by the model as lines, with the observed discards as points, to
 #' show the fit to the observed discards. The predicted discards are shown
 #' only when they differ from the observed discards by more than `tolerance`.
+#' 
+#' Default: `r paste(deparse(formals(plot_discard)[["predicted"]]), collapse = " ")`.
+#' 
 #' @param interval Number. Coverage of the intervals drawn as ribbons around
 #' the lines (e.g., 0.95), based on the observation error of the discards.
-#' NULL draws no intervals. Default: 0.95
+#' NULL draws no intervals.
+#' 
+#' Default: `r paste(deparse(formals(plot_discard)[["interval"]]), collapse = " ")`
+#' 
 #' @param tolerance Number. The predicted discards are shown only when the
 #' range of their differences from the observed discards is more than this
 #' proportion of the largest observed discards, as in [plot_landings()].
 #' Models that fit the discards almost exactly otherwise show two identical
-#' series. Use 0 to always show the predicted discards. Default: 0.001 (0.1%)
+#' series. Use 0 to always show the predicted discards.
+#' 
+#' Default: `r paste(deparse(formals(plot_discard)[["tolerance"]]), collapse = " ")` (0.1%)
+#' 
 #' @param ... Arguments passed to the geom that draws the main series
 #' ([ggplot2::geom_line()] for the predicted discards, [ggplot2::geom_col()]
 #' for bars, e.g., `position = "stack"`).

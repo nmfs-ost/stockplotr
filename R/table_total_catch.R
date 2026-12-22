@@ -5,17 +5,17 @@
 #' is selected interactively when possible, or the first available model is used.
 #' @param unit_label String. Abbreviated catch units
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_total_catch)[["unit_label"]]), collapse = " ")`
 #'
 #' @param digits Number. Numeric value indicating the number of digits catch values in the
 #' table will be rounded to.
 #'
-#' Default: 2
+#' Default: `r paste(deparse(formals(table_total_catch)[["digits"]]), collapse = " ")`
 #'
 #' @param tables_dir Path. The location of the folder containing the generated table
 #' rda files ("tables") that will be created if the argument `make_rda` = TRUE.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(table_total_catch)[["tables_dir"]]), collapse = " ")`
 #'
 #' @returns A table ready of landed catch by fleet and year.
 #'

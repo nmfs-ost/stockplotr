@@ -5,27 +5,27 @@
 #' is selected interactively when possible, or the first available model is used.
 #' @param unit_label String. Abbreviated landings units
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_landings)[["unit_label"]]), collapse = " ")`
 #' @param group String. Single column that groups the data.
 #'
 #' Set group = "none" to summarize data over all indexing values.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_landings)[["group"]]), collapse = " ")`
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #' @param method String. Method for summarizing data when group
 #' is set to "none".
 #'
-#' Default: "sum"
+#' Default: `r paste(deparse(formals(table_landings)[["method"]]), collapse = " ")`
 #'
 #' Options: "sum" or "mean"
 #' @param digits Number. Numeric value indicating the number of digits values in the
 #' table will be rounded to.
 #'
-#' Default: 2
+#' Default: `r paste(deparse(formals(table_landings)[["digits"]]), collapse = " ")`
 #' @param tables_dir Path. The location of the folder containing the generated table
 #' rda files ("tables") that will be created if the argument `make_rda` = TRUE.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(table_landings)[["tables_dir"]]), collapse = " ")`
 #' @param label String or vector of strings. The labels in the "label" column
 #' of `dat` to tabulate (e.g., "landings_predicted_weight"). If unspecified,
 #' the observed landings are used: the first of "landings_observed",
@@ -34,7 +34,7 @@
 #' has none of these, the first label containing "landings" is used, with a
 #' message.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_landings)[["label"]]), collapse = " ")`
 #'
 #' @returns A table ready of landed catch by fleet and year.
 #'

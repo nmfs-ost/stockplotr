@@ -15,17 +15,17 @@ extract_sis_data(
 sis_ts_template.csv files or, if present, the location of the
 existing sis_assmt_template.csv file.
 
-Default: The working directory.}
+Default: getwd()}
 
 \item{key_quantities_dir}{Path. Location of the existing key_quantities.csv
 file.
 
-Default: The working directory.}
+Default: getwd()}
 
 \item{figures_tables_dir}{Path. Location of the existing 'figures' and
 'tables' directories.
 
-Default: The working directory.}
+Default: getwd()}
 }
 \description{
 Semi-automate the extraction of key quantities from model results and time

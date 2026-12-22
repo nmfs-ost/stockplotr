@@ -3,6 +3,8 @@
 #' @inheritParams plot_spawning_biomass
 #'
 #' @param ylab String. Y-axis label to show.
+#' 
+#' Default: `r paste(deparse(formals(plot_spr)[["ylab"]]), collapse = " ")`
 #'
 #' @returns A plot showing spawning potential ratio (SPR).
 #'

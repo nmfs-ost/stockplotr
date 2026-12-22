@@ -27,7 +27,7 @@ in \code{ref_line} is used to plot a reference line or calculate relative spawni
 year present in \code{dat}, should be treated as the final year for each
 model. Should be <= 0.
 
-Default: 0}
+Default: NULL}
 
 \item{quantity}{String. Assessment quantity to plot (e.g., spawning biomass,
 biomass, recruitment, etc.). Should correspond to an existing \verb{plot_*} function.
@@ -54,11 +54,11 @@ Default: "model"}
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 

@@ -46,7 +46,7 @@ Input is an object created with \link[stockplotr]{filter_data}.
 \examples{
 {
   filtered <- filter_data(
-    dat = stockplotr:::example_data,
+    dat = stockplotr::example_data,
     label = "landings",
     geom = "line",
     era = "time"

@@ -21,7 +21,9 @@ plot_joint_residuals(
 \item{dat}{A tibble from \code{\link[=convert_output]{convert_output()}} with labels "index_observed"
 and "index_predicted".}
 
-\item{fleet}{Character vector. Fleet(s) to plot. Default: NULL (all fleets)}
+\item{fleet}{Character vector. Fleet(s) to plot.
+
+Default: NULL (all fleets)}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -56,17 +58,17 @@ Default: NULL}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 }

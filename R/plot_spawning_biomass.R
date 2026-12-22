@@ -10,22 +10,22 @@
 #' in `ref_line` is used to plot a reference line or calculate relative spawning biomass.
 #' @param geom String. Geom used for the plot.
 #'
-#' Default: "line".
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["geom"]]), collapse = " ")`.
 #'
 #' Options: "line", "point", or "area"
 #' @param group String. Single column that groups the data.
 #'
 #' Set group = "none" to summarize data over all indexing values.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["group"]]), collapse = " ")`
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #'
 #' @param facet Character vector. Column name or names used for faceting.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["facet"]]), collapse = " ")`
 #' @param era String. Era of data.
 #'
-#' Default: "time"
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["era"]]), collapse = " ")`
 #'
 #' Options: "early", "time", "fore" (forecast), or NULL (all data)
 #' @param ref_line String or named vector. Reference point name (and value if
@@ -36,56 +36,68 @@
 #' 2. custom input vector - ref_line = c("sable23_msy"=30, "sable25_msy"=40) -- user must indicate which model in label otherwise it will assign in order of dat
 #' 3. input vector of labels - ref_line = c("msy", "target")
 #'
-#' Default: "msy"
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["ref_line"]]), collapse = " ")`
 #'
 #' Options: (including, but not limited to) "target", "msy", and "unfished"
 #' If the reference point is not found in the data, set ref_line = c("name" = value).
+#' 
 #' @param unit_label String. Spawning biomass unit as indicated from the data.
 #' When setting a unit of pounds please use one of the following keywords:
 #' "lbs", "pounds", "lb". For example "1000s of lbs" would still be recognized
 #' as pounds. Do not set unit_label to the desired order of magnitude, rather the
 #' unit label reflected in the data. Please refer to the argument `scale_amount`.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["unit_label"]]), collapse = " ")`
+#' 
 #' @param lbs `r lifecycle::badge('deprecated')` Logical. TRUE/FALSE; indicate whether to convert the y-axis values from
 #' kilograms to pounds. The default units match the default in the
 #' unit_label argument - 'mt'. -- Deprecate
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["lbs"]]), collapse = " ")`
+#' 
 #' @param module Character vector. (Optional) Module name found in `dat$module_name`.
 #' If selecting >1 module, place them in a vector like c("module1", "module2").
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["module"]]), collapse = " ")`
 #'
 #' If the interactive and >1 module_name is found, user will select the
 #' module_name in the console. @seealso [filter_data()]
+#' 
 #' @param model Character vector. (Optional) Model name found in `dat$model`.
 #' If selecting >1 model, place them in a vector like c("model1", "model2").
 #'
-#' Default: "all" (all models). Set to NULL for interactive selection when available.
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["model"]]), collapse = " ")`
+#' 
+#' Options: "all" for all models, "NULL" for interactive selection when available.
+#' 
 #' @param scale_amount Number. A number to scale the y-axis values. If > 1, the
 #'  magnitude of the scale amount will be added to the unit label
 #'  (e.g. scale_amount = 1000 with a unit label of "1000s of lbs" will result
 #'   in "thousands of 1000s of lbs")
 #'
-#' Default: 1
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["scale_amount"]]), collapse = " ")`
+#' 
 #' @param relative Logical. TRUE/FALSE; specify whether to set y-axis values relative to
 #' the ref_line value.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["relative"]]), collapse = " ")`
+#' 
 #' @param make_rda Logical. TRUE/FALSE; indicate whether to save the object and
 #' make an automated caption and alternative text in the form of an `rda` object. If TRUE,
 #' the rda will be exported to the folder indicated in the argument "figures_dir".
 #'
-#' Default: `FALSE`.
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["make_rda"]]), collapse = " ")`.
+#' 
 #' @param figures_dir Path. Path to the "figures" folder.
 #'
-#' Default: `getwd()`
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["figures_dir"]]), collapse = " ")`
 #'
 #' The folder is created within the path if it does not exist.
+#' 
 #' @param interactive Logical. TRUE/FALSE; indicate whether the environment is interactive.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_spawning_biomass)[["interactive"]]), collapse = " ")`
+#' 
 #' @param ... Arguments called from \link[ggplot2]{geom_line} or \link[ggplot2]{geom_point}
 #'
 #' @return A plot showing spawning biomass over time.

@@ -10,22 +10,22 @@
 #' @param scaled Logical. TRUE/FALSE; plot standardized residuals (log
 #' residuals divided by their standard error) instead of log residuals.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(plot_joint_residuals)[["scaled"]]), collapse = " ")`
 #' @param overlay Logical. TRUE/FALSE; plot all indices on one panel, with a
 #' boxplot of the residuals in each year. FALSE plots each index on its own
 #' panel.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(plot_joint_residuals)[["overlay"]]), collapse = " ")`
 #' @param show_stat Logical. TRUE/FALSE; show the fit statistic in the top
 #' right corner of each panel: the root mean square error (RMSE) of log
 #' residuals, or the standard deviation of normalized residuals (SDNR) of
 #' scaled residuals. When `overlay = TRUE`, the statistic of each index is
 #' also shown in the legend.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(plot_joint_residuals)[["show_stat"]]), collapse = " ")`
 #' @param ncol Number. Number of columns of panels when `overlay = FALSE`.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_joint_residuals)[["ncol"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
