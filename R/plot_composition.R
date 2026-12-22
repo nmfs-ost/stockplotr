@@ -8,14 +8,21 @@
 #' @param dat A tibble returned from [convert_output()] that contains
 #' composition data (see [bigskate_lencomp]), or composition data in any other
 #' format accepted by [prepare_composition_data()].
+#' 
 #' @param show_expected Logical. TRUE/FALSE; overlay the expected values as
-#' lines. Ignored if `dat` contains no expected values. Default: `r paste(deparse(formals(plot_composition_distribution)[["show_expected"]]), collapse = " ")`
+#' lines. Ignored if `dat` contains no expected values. 
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_distribution)[["show_expected"]]), collapse = " ")`
 #'
 #' @param aggregate Logical. TRUE/FALSE; aggregate compositions across years
 #' within each fleet. Years are weighted by their sample size when sample
-#' sizes are available. Default: `r paste(deparse(formals(plot_composition_distribution)[["aggregate"]]), collapse = " ")`
+#' sizes are available. 
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_distribution)[["aggregate"]]), collapse = " ")`
 #'
-#' @param ncol Number. Number of facet columns. NULL lets `ggplot2` choose. Default: `r paste(deparse(formals(plot_composition_distribution)[["ncol"]]), collapse = " ")`
+#' @param ncol Number. Number of facet columns. NULL lets `ggplot2` choose. 
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_distribution)[["ncol"]]), collapse = " ")`
 #'
 #' @param direction String. Order of the panels: "v" fills panels down each column
 #' and then across, so consecutive years are stacked vertically and cohorts
@@ -176,13 +183,19 @@ plot_composition_distribution <- function(
 #'
 #' @inheritParams plot_composition_distribution
 #' @param value String. Value to plot. Options: "observed", "expected", or
-#' "pearson". Default: `r paste(deparse(formals(plot_composition_bubble)[["value"]]), collapse = " ")`
+#' "pearson".
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_bubble)[["value"]]), collapse = " ")`
 #'
-#' @param max_size Number. Size of the largest bubble. Default: `r paste(deparse(formals(plot_composition_bubble)[["max_size"]]), collapse = " ")`
+#' @param max_size Number. Size of the largest bubble.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_bubble)[["max_size"]]), collapse = " ")`
 #'
 #' @param conditional Logical. TRUE/FALSE; plot conditional age-at-length
 #' data (see [prepare_composition_data()]), with age on the y-axis, length bin on
-#' the x-axis, and one panel per year. Default: `r paste(deparse(formals(plot_composition_bubble)[["conditional"]]), collapse = " ")`
+#' the x-axis, and one panel per year.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_bubble)[["conditional"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
@@ -354,7 +367,9 @@ plot_composition_residuals <- function(dat, ...) {
 #' ratio, calculated as a Jeffreys interval using the sample size in each bin
 #' (the sample size multiplied by the proportion of the composition in the
 #' bin). Set to NULL to omit intervals. Intervals are only shown when sample
-#' sizes are available. Default: `r paste(deparse(formals(plot_composition_sexratio)[["interval"]]), collapse = " ")`
+#' sizes are available.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_sexratio)[["interval"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
@@ -509,11 +524,15 @@ plot_composition_sexratio <- function(
 #' compositions and lack of fit among years.
 #'
 #' @inheritParams plot_composition_distribution
-#' @param interval Number. Coverage of the interval around the observed mean. Default: `r paste(deparse(formals(plot_composition_francis)[["interval"]]), collapse = " ")`
+#' @param interval Number. Coverage of the interval around the observed mean.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_francis)[["interval"]]), collapse = " ")`
 #'
 #' @param show_francis Logical. TRUE/FALSE; add the Francis TA1.8 weight for
 #' each fleet to the panel label and show thinner, capped intervals
-#' representing sample sizes after applying that weight. Default: `r paste(deparse(formals(plot_composition_francis)[["show_francis"]]), collapse = " ")`
+#' representing sample sizes after applying that weight.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_francis)[["show_francis"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'

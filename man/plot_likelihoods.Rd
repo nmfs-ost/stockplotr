@@ -26,24 +26,24 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{by_fleet}{Logical, whether to plot fleet specific likelihood
+\item{by_fleet}{Logical. TRUE/FALSE; whether to plot fleet specific likelihood
 components or not
 
 Default: FALSE}
 
-\item{summarise_fleets}{Logical, whether to aggregate fleet specific
+\item{summarise_fleets}{Logical. TRUE/FALSE; whether to aggregate fleet specific
 likelihood components into an additional "total" likelihood when plotting
 fleet specific likelihoods. Only applied when \code{by_fleet=TRUE}.
 
 Default: FALSE}
 
-\item{remove_zeros}{Logical, whether to remove likelihood components that
+\item{remove_zeros}{Logical. TRUE/FALSE; whether to remove likelihood components that
 are 0. This simplifies the plots by removing likelihood components that
 are not contributing to the likelihood.
 
 Default: TRUE}
 
-\item{show_values}{Logical, whether to display the likelihood values on the bars.
+\item{show_values}{Logical. TRUE/FALSE; whether to display the likelihood values on the bars.
 
 Default: FALSE}
 
@@ -85,7 +85,7 @@ A plot showing the value of likelihood components, optionally
 across fleets.
 }
 \description{
-Plot likelihood components as a horizontal bar chart.
+Plot likelihood components as a horizontal bar chart
 }
 \details{
 The \code{example_data} dataset is not currently compatible.

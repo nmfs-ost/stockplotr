@@ -18,7 +18,9 @@ plot_runs_test(
 \item{dat}{A tibble from \code{\link[=convert_output]{convert_output()}} with labels "index_observed"
 and "index_predicted".}
 
-\item{fleet}{Character vector. Fleet(s) to plot. Default: NULL (all fleets)}
+\item{fleet}{Character vector. Fleet(s) to plot.
+
+Default: NULL (all fleets)}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -32,7 +34,9 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 
 Default: TRUE}
 
-\item{ncol}{Number. Number of columns of panels. Default: NULL}
+\item{ncol}{Number. Number of columns of panels.
+
+Default: NULL}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,

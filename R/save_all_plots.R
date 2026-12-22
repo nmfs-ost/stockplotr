@@ -6,7 +6,7 @@
 #' plotting functions for greater customization of figures and tables.
 #'
 #' @inheritParams plot_spawning_biomass
-#' @param interactive Logical. Whether to prompt for interactive selections.
+#' @param interactive Logical. TRUE/FALSE; whether to prompt for interactive selections.
 #'
 #' Default: `r paste(deparse(formals(save_all_plots)[["interactive"]]), collapse = " ")`
 #'

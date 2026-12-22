@@ -21,7 +21,7 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{interactive}{Logical. Whether to prompt for interactive selections.
+\item{interactive}{Logical. TRUE/FALSE; whether to prompt for interactive selections.
 
 Default: FALSE}
 

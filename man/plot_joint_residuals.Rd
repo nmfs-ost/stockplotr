@@ -21,7 +21,9 @@ plot_joint_residuals(
 \item{dat}{A tibble from \code{\link[=convert_output]{convert_output()}} with labels "index_observed"
 and "index_predicted".}
 
-\item{fleet}{Character vector. Fleet(s) to plot. Default: NULL (all fleets)}
+\item{fleet}{Character vector. Fleet(s) to plot.
+
+Default: NULL (all fleets)}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").

@@ -31,7 +31,10 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{geom}{String. How the discards are drawn. Default: "line".
+\item{geom}{String. How the discards are drawn.
+
+Default: "line".
+
 Options: "line" draws the predicted discards as lines (with intervals as
 ribbons) and the observed discards as points, or the observed discards as
 lines when there are no predicted discards to show; "bar" draws the
@@ -90,22 +93,30 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 \item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
 If selecting >1 model, place them in a vector like c("model1", "model2").
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: "all"
 
-\item{predicted}{Logical. TRUE (Default) or FALSE; show the discards
+Options: "all" for all models, "NULL" for interactive selection when available.}
+
+\item{predicted}{Logical. TRUE/FALSE; show the discards
 predicted by the model as lines, with the observed discards as points, to
 show the fit to the observed discards. The predicted discards are shown
-only when they differ from the observed discards by more than \code{tolerance}.}
+only when they differ from the observed discards by more than \code{tolerance}.
+
+Default: TRUE.}
 
 \item{interval}{Number. Coverage of the intervals drawn as ribbons around
 the lines (e.g., 0.95), based on the observation error of the discards.
-NULL draws no intervals. Default: 0.95}
+NULL draws no intervals.
+
+Default: 0.95}
 
 \item{tolerance}{Number. The predicted discards are shown only when the
 range of their differences from the observed discards is more than this
 proportion of the largest observed discards, as in \code{\link[=plot_landings]{plot_landings()}}.
 Models that fit the discards almost exactly otherwise show two identical
-series. Use 0 to always show the predicted discards. Default: 0.001 (0.1\%)}
+series. Use 0 to always show the predicted discards.
+
+Default: 0.001 (0.1\%)}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,

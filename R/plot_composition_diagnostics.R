@@ -13,7 +13,9 @@
 #' adjusted input (`nsamp_adj`) and effective (`effn`) sample sizes in the
 #' `FIT_LEN_COMPS` and `FIT_AGE_COMPS` tables are used instead (as in
 #' `stockplotr::example_data`).
-#' @param show_years Logical. TRUE/FALSE; label each point with its year. Default: `r paste(deparse(formals(plot_composition_samples)[["show_years"]]), collapse = " ")`
+#' @param show_years Logical. TRUE/FALSE; label each point with its year.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_samples)[["show_years"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
@@ -182,7 +184,9 @@ plot_composition_samples <- function(
 #'
 #' @inheritParams plot_composition_distribution
 #' @param type String. Type of plot. Options: "qq" (normal quantile-quantile
-#' plot) or "histogram" (with a standard normal density overlaid). Default: `r paste(deparse(formals(plot_composition_residual_distribution)[["type"]]), collapse = " ")`
+#' plot) or "histogram" (with a standard normal density overlaid). 
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_residual_distribution)[["type"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
@@ -256,7 +260,9 @@ plot_composition_residual_distribution <- function(
 #'
 #' @inheritParams plot_composition_distribution
 #' @param by String. Summarize residuals by "bin" (age or length) or by
-#' "year". Default: `r paste(deparse(formals(plot_composition_residual_pattern)[["by"]]), collapse = " ")`
+#' "year".
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_residual_pattern)[["by"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'
@@ -353,11 +359,15 @@ plot_composition_residual_pattern <- function(
 #' in any other format accepted by [prepare_composition_data()] with
 #' `conditional = TRUE`.
 #' @param interval Number. Coverage of the intervals around the observed
-#' values. Default: `r paste(deparse(formals(plot_composition_andre)[["interval"]]), collapse = " ")`, corresponding to 90% intervals
+#' values.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_andre)[["interval"]]), collapse = " ")`, corresponding to 90% intervals
 #'
 #' @param flip Logical. TRUE/FALSE; put age (the mean age or its standard
 #' error) on the horizontal axis and length on the vertical axis, as in a
-#' growth curve. The default (FALSE) puts length on the horizontal axis,
+#' growth curve.
+#' 
+#' Default: `r paste(deparse(formals(plot_composition_residual_distribution)[["flip"]]), collapse = " ")`. The default (FALSE) puts length on the horizontal axis,
 #' as in r4ss.
 #'
 #' @returns A `ggplot2` object with one row of panels per year (and per sex

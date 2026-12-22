@@ -2,23 +2,41 @@
 #'
 #' @inheritParams plot_spawning_biomass
 #' @param facet Character vector. Column name or names used for faceting.
-#' "fleet" is always added on to any faceting selections. Default: `r paste(deparse(formals(plot_index)[["facet"]]), collapse = " ")`
+#' "fleet" is always added on to any faceting selections.
+#' 
+#' Default: `r paste(deparse(formals(plot_index)[["facet"]]), collapse = " ")`
+#' 
 #' Options may include, but is not limited to: "fleet", "year", "area", NULL
-#' @param unit_label String. Index of abundance/CPUE units, Default: `r paste(deparse(formals(plot_index)[["unit_label"]]), collapse = " ")`
+#' 
+#' @param unit_label String. Index of abundance/CPUE units.
+#' 
+#' Default: `r paste(deparse(formals(plot_index)[["unit_label"]]), collapse = " ")`
+#' 
 #' @param interval Number. Coverage of intervals around the observed index
 #' based on its observation error (e.g., 0.95), drawn as vertical lines.
-#' NULL draws no intervals. Default: `r paste(deparse(formals(plot_index)[["interval"]]), collapse = " ")`
+#' NULL draws no intervals.
+#' 
+#' Default: `r paste(deparse(formals(plot_index)[["interval"]]), collapse = " ")`
+#' 
 #' @param log Logical. TRUE/FALSE; plot the index on a log scale. Indices
 #' with lognormal errors are often easier to judge on a log scale, where the
-#' intervals are symmetric. Default: `r paste(deparse(formals(plot_index)[["log"]]), collapse = " ")`
+#' intervals are symmetric. 
+#' 
+#' Default: `r paste(deparse(formals(plot_index)[["log"]]), collapse = " ")`
+#' 
 #' @param relative Logical. TRUE/FALSE; divide each fleet's observed and
 #' predicted index (and intervals) by the mean of its observed index, and plot
 #' all fleets on one panel, colored by fleet. Indices with conflicting trends
 #' (data conflicts) are a common cause of poor fits and are easiest to see
 #' this way (`r4ss::SSplotIndices()` subplot 9). Any `group` other than
-#' "fleet" is added to `facet`. Default: `r paste(deparse(formals(plot_index)[["relative"]]), collapse = " ")`
+#' "fleet" is added to `facet`.
+#' 
+#' Default: `r paste(deparse(formals(plot_index)[["relative"]]), collapse = " ")`
+#' 
 #' @param focus Character vector. Column name or names used to filter data.
-#' (i.e. select names of fleets to zoom into the plot). Default = `r paste(deparse(formals(plot_index)[["focus"]]), collapse = " ")`
+#' (i.e. select names of fleets to zoom into the plot).
+#' 
+#' Default = `r paste(deparse(formals(plot_index)[["focus"]]), collapse = " ")`
 #'
 #' @returns A plot showing the expected and predicted index.
 #' @details Intervals assume lognormal observation errors, as in Stock

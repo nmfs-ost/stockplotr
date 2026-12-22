@@ -54,7 +54,7 @@ the reference line:
 \item input vector of labels - ref_line = c("msy", "target")
 }
 
-Default: "target"
+Default: "msy"
 
 Options: (including, but not limited to) "target", "msy", and "unfished"
 If the reference point is not found in the data, set ref_line = c("name" = value).}
@@ -76,7 +76,9 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 \item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
 If selecting >1 model, place them in a vector like c("model1", "model2").
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: "all"
+
+Options: "all" for all models, "NULL" for interactive selection when available.}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
@@ -94,7 +96,9 @@ Default: getwd()
 
 The folder is created within the path if it does not exist.}
 
-\item{ylab}{String. Y-axis label to show.}
+\item{ylab}{String. Y-axis label to show.
+
+Default: NULL}
 
 \item{...}{Arguments called from \link[ggplot2]{geom_line} or \link[ggplot2]{geom_point}}
 }

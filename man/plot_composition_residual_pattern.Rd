@@ -19,16 +19,24 @@ composition data (see \link{bigskate_lencomp}), or composition data in any other
 format accepted by \code{\link[=prepare_composition_data]{prepare_composition_data()}}.}
 
 \item{by}{String. Summarize residuals by "bin" (age or length) or by
-"year". Default: c("bin", "year")}
+"year".
+
+Default: c("bin", "year")}
 
 \item{comp_type}{String. Type of composition to keep when \code{dat} contains
-more than one. Options: "age", "length", or NULL (keep all). Default: NULL}
+more than one. Options: "age", "length", or NULL (keep all).
+
+Default: NULL}
 
 \item{fleet}{Character or numeric vector. Fleet(s) to keep, matching
 either the fleet name (e.g., "Fishery_current") or the fleet name with its
-partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets. Default: NULL}
+partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets.
 
-\item{ncol}{Number. Number of facet columns. NULL lets \code{ggplot2} choose. Default: NULL}
+Default: NULL}
+
+\item{ncol}{Number. Number of facet columns. NULL lets \code{ggplot2} choose.
+
+Default: NULL}
 
 \item{direction}{String. Order of the panels: "v" fills panels down each column
 and then across, so consecutive years are stacked vertically and cohorts
