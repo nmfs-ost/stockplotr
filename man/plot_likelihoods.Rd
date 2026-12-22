@@ -58,24 +58,23 @@ Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", 
 
 Default: NULL}
 
-\item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
-If selecting >1 model, place them in a vector like c("model1", "model2").
+\item{model}{Character vector. Model names to include in the plot. If NULL, model selection follows the interactive setting.
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: NULL}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 

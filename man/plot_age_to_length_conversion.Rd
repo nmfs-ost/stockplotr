@@ -42,29 +42,25 @@ Default: NULL
 If the interactive and >1 module_name is found, user will select the
 module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 
-\item{unit_label}{String. Spawning biomass unit as indicated from the data.
-When setting a unit of pounds please use one of the following keywords:
-"lbs", "pounds", "lb". For example "1000s of lbs" would still be recognized
-as pounds. Do not set unit_label to the desired order of magnitude, rather the
-unit label reflected in the data. Please refer to the argument \code{scale_amount}.
+\item{unit_label}{String. Units of the length values used in the plot.
 
-Default: NULL}
+Default: "cm"}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{...}{Arguments called from \link[ggridges]{geom_density_ridges}}
 }

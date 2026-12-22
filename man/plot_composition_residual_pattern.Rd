@@ -19,7 +19,7 @@ composition data (see \link{bigskate_lencomp}), or composition data in any other
 format accepted by \code{\link[=prepare_composition_data]{prepare_composition_data()}}.}
 
 \item{by}{String. Summarize residuals by "bin" (age or length) or by
-"year". Default: "bin"}
+"year". Default: c("bin", "year")}
 
 \item{comp_type}{String. Type of composition to keep when \code{dat} contains
 more than one. Options: "age", "length", or NULL (keep all). Default: NULL}

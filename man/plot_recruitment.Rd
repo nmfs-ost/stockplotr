@@ -38,7 +38,7 @@ Default: 1}
 
 \item{era}{String. Era of data.
 
-Default: "time"
+Default: NULL
 
 Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
@@ -55,7 +55,7 @@ Default: NULL}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -74,11 +74,11 @@ Default: "all" (all models). Set to NULL for interactive selection when availabl
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 }

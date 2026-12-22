@@ -21,7 +21,7 @@ composition data (see \link{bigskate_lencomp}), or composition data in any other
 format accepted by \code{\link[=prepare_composition_data]{prepare_composition_data()}}.}
 
 \item{value}{String. Value to plot. Options: "observed", "expected", or
-"pearson". Default: "observed"}
+"pearson". Default: c("observed", "pearson", "expected")}
 
 \item{comp_type}{String. Type of composition to keep when \code{dat} contains
 more than one. Options: "age", "length", or NULL (keep all). Default: NULL}

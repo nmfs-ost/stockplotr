@@ -72,7 +72,7 @@ Default: NULL}
 
 \item{era}{String. Era of data.
 
-Default: "time"
+Default: NULL
 
 Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
@@ -80,7 +80,7 @@ Options: "early", "time", "fore" (forecast), or NULL (all data)}
 kilograms to pounds. The default units match the default in the
 unit_label argument - 'mt'. -- Deprecate
 
-Default: \code{FALSE}}
+Default: lifecycle::deprecated()}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -105,23 +105,23 @@ Default: 1}
 \item{relative}{Logical. TRUE/FALSE; specify whether to set y-axis values relative to
 the ref_line value.
 
-Default: \code{FALSE}}
+Default: FALSE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{...}{Arguments called from \link[ggplot2]{geom_line} or \link[ggplot2]{geom_point}}
 }

@@ -19,7 +19,7 @@ composition data (see \link{bigskate_lencomp}), or composition data in any other
 format accepted by \code{\link[=prepare_composition_data]{prepare_composition_data()}}.}
 
 \item{type}{String. Type of plot. Options: "qq" (normal quantile-quantile
-plot) or "histogram" (with a standard normal density overlaid). Default: "qq"}
+plot) or "histogram" (with a standard normal density overlaid). Default: c("qq", "histogram")}
 
 \item{comp_type}{String. Type of composition to keep when \code{dat} contains
 more than one. Options: "age", "length", or NULL (keep all). Default: NULL}

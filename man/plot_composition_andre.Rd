@@ -19,7 +19,7 @@ in any other format accepted by \code{\link[=prepare_composition_data]{prepare_c
 \code{conditional = TRUE}.}
 
 \item{interval}{Number. Coverage of the intervals around the observed
-values. Default: 0.90, corresponding to 90\% intervals}
+values. Default: 0.9, corresponding to 90\% intervals}
 
 \item{flip}{Logical. TRUE/FALSE; put age (the mean age or its standard
 error) on the horizontal axis and length on the vertical axis, as in a

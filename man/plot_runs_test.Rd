@@ -30,7 +30,7 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{ncol}{Number. Number of columns of panels. Default: NULL}
 
@@ -38,11 +38,11 @@ Default: \code{FALSE}}
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 }
