@@ -1,16 +1,16 @@
 #' Plot selectivity
 #'
 #' @inheritParams plot_spawning_biomass
-#' 
-#' @param geom String. Type of plot to generate. 
+#'
+#' @param geom String. Type of plot to generate.
 #' Options are "line", "heatmap", or "ridge".
 #' Default: "line"
-#' 
+#'
 #' @param contours Numeric. Vector of contour level to plot on heatmap geom.
 #' If NULL, no contour lines are plotted. Only valid when `geom="heatmap"`
-#' 
+#'
 #' Default: NULL
-#' 
+#'
 #' @param unit_label units for length-based selectivity.
 #'
 #' Default: `r paste(deparse(formals(plot_selectivity)[["unit_label"]]), collapse = " ")`
@@ -36,7 +36,7 @@
 #' but the locally blocked rows are retained to preserve distinct time blocks.
 #' Heatmaps and ridge plots use wrapped facets for requested and detected
 #' indexing variables and separate panels for multiple models.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -71,7 +71,7 @@
 plot_selectivity <- function(
   dat,
   # type = "age",
-  geom="line",
+  geom = "line",
   contours = NULL,
   unit_label = NULL,
   group = NULL,
@@ -112,10 +112,14 @@ plot_selectivity <- function(
 
   # Calculate selectivity blocks from matching curves in adjacent available years.
   type <- if ("length_bins" %in% names(prepared_data) &&
-    any(!is.na(prepared_data$length_bins))) "length" else "age"
-  
+    any(!is.na(prepared_data$length_bins))) {
+    "length"
+  } else {
+    "age"
+  }
+
   bin <- if (type == "length") "length_bins" else "age"
-  
+
   block_indexes <- setdiff(
     unique(c(group, facet, check_grouping(prepared_data))),
     c("none", "year", "age", "length_bins", "block")
@@ -129,11 +133,11 @@ plot_selectivity <- function(
     ) |>
     dplyr::filter(!is.na(year), !is.na(.data[[bin]])) |>
     dplyr::arrange(year, .data[[bin]])
-  
+
   if (nrow(prepared_data) == 0) {
     cli::cli_abort("No selectivity estimates with non-missing years and {bin} were found.")
   }
- 
+
   selectivity_years <- range(prepared_data$year)
 
   supplied_blocks <- "block" %in% names(prepared_data) && any(!is.na(prepared_data$block))
@@ -215,8 +219,8 @@ plot_selectivity <- function(
       block = as.character(block),
       group_var = block
     )
-  
-  
+
+
   processed_data <- process_data(
     dat = prepared_data,
     group = "block",
@@ -257,7 +261,7 @@ plot_selectivity <- function(
 
   # Plot
   # TODO: left off here. Need to show fleets, models, other groupings
-  if(geom=="line"){
+  if (geom == "line") {
     final <- plot_timeseries(
       dat = prepared_data, # |> dplyr::filter(year == max(prepared_data$year, na.rm = TRUE)),
       x = bin,
@@ -272,12 +276,9 @@ plot_selectivity <- function(
       facet = facets
       # ...
     ) |>
-    add_grouped_legend() +
-    theme_noaa()
-
-
-  }else if(geom=="heatmap"){
-
+      add_grouped_legend() +
+      theme_noaa()
+  } else if (geom == "heatmap") {
     final <- plot_heatmap(
       dat = prepared_data,
       y = bin,
@@ -293,12 +294,10 @@ plot_selectivity <- function(
       contours = contours,
       ...
     ) +
-      ggplot2::guides(fill = ggplot2::guide_colorbar("Selectivity"), color="none") +
-      ggplot2::coord_cartesian(expand=0)+
+      ggplot2::guides(fill = ggplot2::guide_colorbar("Selectivity"), color = "none") +
+      ggplot2::coord_cartesian(expand = 0) +
       theme_noaa()
-
-  }else if(geom=="ridge"){
-
+  } else if (geom == "ridge") {
     final <- ggplot2::ggplot() +
       ggridges::geom_density_ridges(
         data = prepared_data,
@@ -306,12 +305,12 @@ plot_selectivity <- function(
           x = .data[[bin]],
           y = as.factor(.data[["block"]]),
           height = estimate,
-          fill=.data[["block"]],
-          color=.data[["block"]]
+          fill = .data[["block"]],
+          color = .data[["block"]]
         ),
-        alpha=0.5,
-        stat="identity"
-      )+
+        alpha = 0.5,
+        stat = "identity"
+      ) +
       ggplot2::scale_y_discrete(labels = scales::label_wrap(20))
 
     final <- add_grouped_legend(final) +
@@ -321,15 +320,13 @@ plot_selectivity <- function(
           "Age"
         ),
         y = "Block"
-      )+
-      facet_wrap_indexed(facets, scales="free_y") +
+      ) +
+      facet_wrap_indexed(facets, scales = "free_y") +
       theme_noaa()
-
   }
 
   # Make RDA
   if (make_rda) {
-
     selectivity.plot.type <- paste(stringr::str_to_sentence(geom), "plot")
 
     # Obtain relevant key quantities for captions/alt text

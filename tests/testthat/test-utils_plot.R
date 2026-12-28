@@ -140,7 +140,8 @@ test_that("model defaults retain all models when the environment is non-interact
   testthat::local_mocked_bindings(interactive = function() FALSE, .package = "base")
   for (interactive in c(TRUE, FALSE)) {
     selected <- stockplotr:::filter_interactive(
-      make_utils_plot_multimodel_data(), "model", interactive = interactive
+      make_utils_plot_multimodel_data(), "model",
+      interactive = interactive
     )
     expect_setequal(unique(selected$plot_data$model), c("model_one", "model_two"))
     expect_setequal(selected$selected, c("model_one", "model_two"))
@@ -167,7 +168,8 @@ test_that("all selects every model but remains a literal module name", {
 test_that("single-model selection and module selection retain their defaults", {
   dat <- make_utils_plot_multimodel_data()
   selected <- stockplotr:::filter_interactive(
-    dat, "model", interactive = FALSE, allow_multiple_selection = FALSE
+    dat, "model",
+    interactive = FALSE, allow_multiple_selection = FALSE
   )
   expect_equal(unique(selected$plot_data$model), "model_one")
   expect_equal(selected$selected, "model_one")
@@ -178,14 +180,16 @@ test_that("single-model selection and module selection retain their defaults", {
     .package = "utils"
   )
   selected <- stockplotr:::filter_interactive(
-    dat, "model", interactive = TRUE, allow_multiple_selection = FALSE
+    dat, "model",
+    interactive = TRUE, allow_multiple_selection = FALSE
   )
   expect_equal(unique(selected$plot_data$model), "model_two")
   expect_equal(selected$selected, "model_two")
 
   modules <- make_utils_plot_multimodule_data()
   selected <- stockplotr:::filter_interactive(
-    modules, "module_name", interactive = FALSE, allow_multiple_selection = TRUE
+    modules, "module_name",
+    interactive = FALSE, allow_multiple_selection = TRUE
   )
   expect_equal(unique(selected$plot_data$module_name), "TIME_SERIES")
 })
@@ -467,7 +471,8 @@ make_grouped_legend_data <- function() {
 
 test_that("grouped legends validate their plot and layer data", {
   expect_error(add_grouped_legend(list()), "must be a ggplot object")
-  expect_error(add_grouped_legend(ggplot2::ggplot() + ggplot2::geom_point()), "line, ribbon, or ridge")
+  expect_error(add_grouped_legend(ggplot2::ggplot() +
+    ggplot2::geom_point()), "line, ribbon, or ridge")
 
   dat <- make_grouped_legend_data()
   plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) +
@@ -542,7 +547,8 @@ test_that("grouped legends distinguish missing and overlapping fleet-block keys"
     )
   ) |>
     dplyr::mutate(y = x / 2, fleet_block_key = "original")
-  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) + ggplot2::geom_line()
+  plot <- ggplot2::ggplot(dat, ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_line()
   plot <- add_grouped_legend(plot)
   scale <- ggplot2::ggplot_build(plot)$plot$scales$get_scales("colour")
   entries <- plot$layers[[1]]$data |>

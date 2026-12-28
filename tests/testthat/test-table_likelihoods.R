@@ -149,8 +149,7 @@ test_that("table_likelihoods summarizes fleet totals by packaged model", {
 
     expect_s3_class(tbl, "gt_tbl")
     fleet_totals <- table_data[
-      table_data$label == "Total" & !is.na(table_data$fleet),
-      ,
+      table_data$label == "Total" & !is.na(table_data$fleet), ,
       drop = FALSE
     ]
     expect_gt(nrow(fleet_totals), 0)

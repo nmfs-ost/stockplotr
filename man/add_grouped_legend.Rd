@@ -19,8 +19,8 @@ only \code{plot_selectivity})
 }
 \examples{
 \dontrun{
-  plot <- plot_selectivity(example_data, geom="line")
-  plot <- add_grouped_legend(plot)+theme_noaa()
+plot <- plot_selectivity(example_data, geom = "line")
+plot <- add_grouped_legend(plot) + theme_noaa()
 }
 
 }

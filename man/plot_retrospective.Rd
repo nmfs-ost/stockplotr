@@ -89,59 +89,59 @@ group or facet by the function arguments. @seealso \code{\link[=process_data]{pr
 }
 \examples{
 \dontrun{
- ssb_est <- ss3_simple |>
-   dplyr::filter(
-     grepl("spawning_biomass|recruitment_deviations|spr", label),
-     !is.na(year),
-     abs(estimate) > 1e-7
-   )
+ssb_est <- ss3_simple |>
+  dplyr::filter(
+    grepl("spawning_biomass|recruitment_deviations|spr", label),
+    !is.na(year),
+    abs(estimate) > 1e-7
+  )
 
- peel_and_randomize <- function(data, peel){
-     data |> 
-         dplyr::group_by(module_name, label) |>
-         dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
-         dplyr::mutate(
-             estimate = dplyr::case_when(
-                 year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
-                 TRUE ~ estimate
-             ),
-             model=paste0("retro-", peel)
-         )
- }
+peel_and_randomize <- function(data, peel) {
+  data |>
+    dplyr::group_by(module_name, label) |>
+    dplyr::filter(year <= max(year, na.rm = TRUE) - peel) |>
+    dplyr::mutate(
+      estimate = dplyr::case_when(
+        year >= max(year, na.rm = TRUE) - 3 ~ estimate * rnorm(1),
+        TRUE ~ estimate
+      ),
+      model = paste0("retro-", peel)
+    )
+}
 
- data <- list(
-     retro_0 = ssb_est |> peel_and_randomize(0),
-     retro_1 = ssb_est |> peel_and_randomize(1),
-     retro_2 = ssb_est |> peel_and_randomize(2),
-     retro_3 = ssb_est |> peel_and_randomize(3),
-     retro_4 = ssb_est |> peel_and_randomize(4)
- )
+data <- list(
+  retro_0 = ssb_est |> peel_and_randomize(0),
+  retro_1 = ssb_est |> peel_and_randomize(1),
+  retro_2 = ssb_est |> peel_and_randomize(2),
+  retro_3 = ssb_est |> peel_and_randomize(3),
+  retro_4 = ssb_est |> peel_and_randomize(4)
+)
 
- retro_dat <- Reduce(dplyr::bind_rows, data)
+retro_dat <- Reduce(dplyr::bind_rows, data)
 
- plot_retrospective(
-   dat = retro_dat,
-   end_years = 0:-4,
-   quantity = "spawning_biomass",
-   show_end_year_points = TRUE
- )
- plot_retrospective(
-   dat = retro_dat,
-   end_years = 0:-4,
-   quantity = "spr",
-   show_end_year_points = TRUE,
-   interactive = FALSE,
-   module = "derived_quants"
- )
- plot_retrospective(
-   dat = retro_dat,
-   end_years = 0:-4,
-   quantity = "spr",
-   show_end_year_points = TRUE,
-   mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
-   interactive = FALSE,
-   module = "derived_quants"
- )
+plot_retrospective(
+  dat = retro_dat,
+  end_years = 0:-4,
+  quantity = "spawning_biomass",
+  show_end_year_points = TRUE
+)
+plot_retrospective(
+  dat = retro_dat,
+  end_years = 0:-4,
+  quantity = "spr",
+  show_end_year_points = TRUE,
+  interactive = FALSE,
+  module = "derived_quants"
+)
+plot_retrospective(
+  dat = retro_dat,
+  end_years = 0:-4,
+  quantity = "spr",
+  show_end_year_points = TRUE,
+  mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
+  interactive = FALSE,
+  module = "derived_quants"
+)
 }
 }
 \seealso{
