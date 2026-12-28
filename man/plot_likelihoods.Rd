@@ -26,24 +26,24 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{by_fleet}{Logical, whether to plot fleet specific likelihood
+\item{by_fleet}{Logical. TRUE/FALSE; whether to plot fleet specific likelihood
 components or not
 
 Default: FALSE}
 
-\item{summarise_fleets}{Logical, whether to aggregate fleet specific
+\item{summarise_fleets}{Logical. TRUE/FALSE; whether to aggregate fleet specific
 likelihood components into an additional "total" likelihood when plotting
 fleet specific likelihoods. Only applied when \code{by_fleet=TRUE}.
 
 Default: FALSE}
 
-\item{remove_zeros}{Logical, whether to remove likelihood components that
+\item{remove_zeros}{Logical. TRUE/FALSE; whether to remove likelihood components that
 are 0. This simplifies the plots by removing likelihood components that
 are not contributing to the likelihood.
 
 Default: TRUE}
 
-\item{show_values}{Logical, whether to display the likelihood values on the bars.
+\item{show_values}{Logical. TRUE/FALSE; whether to display the likelihood values on the bars.
 
 Default: FALSE}
 
@@ -58,24 +58,23 @@ Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", 
 
 Default: NULL}
 
-\item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
-If selecting >1 model, place them in a vector like c("model1", "model2").
+\item{model}{Character vector. Model names to include in the plot. If NULL, model selection follows the interactive setting.
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: NULL}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 
@@ -86,7 +85,7 @@ A plot showing the value of likelihood components, optionally
 across fleets.
 }
 \description{
-Plot likelihood components as a horizontal bar chart.
+Plot likelihood components as a horizontal bar chart
 }
 \details{
 The \code{example_data} dataset is not currently compatible.

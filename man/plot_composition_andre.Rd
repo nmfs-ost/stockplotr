@@ -19,18 +19,26 @@ in any other format accepted by \code{\link[=prepare_composition_data]{prepare_c
 \code{conditional = TRUE}.}
 
 \item{interval}{Number. Coverage of the intervals around the observed
-values. Default: 0.90, corresponding to 90\% intervals}
+values.
+
+Default: 0.9, corresponding to 90\% intervals}
 
 \item{flip}{Logical. TRUE/FALSE; put age (the mean age or its standard
 error) on the horizontal axis and length on the vertical axis, as in a
-growth curve. The default (FALSE) puts length on the horizontal axis,
+growth curve.
+
+Default: NULL. The default (FALSE) puts length on the horizontal axis,
 as in r4ss.}
 
 \item{fleet}{Character or numeric vector. Fleet(s) to keep, matching
 either the fleet name (e.g., "Fishery_current") or the fleet name with its
-partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets. Default: NULL}
+partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets.
 
-\item{ncol}{Number. Number of facet columns. NULL lets \code{ggplot2} choose. Default: NULL}
+Default: NULL}
+
+\item{ncol}{Number. Number of facet columns. NULL lets \code{ggplot2} choose.
+
+Default: NULL}
 }
 \value{
 A \code{ggplot2} object with one row of panels per year (and per sex

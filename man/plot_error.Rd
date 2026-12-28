@@ -32,7 +32,7 @@ Default: "estimate"}
 \item{geom}{String. Type of geom to use for plotting found in ggplot2 (e.g. "point",
 "line", etc.).
 
-Default: "line"
+Default: "point"
 
 Options: "point" and "area"}
 
@@ -58,7 +58,7 @@ Default: NULL}
 
 \item{hline}{Logical. TRUE/FALSE; indicate whether to place a horizontal line at 1
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{...}{Inherited arguments from internal functions from ggplot2::geom_xx}
 }

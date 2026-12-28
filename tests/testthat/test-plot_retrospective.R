@@ -12,6 +12,62 @@ count_geoms <- function(plot, build, geom) {
   })
 }
 
+create_retro_data <- function() {
+  expand.grid(year = 2018:2020, model = paste0("model", 1:3)) |>
+    dplyr::mutate(
+      estimate = seq_len(dplyr::n()) / 10,
+      estimate_lower = estimate - 0.1,
+      estimate_upper = estimate + 0.1
+    )
+}
+
+test_that("retrospective_recruitment generates plots without errors", {
+  prepared <- create_retro_data()
+  testthat::local_mocked_bindings(
+    check_data = function(...) NULL,
+    filter_data = function(...) prepared,
+    .package = "stockplotr"
+  )
+
+  expect_no_error(plot_retrospective_recruitment(prepared))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-2, relative = TRUE))
+  expect_no_error(plot_retrospective_recruitment(prepared, end_years = 0:-10, relative = FALSE, interactive = FALSE))
+
+})
+
+test_that("squid plot labels each cohort at the appropriate endpoint", {
+  
+  prepared <- create_retro_data()
+  testthat::local_mocked_bindings(
+    check_data = function(...) NULL,
+    filter_data = function(...) prepared,
+    .package = "stockplotr"
+  )
+
+  for (relative in c(FALSE, TRUE)) {
+    plot <- plot_retrospective_recruitment(prepared, end_years = 0:-2, relative = relative, interactive = FALSE)
+
+    built <- ggplot2::ggplot_build(plot)
+    label_layer <- which(vapply(plot$layers, function(layer) {
+      inherits(layer$geom, "GeomTextRepel")
+    }, logical(1)))
+    labels <- built$data[[label_layer]]
+    labels <- labels[labels$label != "", ]
+    points <- built$data[[2]]
+
+    expect_setequal(labels$label, as.character(2018:2020))
+    expect_equal(nrow(labels), 3)
+    for (index in seq_len(nrow(labels))) {
+      matching_points <- points[points$colour == labels$colour[index], ]
+      endpoint <- if (relative) which.min(matching_points$x) else which.max(matching_points$x)
+      nudge <- if (relative) -0.25 else 0.25
+      expect_equal(labels$x[index] - nudge, matching_points$x[endpoint])
+      expect_equal(labels$y[index], matching_points$y[endpoint])
+    }
+  }
+})
+
 test_that("plot_retrospective with SS3 models", {
   x <- list()
   for (y in 0:-5) {

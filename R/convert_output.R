@@ -16,7 +16,7 @@
 #'
 #' @param models Character vector. Assessment model used in evaluation
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(convert_output)[["models"]]), collapse = " ")`
 #'
 #' Options: "ss3", "bam", "fims", "rceattle"
 #'
@@ -31,7 +31,7 @@
 #'  names in the output. For example, if fleet names in the model are 1, 2, 3
 #'  then fleet_names = c("fleet1" = 1, "fleet2" = 2, "fleet3" = 3).
 #'
-#'  Default: NULL
+#'  Default: `r paste(deparse(formals(convert_output)[["fleet_names"]]), collapse = " ")`
 #'
 #' Should match length of `files` if >1 model.
 #'
@@ -39,7 +39,7 @@
 #' saved file name is not indicated, the file will be saved as "std_output.rda"
 #' in the file path provided.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(convert_output)[["save_dir"]]), collapse = " ")`
 #'
 #' @author Samantha Bredeck
 #'

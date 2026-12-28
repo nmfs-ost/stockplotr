@@ -376,7 +376,7 @@ fill_in_kqs <- function(df, ...) {
 #'
 #' @param dir String directory to write "key_quantities.csv" to.
 #'
-#' DEFAULT: getwd()
+#' DEFAULT: `r paste(deparse(formals(export_kqs)[["dir"]]), collapse = " ")`
 #'
 #' @returns Exports a file based on key quantities template, with values
 #' added next to the names of the key quantities specified as ellipsis
@@ -430,7 +430,7 @@ export_kqs <- function(..., dir = getwd()) {
 #'
 #' @param dir String directory to write "captions_alt_text.csv" to.
 #'
-#' DEFAULT: getwd()
+#' DEFAULT: `r paste(deparse(formals(insert_kqs)[["dir"]]), collapse = " ")`
 #'
 #' @returns Exports a file ("captions_alt_text.csv") containing captions
 #' and alternative text for figures and tables, with key quantities inserted
@@ -545,11 +545,11 @@ insert_kqs <- function(..., dir = getwd()) {
 #' alternative text for the object
 #' @param dir Path. Directory to where the rda will be saved
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(create_rda)[["dir"]]), collapse = " ")`
 #'
 #' @param ref_line String. Reference line value
 #'
-#' Default: "msy"
+#' Default: `r paste(deparse(formals(create_rda)[["ref_line"]]), collapse = " ")`
 #'
 #' Options: Including, but not limited to: "msy", "target", "unfished"
 #'
@@ -557,7 +557,7 @@ insert_kqs <- function(..., dir = getwd()) {
 #' shown on the y axis. For example, scale_amount = 100 would scale down a value
 #' from 500,000 --> 5,000. This scale will be reflected in the y axis label.
 #'
-#' Default: 1
+#' Default: `r paste(deparse(formals(create_rda)[["scale_amount"]]), collapse = " ")`
 #'
 #' @param table_df Data frame. The data frame that the table will be made into for purposes
 #' of exporting a latex formatted table.
@@ -622,15 +622,15 @@ create_rda <- function(
 #' labels are found in the "label" column of the "captions_alt_text.csv" file
 #' and are used to link the figure or table with its caption/alt text.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(extract_caps_alttext)[["topic_label"]]), collapse = " ")`
 #'
 #' @param fig_or_table String. Indicates whether the plot is a figure or table.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(extract_caps_alttext)[["fig_or_table"]]), collapse = " ")`
 #'
 #' @param dir Path. The directory containing the "captions_alt_text.csv" file.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(extract_caps_alttext)[["dir"]]), collapse = " ")`
 #'
 #' @returns A figure's caption and alternative text, in a list, or a table's caption.
 #' @seealso [export_rda()], [create_rda()]
@@ -696,36 +696,36 @@ extract_caps_alttext <- function(topic_label = NULL,
 #'
 #' @param object Object. The final figure (ggplot) or table (flextable) object.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["object"]]), collapse = " ")`
 #'
 #' @param caps_alttext Data frame or list. The object containing a figure's caption and alternative
 #' text, in a list, or a table's caption, likely generated with
 #' stockplotr::extract_caps_alttext().
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["caps_alttext"]]), collapse = " ")`
 #'
 #' @param figures_tables_dir Path. If the user has already created folders containing
 #' figures and tables ("figures" and "tables"), figures_tables_dir represents
 #' the location of these folders. Otherwise, these two folders will be created
 #' automatically, then used to store the exported rda files.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["figures_tables_dir"]]), collapse = " ")`
 #'
 #' @param topic_label String. Figure or table label. These
 #' labels are found in the "label" column of the "captions_alt_text.csv" file
 #' and are used to link the figure or table with its caption/alt text.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["topic_label"]]), collapse = " ")`
 #'
 #' @param fig_or_table String. Indicates whether the plot is a figure or table.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["fig_or_table"]]), collapse = " ")`
 #'
 #' Options: "figure", "table"
 #'
 #' @param latex_table Table object. The object containing a LaTeX-based table.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(export_rda)[["latex_table"]]), collapse = " ")`
 #'
 #' @returns An rda file with a figure's ggplot, caption, and alternative text, or
 #' a table's gt-based table, caption, and LaTeX-based table.

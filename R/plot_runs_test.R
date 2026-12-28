@@ -7,8 +7,12 @@
 #' @inheritParams plot_index
 #' @param dat A tibble from [convert_output()] with labels "index_observed"
 #' and "index_predicted".
-#' @param fleet Character vector. Fleet(s) to plot. Default: NULL (all fleets)
-#' @param ncol Number. Number of columns of panels. Default: NULL
+#' @param fleet Character vector. Fleet(s) to plot.
+#' 
+#' Default: `r paste(deparse(formals(plot_runs_test)[["fleet"]]), collapse = " ")` (all fleets)
+#' @param ncol Number. Number of columns of panels.
+#' 
+#' Default: `r paste(deparse(formals(plot_runs_test)[["ncol"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
 #'

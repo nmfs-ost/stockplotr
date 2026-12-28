@@ -44,15 +44,11 @@ Default: NULL}
 
 \item{era}{String. Era of data.
 
-Default: "time"
+Default: NULL
 
 Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
-\item{geom}{String. Geom used for the plot.
-
-Default: "line".
-
-Options: "line", "point", or "area"}
+\item{geom}{String. Geom used for the plot. Options: "line", "point", or "area".}
 
 \item{group}{String. Single column that groups the data.
 
@@ -74,7 +70,7 @@ Default: 1}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{allow_multiple_models}{Logical. Whether to allow multiple models.
 When FALSE and \code{model} is NULL, one model is selected interactively or the

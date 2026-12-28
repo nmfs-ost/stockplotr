@@ -29,7 +29,7 @@ alternative text for the object}
 
 \item{dir}{Path. Directory to where the rda will be saved
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 
 \item{ref_line}{String. Reference line value
 

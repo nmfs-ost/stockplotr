@@ -19,7 +19,7 @@ Default: NULL}
 
 \item{dir}{Path. The directory containing the "captions_alt_text.csv" file.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 A figure's caption and alternative text, in a list, or a table's caption.

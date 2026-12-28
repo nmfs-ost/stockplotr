@@ -4,14 +4,14 @@
 #' @param facet Character vector. Column name or names used for faceting.
 #' Set facet = "none" to summarize the data in a single plot.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["facet"]]), collapse = " ")`
 #'
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none",
 #' NULL
 #'
 #' @param unit_label String. Abundance units
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["unit_label"]]), collapse = " ")`
 #'
 #' @param scale_amount Number. A number describing how much to scale down the abundance at
 #' age. Please choose a value ranging from 1-1,000,000,000 (one billion) in orders
@@ -20,38 +20,38 @@
 #' hundreds of fish (if "fish" was the unit_label). This scale will be reflected
 #' in the legend label if proportional is set to FALSE.
 #'
-#' Default: 1,000
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["scale_amount"]]), collapse = " ")`
 #'
 #' @param proportional Logical. TRUE/FALSE; set size of points relative to z when TRUE, point
 #' size are relative to one another while when set to FALSE, point size
 #' is relative to z
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["proportional"]]), collapse = " ")`
 #'
 #' @param module (Optional) A string indicating the module_name found in `dat$module_name`.
 #' If selecting >1 module, place them in a vector like c("module1", "module2").
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["module"]]), collapse = " ")`
 #'
 #' If the interactive and >1 module_name is found, user will select the
 #' module_name in the console. @seealso [filter_data()]
 #' @param model Character vector. (Optional) Model name found in `dat$model`.
 #' If selecting >1 model, place them in a vector like c("model1", "model2").
 #'
-#' Default: "all" (all models). Set to NULL for interactive selection when available.
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["model"]]), collapse = " ")` (all models). Set to NULL for interactive selection when available.
 #' @param interactive A logical value indicating if the environment is interactive.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["interactive"]]), collapse = " ")`
 #' @param make_rda Logical. TRUE/FALSE; indicate whether to produce an .rda file containing
 #' a list with the figure/table, caption, and alternative text (if figure). If TRUE,
 #' the .rda will be exported to the folder indicated in the argument "rda_dir".
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["make_rda"]]), collapse = " ")`
 #'
 #' @param figures_dir Path. Folder containing the generated .rda files
 #' ("rda_files") that will be created if the argument `make_rda` = TRUE.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(plot_abundance_at_age)[["figures_dir"]]), collapse = " ")`
 #'
 #' @returns A plot showing total abundance (or numbers) at age.
 

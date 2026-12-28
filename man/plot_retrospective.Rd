@@ -27,7 +27,7 @@ in \code{ref_line} is used to plot a reference line or calculate relative spawni
 year present in \code{dat}, should be treated as the final year for each
 model. Should be <= 0.
 
-Default: 0}
+Default: NULL}
 
 \item{quantity}{String. Assessment quantity to plot (e.g., spawning biomass,
 biomass, recruitment, etc.). Should correspond to an existing \verb{plot_*} function.
@@ -54,11 +54,11 @@ Default: "model"}
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 
@@ -88,29 +88,61 @@ use them in groupings and/or facetting, but will prioritize the defined
 group or facet by the function arguments. @seealso \code{\link[=process_data]{process_data()}}.
 }
 \examples{
-plot_retrospective(
-  dat = ss3_simple,
-  end_years = 0:-5,
-  quantity = "spawning_biomass",
-  show_end_year_points = TRUE
-)
-plot_retrospective(
-  dat = ss3_simple,
-  end_years = 0:-5,
-  quantity = "spr",
-  show_end_year_points = TRUE,
-  interactive = FALSE,
-  module = "derived_quants"
-)
-plot_retrospective(
-  dat = ss3_simple,
-  end_years = 0:-5,
-  quantity = "spr",
-  show_end_year_points = TRUE,
-  mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
-  interactive = FALSE,
-  module = "derived_quants"
-)
+\dontrun{
+ ssb_est <- ss3_simple |>
+   dplyr::filter(
+     grepl("spawning_biomass|recruitment_deviations|spr", label),
+     !is.na(year),
+     abs(estimate) > 1e-7
+   )
+
+ peel_and_randomize <- function(data, peel){
+     data |> 
+         dplyr::group_by(module_name, label) |>
+         dplyr::filter(year <= max(year, na.rm=TRUE) - peel) |> 
+         dplyr::mutate(
+             estimate = dplyr::case_when(
+                 year >= max(year, na.rm=TRUE)-3 ~ estimate*rnorm(1),
+                 TRUE ~ estimate
+             ),
+             model=paste0("retro-", peel)
+         )
+ }
+
+ data <- list(
+     retro_0 = ssb_est |> peel_and_randomize(0),
+     retro_1 = ssb_est |> peel_and_randomize(1),
+     retro_2 = ssb_est |> peel_and_randomize(2),
+     retro_3 = ssb_est |> peel_and_randomize(3),
+     retro_4 = ssb_est |> peel_and_randomize(4)
+ )
+
+ retro_dat <- Reduce(dplyr::bind_rows, data)
+
+ plot_retrospective(
+   dat = retro_dat,
+   end_years = 0:-4,
+   quantity = "spawning_biomass",
+   show_end_year_points = TRUE
+ )
+ plot_retrospective(
+   dat = retro_dat,
+   end_years = 0:-4,
+   quantity = "spr",
+   show_end_year_points = TRUE,
+   interactive = FALSE,
+   module = "derived_quants"
+ )
+ plot_retrospective(
+   dat = retro_dat,
+   end_years = 0:-4,
+   quantity = "spr",
+   show_end_year_points = TRUE,
+   mohns_rho = c(0.023, 0.01, 1.25, 0.845, 0.068),
+   interactive = FALSE,
+   module = "derived_quants"
+ )
+}
 }
 \seealso{
 \code{\link[=convert_output]{convert_output()}}, \code{\link[=plot_timeseries]{plot_timeseries()}}, \code{\link[=calculate_reference_point]{calculate_reference_point()}}, \code{\link[=reference_line]{reference_line()}}, \code{\link[=filter_data]{filter_data()}}, \code{\link[=process_data]{process_data()}}, \code{\link[=export_kqs]{export_kqs()}}, \code{\link[=insert_kqs]{insert_kqs()}}, \code{\link[=create_rda]{create_rda()}}

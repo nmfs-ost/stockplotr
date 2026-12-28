@@ -21,14 +21,14 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
+\item{interactive}{Logical. TRUE/FALSE; whether to prompt for interactive selections.
 
-Default: \code{FALSE}}
+Default: FALSE}
 
 \item{figures_tables_dir}{Path. Directory where the rda files are saved,
 in "figures" and "tables" folders that are created if needed.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 
 \item{plot_recruitment_options}{List. List object of parameter values to pass
 directly to the \code{plot_recruitment} function. All default parameters for the

@@ -6,15 +6,15 @@
 #' is set to false. If true, dependent on your data, a
 #' option menu will pop-up.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(plot_stock_recruitment)[["interactive"]]), collapse = " ")`
 #'
 #' @param spawning_biomass_label String. Units for spawning biomass
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_stock_recruitment)[["spawning_biomass_label"]]), collapse = " ")`
 #'
 #' @param recruitment_label String. Units for recruitment
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_stock_recruitment)[["recruitment_label"]]), collapse = " ")`
 #'
 #' @returns A plot showing the stock recruitment relationship.
 #'

@@ -107,7 +107,7 @@ create_latex_table <- function(data,
 #' @param index_variables Character vector. The index_variables vector created within process_table
 #' @param id_group String. The identifying index variable as a string
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(check_label_differences)[["id_group"]]), collapse = " ")`
 
 check_label_differences <- function(dat, index_variables, id_group = NULL) {
   # Loop over model to perform checks if the model columns are identical
