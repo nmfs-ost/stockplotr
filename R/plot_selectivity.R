@@ -47,16 +47,25 @@
 #'
 #' @examples
 #' plot_selectivity(
-#'   dat = stockplotr::example_data,
+#'   dat = stockplotr::ss3_simple,
 #'   interactive = TRUE,
-#'   module = "AGE_SELEX",
+#'   module = "sizeselex",
+#'   unit_label = "cm",
 #'   make_rda = FALSE
 #' )
 #' plot_selectivity(
-#'   dat = stockplotr::example_data,
-#'   module = "LEN_SELEX",
-#'   unit_label = "cm",
+#'   dat = stockplotr::ss3_simple,
+#'   geom = "heatmap",
+#'   module = "ageselex",
 #'   contours = c(0.1, 0.5, 0.99),
+#'   make_rda = FALSE
+#' )
+#' plot_selectivity(
+#'   dat = stockplotr::ss3_simple,
+#'   geom = "ridge",
+#'   interactive = TRUE,
+#'   module = "sizeselex",
+#'   unit_label = "cm",
 #'   make_rda = FALSE
 #' )
 plot_selectivity <- function(
