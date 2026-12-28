@@ -28,7 +28,9 @@ returned from \link[stockplotr]{convert_output}.
 If inputting a list of tibbles, the first tibble's reference point defined
 in \code{ref_line} is used to plot a reference line or calculate relative spawning biomass.}
 
-\item{unit_label}{String. Index of abundance/CPUE units, Default: NULL}
+\item{unit_label}{String. Index of abundance/CPUE units.
+
+Default: NULL}
 
 \item{group}{String. Single column that groups the data.
 
@@ -38,12 +40,15 @@ Default: NULL
 Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL}
 
 \item{facet}{Character vector. Column name or names used for faceting.
-"fleet" is always added on to any faceting selections. Default: NULL
+"fleet" is always added on to any faceting selections.
+
+Default: NULL
+
 Options may include, but is not limited to: "fleet", "year", "area", NULL}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{module}{Character vector. (Optional) Module name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -56,35 +61,45 @@ module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 \item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
 If selecting >1 model, place them in a vector like c("model1", "model2").
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: "all"
+
+Options: "all" for all models, "NULL" for interactive selection when available.}
 
 \item{focus}{Character vector. Column name or names used to filter data.
-(i.e. select names of fleets to zoom into the plot). Default = NULL}
+(i.e. select names of fleets to zoom into the plot).
+
+Default = NULL}
 
 \item{interval}{Number. Coverage of intervals around the observed index
 based on its observation error (e.g., 0.95), drawn as vertical lines.
-NULL draws no intervals. Default: 0.95}
+NULL draws no intervals.
+
+Default: 0.95}
 
 \item{log}{Logical. TRUE/FALSE; plot the index on a log scale. Indices
 with lognormal errors are often easier to judge on a log scale, where the
-intervals are symmetric. Default: FALSE}
+intervals are symmetric.
+
+Default: FALSE}
 
 \item{relative}{Logical. TRUE/FALSE; divide each fleet's observed and
 predicted index (and intervals) by the mean of its observed index, and plot
 all fleets on one panel, colored by fleet. Indices with conflicting trends
 (data conflicts) are a common cause of poor fits and are easiest to see
 this way (\code{r4ss::SSplotIndices()} subplot 9). Any \code{group} other than
-"fleet" is added to \code{facet}. Default: FALSE}
+"fleet" is added to \code{facet}.
+
+Default: FALSE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 

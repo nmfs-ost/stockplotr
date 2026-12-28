@@ -3,7 +3,7 @@
 #' @inheritParams plot_spawning_biomass
 #' @param unit_label String. Units for recruitment
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_recruitment)[["unit_label"]]), collapse = " ")`
 #'
 #' @returns A plot showing recruitment over time.
 #'

@@ -4,7 +4,7 @@
 #'
 #' @param discrete Logical. TRUE/FALSE; indicate whether the color or fill aesthetic is discrete.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(theme_noaa)[["discrete"]]), collapse = " ")`
 #'
 #' @param ... Arguments passed to `ggplot2::theme()`.
 #'

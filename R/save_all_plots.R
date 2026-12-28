@@ -6,31 +6,35 @@
 #' plotting functions for greater customization of figures and tables.
 #'
 #' @inheritParams plot_spawning_biomass
+#' @param interactive Logical. TRUE/FALSE; whether to prompt for interactive selections.
+#'
+#' Default: `r paste(deparse(formals(save_all_plots)[["interactive"]]), collapse = " ")`
+#'
 #' @param figures_tables_dir Path. Directory where the rda files are saved,
 #' in "figures" and "tables" folders that are created if needed.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(save_all_plots)[["figures_tables_dir"]]), collapse = " ")`
 #'
 #' @param plot_recruitment_options List. List object of parameter values to pass
 #' directly to the `plot_recruitment` function. All default parameters for the
 #' `plot_recruitment` function, except for `dat`, can be overridden with this list
 #' object.
 #'
-#' Default: list(module = "TIME_SERIES")
+#' Default: `r paste(deparse(formals(save_all_plots)[["plot_recruitment_options"]]), collapse = " ")`
 #'
 #' @param plot_natural_mortality_options List. List object of parameter values to pass
 #' directly to the `plot_natural_mortality_options` function. All default parameters for the
 #' `plot_natural_mortality_options` function, except for `dat`, can be overridden with this list
 #' object.
 #'
-#' Default: list(module = "Natural_Mortality")
+#' Default: `r paste(deparse(formals(save_all_plots)[["plot_natural_mortality_options"]]), collapse = " ")`
 #'
 #' @param table_total_catch_options List. List object of parameter values to pass
 #' directly to the `table_total_catch_options` function. All default parameters for the
 #' `table_total_catch_options` function, except for `dat`, can be overridden with this list
 #' object.
 #'
-#' Default: list(module = "TIME_SERIES")
+#' Default: `r paste(deparse(formals(save_all_plots)[["table_total_catch_options"]]), collapse = " ")`
 #'
 #' ... Additional list objects of parameter values to pass directly to corresponding
 #' plot or table functions. Parameter names should follow the naming convention

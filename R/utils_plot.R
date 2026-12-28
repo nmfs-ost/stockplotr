@@ -8,34 +8,34 @@
 #'  the target label from \link[stockplotr]{filter_data}
 #' @param x String. Column name of data used to plot on the x-axis
 #'
-#' Default: "year"
+#' Default: `r paste(deparse(formals(plot_timeseries)[["x"]]), collapse = " ")`
 #' @param y String. Column name of data used to plot on the y-axis
 #'
-#' Default: "estimate"
+#' Default: `r paste(deparse(formals(plot_timeseries)[["y"]]), collapse = " ")`
 #'
 #' @param geom String. Type of geom to use for plotting found in ggplot2 (e.g. "point",
 #' "line", etc.).
 #'
-#' Default: "line"
+#' Default: `r paste(deparse(formals(plot_timeseries)[["geom"]]), collapse = " ")`
 #'
 #' Options: "point" and "area"
 #' @param xlab String. X-axis label
 #'
-#' Default: "Year"
+#' Default: `r paste(deparse(formals(plot_timeseries)[["xlab"]]), collapse = " ")`
 #' @param ylab String. Y-axis label. If NULL, it will be set to the name
 #'  of `y`.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_timeseries)[["ylab"]]), collapse = " ")`
 #' @param group String. Single column that groups the data.
 #' Currently can only have one level of grouping.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_timeseries)[["group"]]), collapse = " ")`
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #'
 #' @param facet Character vector. Column name or names used for faceting
 #' (e.g. "year", "area", etc.)
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_timeseries)[["facet"]]), collapse = " ")`
 #' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
 #'
 #'
@@ -255,9 +255,16 @@ plot_timeseries <- function(
 #' Create plot with error
 #'
 #' @inheritParams plot_timeseries
+#' @param geom String. Type of geom to use for plotting found in ggplot2 (e.g. "point",
+#' "line", etc.).
+#'
+#' Default: `r paste(deparse(formals(plot_error)[["geom"]]), collapse = " ")`
+#'
+#' Options: "point" and "area"
+#'
 #' @param hline Logical. TRUE/FALSE; indicate whether to place a horizontal line at 1
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(plot_error)[["hline"]]), collapse = " ")`
 #' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
 #'
 #' @returns Create a plot with error for a stock assessment report.
@@ -328,33 +335,33 @@ plot_error <- function(
 #' @inheritParams plot_timeseries
 #' @param y String. Column name of data used to plot on the y-axis
 #'
-#' Default: "age"
+#' Default: `r paste(deparse(formals(plot_aa)[["y"]]), collapse = " ")`
 #' @param z String. Column name of data used to control the size of the
 #' bubbles
 #'
-#' Default: "estimate"
+#' Default: `r paste(deparse(formals(plot_aa)[["z"]]), collapse = " ")`
 #' @param label String. Label for the size of the bubbles
 #'
-#' Default: "Abundance"
+#' Default: `r paste(deparse(formals(plot_aa)[["label"]]), collapse = " ")`
 #'
 #' @param xlab String. X-axis label
 #'
-#' Default: "Year"
+#' Default: `r paste(deparse(formals(plot_aa)[["xlab"]]), collapse = " ")`
 #' @param ylab String. Y-axis label
 #'
-#' Default: "Age"
+#' Default: `r paste(deparse(formals(plot_aa)[["ylab"]]), collapse = " ")`
 #' @param facet Character vector. Column name or names used for faceting.
 #' It is not recommended to include more than one facet due to the complexity
 #' of the plot.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_aa)[["facet"]]), collapse = " ")`
 #'
 #' Options: Including, but not limited to: "sex", "area", "fleet"
 #' @param proportional Logical. TRUE/FALSE; set size of points relative to z when TRUE, point
 #' size are relative to one another while when set to FALSE, point size
 #' is relative to z
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(plot_aa)[["proportional"]]), collapse = " ")`
 #' @param ... Inherited arguments from internal functions from
 #' \link[ggplot2]{geom_point}
 #'
@@ -661,18 +668,19 @@ cap_first_letter <- function(s) {
 #' Filter data for input into aesthetics for ggplot2
 #'
 #' @inheritParams plot_spawning_biomass
+#' @param geom String. Geom used for the plot. Options: "line", "point", or "area".
 #' @param label_name String. Name of the label used to filter
 #' the data.
 #' @param model Character vector. Model names to retain, or "all" to retain
 #' all models when multiple models are allowed. If NULL, selection is interactive
 #' when possible and otherwise defaults to all models when allowed, or the first.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(filter_data)[["model"]]), collapse = " ")`
 #' @param allow_multiple_models Logical. Whether to allow multiple models.
 #' When FALSE and `model` is NULL, one model is selected interactively or the
 #' first is used in non-interactive mode.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(filter_data)[["allow_multiple_models"]]), collapse = " ")`
 #'
 #' @returns a data frame that is preformatted for plotting with ggplot2.
 #' @export
@@ -832,6 +840,10 @@ get_id <- function(dat) {
 #' Calculate reference value point
 #'
 #' @inheritParams plot_spawning_biomass dat lbs
+#' @param lbs `r lifecycle::badge('deprecated')` Logical. Whether to convert values from kilograms to pounds.
+#'
+#' Default: `r paste(deparse(formals(calculate_reference_point)[["lbs"]]), collapse = " ")`
+#'
 #' @param reference_name String. Name of the reference point (e.g. "spawning biomass msy")
 #'
 #' @returns the value of the reference point name found in the dat file.
@@ -979,9 +991,9 @@ check_grouping <- function(dat) {
 #' @inheritParams plot_timeseries
 #' @param observed_label String. Label used to filter the observed data
 #'
-#' Default: "observed"
+#' Default: `r paste(deparse(formals(plot_obsvpred)[["observed_label"]]), collapse = " ")`
 #' @param predicted_label String. Label used to filter the predicted data
-#' Default: "predicted"
+#' Default: `r paste(deparse(formals(plot_obsvpred)[["predicted_label"]]), collapse = " ")`
 #'
 #' @returns A plot of observed vs. predicted data for a stock assessment report.
 #' @export
@@ -1251,15 +1263,15 @@ add_reference_line <- function(
 #' selection is allowed and the first value otherwise. In the interactive model
 #' menu, selecting specific models overrides the preselected "all" option.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(filter_interactive)[["column_value"]]), collapse = " ")`
 #'
 #' @param interactive Logical. indicate whether the environment is interactive.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(filter_interactive)[["interactive"]]), collapse = " ")`
 #'
 #' @param allow_multiple_selection Logical. Whether to allow the selection of multiple inputs.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(filter_interactive)[["allow_multiple_selection"]]), collapse = " ")`
 #'
 #' @return List. filtered data.frame (`plot_data`) and selected option(`selected`).
 #'
@@ -1351,27 +1363,26 @@ filter_interactive <- function(
 #'  the target label from \link[stockplotr]{filter_data}
 #' @param x String. Column name of data used to plot on the x-axis
 #'
-#' Default: "year"
+#' Default: `r paste(deparse(formals(plot_density)[["x"]]), collapse = " ")`
 #' @param y String. Column name of data used to plot on the y-axis
 #'
-#' Default: "estimate"
+#' Default: `r paste(deparse(formals(plot_density)[["y"]]), collapse = " ")`
 #' @param xlab String. X-axis label
 #'
-#' Default: "Year"
+#' Default: `r paste(deparse(formals(plot_density)[["xlab"]]), collapse = " ")`
 #' @param ylab String. Y-axis label. If NULL, it will be set to the name
 #'  of `y`.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_density)[["ylab"]]), collapse = " ")`
 #' @param group String. Single column that groups the data.
 #' Currently can only have one level of grouping.
 #'
-#' Default: NULL
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #'
 #' @param facet Character vector. Column name or names used for faceting
 #' (e.g. "year", "area", etc.)
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_density)[["facet"]]), collapse = " ")`
 #' @param n_length_bins Integer. Number of length bins for the density plot.
 #' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
 #'

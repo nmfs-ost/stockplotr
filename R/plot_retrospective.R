@@ -9,28 +9,28 @@
 #' year present in `dat`, should be treated as the final year for each
 #' model. Should be <= 0.
 #'
-#' Default: 0
+#' Default: `r paste(deparse(formals(plot_retrospective)[["end_years"]]), collapse = " ")`
 #'
 #' @param quantity String. Assessment quantity to plot (e.g., spawning biomass,
 #' biomass, recruitment, etc.). Should correspond to an existing `plot_*` function.
 #'
-#' Default: "spawning_biomass"
+#' Default: `r paste(deparse(formals(plot_retrospective)[["quantity"]]), collapse = " ")`
 #'
 #' @param show_end_year_points Logical. Whether to add points at the terminal year
 #' for each model peel.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(plot_retrospective)[["show_end_year_points"]]), collapse = " ")`
 #'
 #' @param mohns_rho Numeric. Externally calculated value(s) of Mohn's rho. Should be
 #' either a single value or of length `end_years-1`. Value of NULL disables
 #' reporting Mohn's rho statistic on plot. If vector, names of vector entries should
 #' match with model names.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(plot_retrospective)[["mohns_rho"]]), collapse = " ")`
 #'
 #' @param group String. Single column that groups the data.
 #'
-#' Default: "model"
+#' Default: `r paste(deparse(formals(plot_retrospective)[["group"]]), collapse = " ")`
 #'
 #' @return A plot showing values of an assessment quantity across different
 #' retrospective peels.
@@ -267,29 +267,33 @@ plot_retrospective <- function(
 #' model peels.
 #'
 #' @inheritParams plot_spawning_biomass
+#' @param model Character vector. Model names to include in the plot. If NULL, model selection follows the interactive setting.
+#'
+#' Default: `r paste(deparse(formals(plot_retrospective_recruitment)[["model"]]), collapse = " ")`
+#'
 #'
 #' @param end_years Integer. Vector of what year, relative to the maximum
 #' year present in `dat`, should be treated as the final year for each
 #' model. This is equivalent to the number of years of data peeled away for
 #' each model.
 #'
-#' Default: 0
+#' Default: `r paste(deparse(formals(plot_retrospective_recruitment)[["end_years"]]), collapse = " ")`
 #' 
 #' @param cohort_years Integer. Vector of cohort years (year in which recruitment
 #' occurred), to plot. May include forecast years. May be of different length than
 #' `end_years`.
 #' 
-#' Default: NULL (most recent `length(end_years)` cohorts)
+#' Default: `r paste(deparse(formals(plot_retrospective_recruitment)[["cohort_years"]]), collapse = " ")` (most recent `length(end_years)` cohorts)
 #'
 #' @param relative Logical. TRUE/FALSE; Whether to plot traditional squid plot, 
 #' or to plot recruitment deviations relative to the value for which the most 
 #' data is available. This creates a "funnel" plot.
 #' 
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(plot_retrospective_recruitment)[["relative"]]), collapse = " ")`
 #'
 #' @param group String. Single column that groups the data.
 #'
-#' Default: "model"
+#' Default: `r paste(deparse(formals(plot_retrospective_recruitment)[["group"]]), collapse = " ")`
 #'
 #' @return A plot showing estimates of recruitment for each cohort.
 #'

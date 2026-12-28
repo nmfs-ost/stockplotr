@@ -6,13 +6,13 @@
 #' from 500,000 --> 5,000. This scale will be reflected in the legend label if
 #' proportion is set to FALSE.
 #'
-#' Default: 1,000
+#' Default: `r paste(deparse(formals(plot_biomass_at_age)[["scale_amount"]]), collapse = " ")`
 #'
 #' @param interactive Logical. TRUE/FALSE; indicate whether the environment in which the
 #' function is operating  is interactive. This bypasses some options for
 #' filtering when preparing data for the plot.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(plot_biomass_at_age)[["interactive"]]), collapse = " ")`
 #'
 #' @returns A plot showing total biomass at age.
 #'

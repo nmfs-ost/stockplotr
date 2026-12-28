@@ -6,11 +6,11 @@
 #'
 #' @param catch_label String. Units for catch
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_projections)[["catch_label"]]), collapse = " ")`
 #'
 #' @param spawning_biomass_label String. Units for spawning biomass
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_projections)[["spawning_biomass_label"]]), collapse = " ")`
 #'
 #' @return A formatted gt table object.
 #' @details We would like to thank Dan Hennen for sharing his projections table

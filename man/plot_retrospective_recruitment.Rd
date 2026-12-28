@@ -31,7 +31,7 @@ year present in \code{dat}, should be treated as the final year for each
 model. This is equivalent to the number of years of data peeled away for
 each model.
 
-Default: 0}
+Default: NULL}
 
 \item{cohort_years}{Integer. Vector of cohort years (year in which recruitment
 occurred), to plot. May include forecast years. May be of different length than
@@ -47,7 +47,7 @@ Default: FALSE}
 
 \item{era}{String. Era of data.
 
-Default: "time"
+Default: NULL
 
 Options: "early", "time", "fore" (forecast), or NULL (all data)}
 
@@ -59,10 +59,9 @@ Default: NULL
 If the interactive and >1 module_name is found, user will select the
 module_name in the console. @seealso \code{\link[=filter_data]{filter_data()}}}
 
-\item{model}{Character vector. (Optional) Model name found in \code{dat$model}.
-If selecting >1 model, place them in a vector like c("model1", "model2").
+\item{model}{Character vector. Model names to include in the plot. If NULL, model selection follows the interactive setting.
 
-Default: "all" (all models). Set to NULL for interactive selection when available.}
+Default: NULL}
 
 \item{group}{String. Single column that groups the data.
 
@@ -70,17 +69,17 @@ Default: "model"}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{figures_dir}{Path. Path to the "figures" folder.
 
-Default: \code{getwd()}
+Default: getwd()
 
 The folder is created within the path if it does not exist.}
 

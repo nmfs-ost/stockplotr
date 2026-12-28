@@ -39,13 +39,13 @@ would scale down a value from 500,000 --> 5,000 and would report abundance in
 hundreds of fish (if "fish" was the unit_label). This scale will be reflected
 in the legend label if proportional is set to FALSE.
 
-Default: 1,000}
+Default: 1}
 
 \item{proportional}{Logical. TRUE/FALSE; set size of points relative to z when TRUE, point
 size are relative to one another while when set to FALSE, point size
 is relative to z
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{module}{(Optional) A string indicating the module_name found in \code{dat$module_name}.
 If selecting >1 module, place them in a vector like c("module1", "module2").
@@ -62,18 +62,18 @@ Default: "all" (all models). Set to NULL for interactive selection when availabl
 
 \item{interactive}{A logical value indicating if the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{make_rda}{Logical. TRUE/FALSE; indicate whether to produce an .rda file containing
 a list with the figure/table, caption, and alternative text (if figure). If TRUE,
 the .rda will be exported to the folder indicated in the argument "rda_dir".
 
-Default: \code{FALSE}}
+Default: FALSE}
 
 \item{figures_dir}{Path. Folder containing the generated .rda files
 ("rda_files") that will be created if the argument \code{make_rda} = TRUE.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 A plot showing total abundance (or numbers) at age.

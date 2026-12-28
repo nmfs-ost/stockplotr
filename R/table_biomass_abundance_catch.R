@@ -8,27 +8,27 @@
 #'
 #' @param biomass_label String. Units for biomass
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["biomass_label"]]), collapse = " ")`
 #'
 #' @param abundance_label String. Units for abundance
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["abundance_label"]]), collapse = " ")`
 #'
 #' @param catch_label String. Units for catch
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["catch_label"]]), collapse = " ")`
 #'
 #' @param group A string of a single column that groups the data.
 #'
 #' Set group = "none" to summarize data over all indexing values.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["group"]]), collapse = " ")`
 #' Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", NULL
 #'
 #' @param method A string describing the method of summarizing data when group
 #' is set to "none".
 #'
-#' Default: "sum"
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["method"]]), collapse = " ")`
 #'
 #' Options: "sum" or "mean"
 #'
@@ -37,11 +37,11 @@
 #' in this ordered list: "landings_weight",  "landings_numbers", "landings_expected",
 #' "landings_predicted", "landings".
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["label"]]), collapse = " ")`
 #'
 #' @param tables_dir The location of the folder containing the table
 #' rda files ("tables") that will be created if the argument `make_rda` = TRUE.
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(table_biomass_abundance_catch)[["tables_dir"]]), collapse = " ")`
 #'
 #' @returns A table of biomass, abundance, catch, and spawning biomass.
 #' @details There are options to return a [gt::gt()] object or export an rda object containing
