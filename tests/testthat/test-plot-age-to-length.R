@@ -22,7 +22,7 @@ test_that("plot_age_to_length_conversion generates plots without errors", {
   expect_no_error(
     plot_age_to_length_conversion(
       stockplotr::ss3_simple |>
-      dplyr::filter(age < 10),
+        dplyr::filter(age < 10),
       group = NULL,
       facet = NULL,
       interactive = FALSE,

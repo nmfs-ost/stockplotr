@@ -459,7 +459,9 @@ plot_aa <- function(
 #' @returns A ggplot2 facet object, or NULL if `facet` is empty.
 #' @noRd
 facet_wrap_indexed <- function(facet, scales = "fixed", normalize = TRUE) {
-  if (length(facet) == 0) return(NULL)
+  if (length(facet) == 0) {
+    return(NULL)
+  }
 
   if (normalize) facet <- unique(gsub(" ", "_", facet))
   facet_formula <- stats::reformulate(paste("~ ", paste(facet, collapse = " + ")))
@@ -470,7 +472,7 @@ facet_wrap_indexed <- function(facet, scales = "fixed", normalize = TRUE) {
 }
 
 #' Create heatmap plot
-#' 
+#'
 #' @param dat Data frame. Filtered data frame from standard output file(s) preformatted for
 #'  the target label from \link[stockplotr]{filter_data}
 #' @param x String. Column name of data used to plot on the x-axis
@@ -497,7 +499,7 @@ facet_wrap_indexed <- function(facet, scales = "fixed", normalize = TRUE) {
 #' If NULL, no contour lines are plotted.
 #'
 #' Default: NULL
-#' 
+#'
 #' @param ... Inherited arguments from internal functions from ggplot2::geom_xx
 #'
 #'
@@ -527,14 +529,13 @@ plot_heatmap <- function(
   facet = NULL,
   contours = NULL,
   ...
-){
-
+) {
   # Caclaulate x-axis breaks
   x_n_breaks <- axis_breaks(dat[[x]])
   # Calculate y-axis breaks
   y_n_breaks <- axis_breaks(dat[[y]])
 
-  plot <- ggplot2::ggplot()+
+  plot <- ggplot2::ggplot() +
     ggplot2::geom_tile(
       data = dat,
       ggplot2::aes(
@@ -547,7 +548,7 @@ plot_heatmap <- function(
     ggplot2::labs(
       x = xlab,
       y = ylab
-    ) + 
+    ) +
     # Add axis breaks
     ggplot2::scale_x_continuous(
       breaks = x_n_breaks,
@@ -566,12 +567,12 @@ plot_heatmap <- function(
     facet <- unique(gsub(" ", "_", facet))
   }
 
-  if(!is.null(contours) && length(contours) > 0){
+  if (!is.null(contours) && length(contours) > 0) {
     contour_data <- dat |>
       dplyr::group_by(dplyr::across(dplyr::all_of(facet))) |>
       dplyr::mutate(.contour_group = dplyr::cur_group_id()) |>
       dplyr::ungroup()
-    plot  <- plot + ggplot2::geom_contour(
+    plot <- plot + ggplot2::geom_contour(
       data = contour_data,
       ggplot2::aes(
         x = .data[[x]],
@@ -579,8 +580,8 @@ plot_heatmap <- function(
         z = .data[[z]],
         group = .data[[".contour_group"]]
       ),
-      # color=c("green", "orange", "red"), 
-      breaks=contours
+      # color=c("green", "orange", "red"),
+      breaks = contours
     )
   }
 
@@ -1545,13 +1546,13 @@ plot_density <- function(
   plot <- ggplot2::ggplot()
 
   # Add geom
-  plot <- plot + 
+  plot <- plot +
     ggridges::geom_density_ridges(
-       data = dat,
+      data = dat,
       ggplot2::aes(
         x = as.integer(.data[[x]]),
         y = as.integer(.data[[y]]),
-        weight = .data[["estimate"]], 
+        weight = .data[["estimate"]],
         group = .data[[y]],
         color = .data[["model"]],
         fill = .data[["model"]]
@@ -1562,16 +1563,16 @@ plot_density <- function(
       alpha = 0.8,
       ...
     ) +
-    ggplot2::coord_flip() 
-    
+    ggplot2::coord_flip()
+
   # Add labels to axis and legend
-    final <- plot + ggplot2::labs(
-      x = xlab,
-      y = ylab,
-      color = "Model",
-      fill = "Model"
-    )
-    
+  final <- plot + ggplot2::labs(
+    x = xlab,
+    y = ylab,
+    color = "Model",
+    fill = "Model"
+  )
+
   # Remove legend if no group is selected
   if (length(unique(dat$model)) == 1) {
     final <- final + ggplot2::theme(legend.position = "none")
@@ -1594,24 +1595,24 @@ plot_density <- function(
 }
 
 #' Create a ggplot Legend grouped by fleet
-#' 
+#'
 #' Formats a complex ggplot legend for cases of time-varying
 #' aesthetic combinations involving fleets and time-blocs (currently
 #' only `plot_selectivity`)
-#' 
+#'
 #' @param plot A ggplot object containing line, ribbon, or ridge layers with fleet and block aesthetics.
-#' 
+#'
 #' @return A ggplot object with a grouped legend for fleet and block combinations.
 #' @seealso [plot_selectivity]
-#' 
+#'
 #' @export
-#' 
+#'
 #' @examples
 #' \dontrun{
-#'   plot <- plot_selectivity(example_data, geom="line")
-#'   plot <- add_grouped_legend(plot)+theme_noaa()
+#' plot <- plot_selectivity(example_data, geom = "line")
+#' plot <- add_grouped_legend(plot) + theme_noaa()
 #' }
-#' 
+#'
 add_grouped_legend <- function(plot) {
   if (!ggplot2::is_ggplot(plot)) {
     cli::cli_abort("{.arg plot} must be a ggplot object.")

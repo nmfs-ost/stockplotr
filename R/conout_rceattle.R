@@ -382,10 +382,10 @@ conout_rceattle <- function(
           module_name = module_name,
           len_bins = as.numeric(stringr::str_remove(len_bins, "length_"))
         )
-      
+
       df_alk[setdiff(tolower(names(out_new)), tolower(names(df_alk)))] <- NA
       data_list_list[[module_name]] <- df_alk
-      
+
       # final df for data_list module
       # rbind() rather than bind_rows(): every frame has already been padded
       # to the standard column set above, so rbind() succeeds and keeps the
@@ -439,12 +439,12 @@ conout_rceattle <- function(
         quantities_list[["m_at_age"]] <- df_m
       }
 
-      if("jnll_comp" %in% names(extract[[1]])) {
+      if ("jnll_comp" %in% names(extract[[1]])) {
         jnll_comp_fleet <- extract[[1]][["jnll_comp"]]
-        jnll_comp_fleet_df <- jnll_comp_fleet |> 
+        jnll_comp_fleet_df <- jnll_comp_fleet |>
           as.data.frame() |>
           tibble::rownames_to_column(var = "label") |>
-          tidyr::pivot_longer(cols=2:dplyr::last_col(), names_to="fleet", values_to="likelihood")
+          tidyr::pivot_longer(cols = 2:dplyr::last_col(), names_to = "fleet", values_to = "likelihood")
 
         # jnll_comp_df <- jnll_comp_fleet_df |>
         #   dplyr::group_by(label) |>
@@ -453,15 +453,14 @@ conout_rceattle <- function(
 
         jnll_comp_fleet_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_fleet_df)))] <- NA
         # jnll_comp_df[setdiff(tolower(names(out_new)), tolower(names(jnll_comp_df)))] <- NA
-        
+
         likelihoods_list[["jnll_comp_fleet"]] <- jnll_comp_fleet_df
         # likelihoods_list[["jnll_comp"]] <- jnll_comp_df
 
         # jnll_df <- data.frame(label="Total data", estimate=sum(jnll_comp_df$estimate), type="values")
         # jnll_df[setdiff(tolower(names(out_new)), tolower(names(jnll_df)))] <- NA
-# 
+        #
         # likelihoods_list[["jnll"]] <- jnll_df
-
       }
 
       if (length(quantities_list) > 0) {
@@ -478,7 +477,7 @@ conout_rceattle <- function(
             module_name = "likelihoods"
           )
       }
-    }else if (is.list(extract[[1]])) { # indicates vector and list
+    } else if (is.list(extract[[1]])) { # indicates vector and list
       ##### remaining lmnts ####
       if (any(vapply(extract[[1]], is.matrix, FUN.VALUE = logical(1)))) {
         ##############################################################

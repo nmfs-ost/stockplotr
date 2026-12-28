@@ -14,7 +14,7 @@
 #' `FIT_LEN_COMPS` and `FIT_AGE_COMPS` tables are used instead (as in
 #' `stockplotr::example_data`).
 #' @param show_years Logical. TRUE/FALSE; label each point with its year.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_composition_samples)[["show_years"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
@@ -39,7 +39,7 @@
 #'
 #' Effective sample sizes from this formula are not appropriate for
 #' compositions fit with a Dirichlet-multinomial likelihood.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -184,8 +184,8 @@ plot_composition_samples <- function(
 #'
 #' @inheritParams plot_composition_distribution
 #' @param type String. Type of plot. Options: "qq" (normal quantile-quantile
-#' plot) or "histogram" (with a standard normal density overlaid). 
-#' 
+#' plot) or "histogram" (with a standard normal density overlaid).
+#'
 #' Default: `r paste(deparse(formals(plot_composition_residual_distribution)[["type"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
@@ -197,7 +197,7 @@ plot_composition_samples <- function(
 #' exactly normally distributed, especially for bins with small expected
 #' proportions or small sample sizes, so treat departures in the tails with
 #' some caution.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -261,7 +261,7 @@ plot_composition_residual_distribution <- function(
 #' @inheritParams plot_composition_distribution
 #' @param by String. Summarize residuals by "bin" (age or length) or by
 #' "year".
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_composition_residual_pattern)[["by"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
@@ -274,7 +274,7 @@ plot_composition_residual_distribution <- function(
 #' When all residuals have the same sign, the p-value is the probability of
 #' that happening by chance, \eqn{2 \times 0.5^n}.
 #' Residuals are summarized separately for each fleet and sex.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.
@@ -360,13 +360,13 @@ plot_composition_residual_pattern <- function(
 #' `conditional = TRUE`.
 #' @param interval Number. Coverage of the intervals around the observed
 #' values.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_composition_andre)[["interval"]]), collapse = " ")`, corresponding to 90% intervals
 #'
 #' @param flip Logical. TRUE/FALSE; put age (the mean age or its standard
 #' error) on the horizontal axis and length on the vertical axis, as in a
 #' growth curve.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_composition_residual_distribution)[["flip"]]), collapse = " ")`. The default (FALSE) puts length on the horizontal axis,
 #' as in r4ss.
 #'
@@ -390,7 +390,7 @@ plot_composition_residual_pattern <- function(
 #' sample sizes varies between sexes. Length bins with no observations or no
 #' sample size are omitted. Plot one fleet at a time with `fleet`, and subset
 #' years by filtering `dat`.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.

@@ -8,10 +8,10 @@
 #' @param dat A tibble from [convert_output()] with labels "index_observed"
 #' and "index_predicted".
 #' @param fleet Character vector. Fleet(s) to plot.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_runs_test)[["fleet"]]), collapse = " ")` (all fleets)
 #' @param ncol Number. Number of columns of panels.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_runs_test)[["ncol"]]), collapse = " ")`
 #'
 #' @returns A `ggplot2` object.
@@ -30,7 +30,7 @@
 #' predicted value are reported in a message, and output from more than one
 #' model or with values that cannot be told apart is an error. Years with no
 #' observed index (BAM reports every year) are not observations.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.

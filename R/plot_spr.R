@@ -3,7 +3,7 @@
 #' @inheritParams plot_spawning_biomass
 #'
 #' @param ylab String. Y-axis label to show.
-#' 
+#'
 #' Default: `r paste(deparse(formals(plot_spr)[["ylab"]]), collapse = " ")`
 #'
 #' @returns A plot showing spawning potential ratio (SPR).
@@ -12,7 +12,7 @@
 #' translated to a standardized output (\link[stockplotr]{convert_output}).
 #' There are options to return a `ggplot2` object or export an .rda object
 #' containing associated caption and alternative text for the figure.
-#' 
+#'
 #' Plotting and table functions remove `selected_model` and `selected_module`
 #' from the global environment when they finish, including when they error.
 #' Any existing global variables with these names are also removed.

@@ -23,7 +23,7 @@ test_that("plot_discard plots the fit to the observed discards", {
 
 test_that("plot_discard options change the plot", {
   dat <- stockplotr::vermilion_snapper
-  p <- suppressMessages(plot_discard(dat, module="t.series", interactive = FALSE))
+  p <- suppressMessages(plot_discard(dat, module = "t.series", interactive = FALSE))
   expect_length(discard_layers(p, "GeomPoint"), 1)
   ribbon <- discard_layers(p, "GeomRibbon")[[1]]$data
   expect_true(all(ribbon$estimate_lower < ribbon$estimate))
@@ -31,18 +31,18 @@ test_that("plot_discard options change the plot", {
   # The predicted discards of vermilion_snapper are within 0.2% of the
   # observed discards: only the observed discards, as lines
   expect_message(
-    p <- plot_discard(dat, module="t.series", tolerance = 0.01, interactive = FALSE),
+    p <- plot_discard(dat, module = "t.series", tolerance = 0.01, interactive = FALSE),
     "differ by less than"
   )
   expect_length(discard_layers(p, geom = "GeomPoint"), 0)
 
-  p <- suppressMessages(plot_discard(dat, module="t.series", interval = NULL, interactive = FALSE))
+  p <- suppressMessages(plot_discard(dat, module = "t.series", interval = NULL, interactive = FALSE))
   expect_equal(nrow(discard_layers(p, "GeomRibbon")[[1]]$data), 0)
 
-  p <- suppressMessages(plot_discard(dat, module="t.series", facet = "fleet", interactive = FALSE))
+  p <- suppressMessages(plot_discard(dat, module = "t.series", facet = "fleet", interactive = FALSE))
   expect_s3_class(p$facet, "FacetWrap")
 
-  p <- suppressMessages(plot_discard(dat, module="t.series", geom = "bar", interactive = FALSE))
+  p <- suppressMessages(plot_discard(dat, module = "t.series", geom = "bar", interactive = FALSE))
   expect_length(discard_layers(p, "GeomCol"), 1)
 
   expect_error(plot_discard(dat, tolerance = -1, interactive = FALSE, module = "t.series"), "tolerance")
