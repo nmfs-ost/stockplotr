@@ -57,7 +57,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -133,13 +133,13 @@ in <code>ref_line</code> is used to plot a reference line or calculate relative 
 
 <dt id="arg-era">era<a class="anchor" aria-label="anchor" href="#arg-era"></a></dt>
 <dd><p>String. Era of data.</p>
-<p>Default: "time"</p>
+<p>Default: NULL</p>
 <p>Options: "early", "time", "fore" (forecast), or NULL (all data)</p></dd>
 
 
 <dt id="arg-interactive">interactive<a class="anchor" aria-label="anchor" href="#arg-interactive"></a></dt>
 <dd><p>Logical. TRUE/FALSE; indicate whether the environment is interactive.</p>
-<p>Default: <code>FALSE</code></p></dd>
+<p>Default: TRUE</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
@@ -187,13 +187,13 @@ table will be rounded to.</p>
 <dd><p>Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an <code>rda</code> object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".</p>
-<p>Default: <code>FALSE</code>.</p></dd>
+<p>Default: FALSE.</p></dd>
 
 
 <dt id="arg-tables-dir">tables_dir<a class="anchor" aria-label="anchor" href="#arg-tables-dir"></a></dt>
 <dd><p>Path. The location of the folder containing the generated table
 rda files ("tables") that will be created if the argument <code>make_rda</code> = TRUE.</p>
-<p>Default: the working directory (<code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code>)</p></dd>
+<p>Default: getwd()</p></dd>
 
 </dl></div>
     <div id="value">

@@ -58,7 +58,7 @@ end years, so as to plot retrospective peels."><!-- mathjax --><script src="http
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -135,7 +135,7 @@ in <code>ref_line</code> is used to plot a reference line or calculate relative 
 <dd><p>Integer. vector of what year, relative to the maximum
 year present in <code>dat</code>, should be treated as the final year for each
 model. Should be &lt;= 0.</p>
-<p>Default: 0</p></dd>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-quantity">quantity<a class="anchor" aria-label="anchor" href="#arg-quantity"></a></dt>
@@ -167,12 +167,12 @@ match with model names.</p>
 <dd><p>Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an <code>rda</code> object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".</p>
-<p>Default: <code>FALSE</code>.</p></dd>
+<p>Default: FALSE.</p></dd>
 
 
 <dt id="arg-figures-dir">figures_dir<a class="anchor" aria-label="anchor" href="#arg-figures-dir"></a></dt>
 <dd><p>Path. Path to the "figures" folder.</p>
-<p>Default: <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code></p>
+<p>Default: getwd()</p>
 <p>The folder is created within the path if it does not exist.</p></dd>
 
 

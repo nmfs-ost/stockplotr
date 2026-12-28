@@ -60,7 +60,7 @@ blocks or stripes of misfit among years or bins."><!-- mathjax --><script src="h
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -135,26 +135,31 @@ format accepted by <code><a href="prepare_composition_data.html">prepare_composi
 
 <dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
 <dd><p>String. Value to plot. Options: "observed", "expected", or
-"pearson". Default: "observed"</p></dd>
+"pearson".</p>
+<p>Default: c("observed", "pearson", "expected")</p></dd>
 
 
 <dt id="arg-comp-type">comp_type<a class="anchor" aria-label="anchor" href="#arg-comp-type"></a></dt>
 <dd><p>String. Type of composition to keep when <code>dat</code> contains
-more than one. Options: "age", "length", or NULL (keep all). Default: NULL</p></dd>
+more than one. Options: "age", "length", or NULL (keep all).</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-fleet">fleet<a class="anchor" aria-label="anchor" href="#arg-fleet"></a></dt>
 <dd><p>Character or numeric vector. Fleet(s) to keep, matching
 either the fleet name (e.g., "Fishery_current") or the fleet name with its
-partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets. Default: NULL</p></dd>
+partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets.</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-max-size">max_size<a class="anchor" aria-label="anchor" href="#arg-max-size"></a></dt>
-<dd><p>Number. Size of the largest bubble. Default: 6</p></dd>
+<dd><p>Number. Size of the largest bubble.</p>
+<p>Default: 6</p></dd>
 
 
 <dt id="arg-ncol">ncol<a class="anchor" aria-label="anchor" href="#arg-ncol"></a></dt>
-<dd><p>Number. Number of facet columns. NULL lets <code>ggplot2</code> choose. Default: NULL</p></dd>
+<dd><p>Number. Number of facet columns. NULL lets <code>ggplot2</code> choose.</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
@@ -167,7 +172,8 @@ are easier to follow from panel to panel; "h" fills panels across each row.</p>
 <dt id="arg-conditional">conditional<a class="anchor" aria-label="anchor" href="#arg-conditional"></a></dt>
 <dd><p>Logical. TRUE/FALSE; plot conditional age-at-length
 data (see <code><a href="prepare_composition_data.html">prepare_composition_data()</a></code>), with age on the y-axis, length bin on
-the x-axis, and one panel per year. Default: FALSE</p></dd>
+the x-axis, and one panel per year.</p>
+<p>Default: FALSE</p></dd>
 
 </dl></div>
     <div id="value">

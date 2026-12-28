@@ -65,7 +65,7 @@ only needs to be called directly to inspect or modify the data."><!-- mathjax --
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -181,13 +181,15 @@ compositions remain, unless <code>conditional = TRUE</code>.</p></dd>
 
 <dt id="arg-comp-type">comp_type<a class="anchor" aria-label="anchor" href="#arg-comp-type"></a></dt>
 <dd><p>String. Type of composition to keep when <code>dat</code> contains
-more than one. Options: "age", "length", or NULL (keep all). Default: NULL</p></dd>
+more than one. Options: "age", "length", or NULL (keep all).</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-fleet">fleet<a class="anchor" aria-label="anchor" href="#arg-fleet"></a></dt>
 <dd><p>Character or numeric vector. Fleet(s) to keep, matching
 either the fleet name (e.g., "Fishery_current") or the fleet name with its
-partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets. Default: NULL</p></dd>
+partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets.</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-normalize">normalize<a class="anchor" aria-label="anchor" href="#arg-normalize"></a></dt>
@@ -196,14 +198,16 @@ so that they sum to one within each year, fleet, and composition type
 (and length bin for conditional data). Sex-specific compositions are
 normalized jointly across sexes, unless each sex already sums to one on
 its own (single-sex compositions). Use TRUE when <code>dat</code> contains counts
-rather than proportions. Default: TRUE</p></dd>
+rather than proportions.</p>
+<p>Default: TRUE</p></dd>
 
 
 <dt id="arg-conditional">conditional<a class="anchor" aria-label="anchor" href="#arg-conditional"></a></dt>
 <dd><p>Logical. TRUE/FALSE; keep conditional age-at-length
 data instead of marginal compositions. Conditional compositions are
 normalized within each length bin. Used by <code><a href="plot_composition_andre.html">plot_composition_andre()</a></code> and
-<code><a href="plot_composition_bubble.html">plot_composition_bubble()</a></code>. Default: FALSE</p></dd>
+<code><a href="plot_composition_bubble.html">plot_composition_bubble()</a></code>.</p>
+<p>Default: FALSE</p></dd>
 
 </dl></div>
     <div id="value">

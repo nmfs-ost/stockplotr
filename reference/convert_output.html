@@ -57,7 +57,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -110,7 +110,6 @@
 <span>  models <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  fleet_names <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  save_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  start_year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  file <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  model <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -150,13 +149,6 @@ then fleet_names = c("fleet1" = 1, "fleet2" = 2, "fleet3" = 3).</p>
 saved file name is not indicated, the file will be saved as "std_output.rda"
 in the file path provided.</p>
 <p>Default: NULL</p></dd>
-
-
-<dt id="arg-start-year">start_year<a class="anchor" aria-label="anchor" href="#arg-start-year"></a></dt>
-<dd><p>Number. First year of the model, for FIMS output only.
-FIMS reports years as indices (1 = first model year), which are converted
-to years when <code>start_year</code> is given.</p>
-<p>Default: NULL (years are left as indices)</p></dd>
 
 
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>

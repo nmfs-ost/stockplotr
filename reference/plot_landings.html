@@ -57,7 +57,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -147,8 +147,9 @@ unit label reflected in the data. Please refer to the argument <code>scale_amoun
 
 
 <dt id="arg-geom">geom<a class="anchor" aria-label="anchor" href="#arg-geom"></a></dt>
-<dd><p>String. How the landings are drawn. Default: "line".
-Options: "line" draws the predicted landings as lines (with intervals as
+<dd><p>String. How the landings are drawn.</p>
+<p>Default: "line".</p>
+<p>Options: "line" draws the predicted landings as lines (with intervals as
 ribbons) and the observed landings as points, or the observed landings as
 lines when there are no predicted landings to show; "bar" draws the
 observed landings of each fleet as side-by-side bars for each year
@@ -169,15 +170,13 @@ Options: Including, but not limited to: "year", "area", "fleet", "sex", "none", 
 
 
 <dt id="arg-lbs">lbs<a class="anchor" aria-label="anchor" href="#arg-lbs"></a></dt>
-<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Logical. TRUE/FALSE; indicate whether to convert the y-axis values from
-kilograms to pounds. The default units match the default in the
-unit_label argument - 'mt'. – Deprecate</p>
-<p>Default: <code>FALSE</code></p></dd>
+<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Logical. Whether to convert values from kilograms to pounds.</p>
+<p>Default: FALSE</p></dd>
 
 
 <dt id="arg-era">era<a class="anchor" aria-label="anchor" href="#arg-era"></a></dt>
 <dd><p>String. Era of data.</p>
-<p>Default: "time"</p>
+<p>Default: NULL</p>
 <p>Options: "early", "time", "fore" (forecast), or NULL (all data)</p></dd>
 
 
@@ -200,25 +199,28 @@ module_name in the console. @seealso <code><a href="filter_data.html">filter_dat
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
 <dd><p>Character vector. (Optional) Model name found in <code>dat$model</code>.
 If selecting &gt;1 model, place them in a vector like c("model1", "model2").</p>
-<p>Default: "all" (all models). Set to NULL for interactive selection when available.</p></dd>
+<p>Default: "all"</p>
+<p>Options: "all" for all models, "NULL" for interactive selection when available.</p></dd>
 
 
 <dt id="arg-interactive">interactive<a class="anchor" aria-label="anchor" href="#arg-interactive"></a></dt>
 <dd><p>Logical. TRUE/FALSE; indicate whether the environment is interactive.</p>
-<p>Default: <code>FALSE</code></p></dd>
+<p>Default: TRUE</p></dd>
 
 
 <dt id="arg-predicted">predicted<a class="anchor" aria-label="anchor" href="#arg-predicted"></a></dt>
-<dd><p>Logical. TRUE (Default) or FALSE; show the landings
+<dd><p>Logical. TRUE/FALSE; show the landings
 predicted by the model as lines, with the observed landings as points, to
 show the fit to the observed landings. The predicted landings are shown
-only when they differ from the observed landings by more than <code>tolerance</code>.</p></dd>
+only when they differ from the observed landings by more than <code>tolerance</code>.</p>
+<p>Default: TRUE.</p></dd>
 
 
 <dt id="arg-interval">interval<a class="anchor" aria-label="anchor" href="#arg-interval"></a></dt>
 <dd><p>Number. Coverage of the intervals drawn as ribbons around
 the lines (e.g., 0.95), based on the observation error of the landings.
-NULL draws no intervals. Default: 0.95</p></dd>
+NULL draws no intervals.</p>
+<p>Default: 0.95</p></dd>
 
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
@@ -227,19 +229,20 @@ range of their differences from the observed landings is more than this
 proportion of the largest observed landings, as in <code><a href="https://r4ss.github.io/r4ss/reference/SSplotCatch.html" class="external-link">r4ss::SSplotCatch()</a></code>.
 Models that fit the landings almost exactly (e.g., Stock Synthesis with a
 small catch standard error) otherwise show two identical series. Use 0 to
-always show the predicted landings. Default: 0.001 (0.1%)</p></dd>
+always show the predicted landings.</p>
+<p>Default: 0.001 (0.1%)</p></dd>
 
 
 <dt id="arg-make-rda">make_rda<a class="anchor" aria-label="anchor" href="#arg-make-rda"></a></dt>
 <dd><p>Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an <code>rda</code> object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".</p>
-<p>Default: <code>FALSE</code>.</p></dd>
+<p>Default: FALSE.</p></dd>
 
 
 <dt id="arg-figures-dir">figures_dir<a class="anchor" aria-label="anchor" href="#arg-figures-dir"></a></dt>
 <dd><p>Path. Path to the "figures" folder.</p>
-<p>Default: <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code></p>
+<p>Default: getwd()</p>
 <p>The folder is created within the path if it does not exist.</p></dd>
 
 

@@ -57,7 +57,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -138,8 +138,9 @@ in <code>ref_line</code> is used to plot a reference line or calculate relative 
 
 
 <dt id="arg-geom">geom<a class="anchor" aria-label="anchor" href="#arg-geom"></a></dt>
-<dd><p>String. How the discards are drawn. Default: "line".
-Options: "line" draws the predicted discards as lines (with intervals as
+<dd><p>String. How the discards are drawn.</p>
+<p>Default: "line".</p>
+<p>Options: "line" draws the predicted discards as lines (with intervals as
 ribbons) and the observed discards as points, or the observed discards as
 lines when there are no predicted discards to show; "bar" draws the
 observed discards of each fleet as side-by-side bars for each year (pass
@@ -170,15 +171,13 @@ unit label reflected in the data. Please refer to the argument <code>scale_amoun
 
 <dt id="arg-era">era<a class="anchor" aria-label="anchor" href="#arg-era"></a></dt>
 <dd><p>String. Era of data.</p>
-<p>Default: "time"</p>
+<p>Default: NULL</p>
 <p>Options: "early", "time", "fore" (forecast), or NULL (all data)</p></dd>
 
 
 <dt id="arg-lbs">lbs<a class="anchor" aria-label="anchor" href="#arg-lbs"></a></dt>
-<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Logical. TRUE/FALSE; indicate whether to convert the y-axis values from
-kilograms to pounds. The default units match the default in the
-unit_label argument - 'mt'. – Deprecate</p>
-<p>Default: <code>FALSE</code></p></dd>
+<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Logical. Whether to convert values from kilograms to pounds.</p>
+<p>Default: FALSE</p></dd>
 
 
 <dt id="arg-scale-amount">scale_amount<a class="anchor" aria-label="anchor" href="#arg-scale-amount"></a></dt>
@@ -191,7 +190,7 @@ in "thousands of 1000s of lbs")</p>
 
 <dt id="arg-interactive">interactive<a class="anchor" aria-label="anchor" href="#arg-interactive"></a></dt>
 <dd><p>Logical. TRUE/FALSE; indicate whether the environment is interactive.</p>
-<p>Default: <code>FALSE</code></p></dd>
+<p>Default: TRUE</p></dd>
 
 
 <dt id="arg-module">module<a class="anchor" aria-label="anchor" href="#arg-module"></a></dt>
@@ -205,20 +204,23 @@ module_name in the console. @seealso <code><a href="filter_data.html">filter_dat
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
 <dd><p>Character vector. (Optional) Model name found in <code>dat$model</code>.
 If selecting &gt;1 model, place them in a vector like c("model1", "model2").</p>
-<p>Default: "all" (all models). Set to NULL for interactive selection when available.</p></dd>
+<p>Default: "all"</p>
+<p>Options: "all" for all models, "NULL" for interactive selection when available.</p></dd>
 
 
 <dt id="arg-predicted">predicted<a class="anchor" aria-label="anchor" href="#arg-predicted"></a></dt>
-<dd><p>Logical. TRUE (Default) or FALSE; show the discards
+<dd><p>Logical. TRUE/FALSE; show the discards
 predicted by the model as lines, with the observed discards as points, to
 show the fit to the observed discards. The predicted discards are shown
-only when they differ from the observed discards by more than <code>tolerance</code>.</p></dd>
+only when they differ from the observed discards by more than <code>tolerance</code>.</p>
+<p>Default: TRUE.</p></dd>
 
 
 <dt id="arg-interval">interval<a class="anchor" aria-label="anchor" href="#arg-interval"></a></dt>
 <dd><p>Number. Coverage of the intervals drawn as ribbons around
 the lines (e.g., 0.95), based on the observation error of the discards.
-NULL draws no intervals. Default: 0.95</p></dd>
+NULL draws no intervals.</p>
+<p>Default: 0.95</p></dd>
 
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
@@ -226,19 +228,20 @@ NULL draws no intervals. Default: 0.95</p></dd>
 range of their differences from the observed discards is more than this
 proportion of the largest observed discards, as in <code><a href="plot_landings.html">plot_landings()</a></code>.
 Models that fit the discards almost exactly otherwise show two identical
-series. Use 0 to always show the predicted discards. Default: 0.001 (0.1%)</p></dd>
+series. Use 0 to always show the predicted discards.</p>
+<p>Default: 0.001 (0.1%)</p></dd>
 
 
 <dt id="arg-make-rda">make_rda<a class="anchor" aria-label="anchor" href="#arg-make-rda"></a></dt>
 <dd><p>Logical. TRUE/FALSE; indicate whether to save the object and
 make an automated caption and alternative text in the form of an <code>rda</code> object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".</p>
-<p>Default: <code>FALSE</code>.</p></dd>
+<p>Default: FALSE.</p></dd>
 
 
 <dt id="arg-figures-dir">figures_dir<a class="anchor" aria-label="anchor" href="#arg-figures-dir"></a></dt>
 <dd><p>Path. Path to the "figures" folder.</p>
-<p>Default: <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code></p>
+<p>Default: getwd()</p>
 <p>The folder is created within the path if it does not exist.</p></dd>
 
 

@@ -59,7 +59,7 @@ year. These are &quot;Andre's plots&quot; from r4ss::SSplotComps() (subplot 12).
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/faqs.html">FAQs</a>
     </li>
     <li>
@@ -131,24 +131,28 @@ in any other format accepted by <code><a href="prepare_composition_data.html">pr
 
 <dt id="arg-interval">interval<a class="anchor" aria-label="anchor" href="#arg-interval"></a></dt>
 <dd><p>Number. Coverage of the intervals around the observed
-values. Default: 0.90, corresponding to 90% intervals</p></dd>
+values.</p>
+<p>Default: 0.9, corresponding to 90% intervals</p></dd>
 
 
 <dt id="arg-flip">flip<a class="anchor" aria-label="anchor" href="#arg-flip"></a></dt>
 <dd><p>Logical. TRUE/FALSE; put age (the mean age or its standard
 error) on the horizontal axis and length on the vertical axis, as in a
-growth curve. The default (FALSE) puts length on the horizontal axis,
+growth curve.</p>
+<p>Default: NULL. The default (FALSE) puts length on the horizontal axis,
 as in r4ss.</p></dd>
 
 
 <dt id="arg-fleet">fleet<a class="anchor" aria-label="anchor" href="#arg-fleet"></a></dt>
 <dd><p>Character or numeric vector. Fleet(s) to keep, matching
 either the fleet name (e.g., "Fishery_current") or the fleet name with its
-partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets. Default: NULL</p></dd>
+partition (e.g., "Fishery_current (retained)"). NULL keeps all fleets.</p>
+<p>Default: NULL</p></dd>
 
 
 <dt id="arg-ncol">ncol<a class="anchor" aria-label="anchor" href="#arg-ncol"></a></dt>
-<dd><p>Number. Number of facet columns. NULL lets <code>ggplot2</code> choose. Default: NULL</p></dd>
+<dd><p>Number. Number of facet columns. NULL lets <code>ggplot2</code> choose.</p>
+<p>Default: NULL</p></dd>
 
 </dl></div>
     <div id="value">
