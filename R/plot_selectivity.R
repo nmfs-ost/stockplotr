@@ -302,7 +302,8 @@ plot_selectivity <- function(
         ),
         alpha=0.5,
         stat="identity"
-      )
+      )+
+      ggplot2::scale_y_discrete(labels = scales::label_wrap(20))
 
     final <- add_grouped_legend(final) +
       ggplot2::labs(
