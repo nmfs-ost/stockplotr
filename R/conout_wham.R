@@ -53,37 +53,6 @@ deduplicate_nstocks <- function(arr, nstocks_axis, tol = 1e-12) {
   do.call("[", c(list(arr), idx, list(drop = FALSE)))
 }
 
-# deduplicate_nstocks <- function(arr, nstocks_axis, tol = 1e-12) {
-#           dims <- dim(arr)
-          
-#           # If it's a 1D vector without dim(), or the axis only has length 1, nothing to deduplicate
-#           if (is.null(dims) || dims[nstocks_axis] <= 1) {
-#             return(arr)
-#           }
-          
-#           n_slices <- dims[nstocks_axis]
-          
-#           # Helper to extract a single slice `k` along `nstocks_axis`
-#           get_slice <- function(k) {
-#             idx <- lapply(dims, seq_len)
-#             idx[[nstocks_axis]] <- k
-#             do.call("[", c(list(arr), idx, list(drop = FALSE)))
-#           }
-          
-#           first_slice <- get_slice(1)
-          
-#           # Check if every subsequent slice along that dimension equals the first slice
-#           is_duplicated <- all(vapply(2:n_slices, function(k) {
-#             isTRUE(all.equal(first_slice, get_slice(k), tolerance = tol, check.attributes = FALSE))
-#           }, logical(1)))
-          
-#           # If duplicated across the entire dimension, keep only the 1st slice (preserving dimensions)
-#           if (is_duplicated) {
-#             return(first_slice)
-#           }
-#           return(arr)
-# }
-
 assign_wham_dimensions <- function(dat) {
   # Dimensions
   # set dimensions of the output object before transforming
@@ -235,15 +204,27 @@ conout_wham <- function(
   # assing dimensions before unpacking
   output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
 
-  # residuals <- dat$osa # not sure this is needed
-  # sdrep <- data.frame(
-  #   label = names(dat$sdrep$value),
-  #   estimate = dat$sdrep$value,
-  #   uncertainty = dat$sdrep$sd,
-  #   uncertainty_label = "log_sd",
-  #   module_name = "sdrep"
-  # ) # not sure about this either, but I think it is needed for the uncertainty column in the final output
+  # TODO: add the following
+  # sdrep contains both parameter estimates and standard errors (if do.sdrep = TRUE or do_sdreport(mod))
+  # composition data is in 
+  #   fit$input$data$mature = array of maturity at age
+  #   fit$input$data$catch_paa = array of catch proportions at age
+  #   fit$input$data$waa = array of weight at age (n? x n_years_model x n_ages)
+  # catch
+  #   observed total catch by fleet over years = fit$input$data$agg_catch
+  #   predicted total catch by fleet over years = fit$rep$pred_catch
+  # recruitment deviations fit$rep$NAA_devs (n_stocks x n_regions x n_years x n_ages)
+  #   IF NAA is treated as random effects so not always present
+  # projections can be in output but not always
+  #   if they are, they are stored in an extension of years like catch would be fit$rep$pred_catch and have x number of projected years past the model years
+  # residuals? in dat$osa
 
+  # default units:
+  # index units can be biomass (unit = 1) or numbers (unit = 2)
+  # check fit$input$data$units_indices and fit$input$data$units_index_paa
+  # unit for pop N depend on units for WAA and aggregate catch -- typically kg and mt respectively
+  # N is in 1000s
+  
   # Manipulating data set
   # for loop to unpack rep
   rep_list <- list()
