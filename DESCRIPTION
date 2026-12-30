@@ -54,6 +54,7 @@ Imports:
     tidyselect,
     utils
 Suggests:
+    colorjam,
     FIMS,
     flextable,
     ggridges,
