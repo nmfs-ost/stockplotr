@@ -54,6 +54,7 @@ Imports:
     tidyselect,
     utils
 Suggests:
+    colorjam,
     FIMS,
     flextable,
     ggridges,
@@ -69,6 +70,7 @@ Suggests:
 VignetteBuilder: 
     knitr
 Remotes:
+    jmw86069/colorjam,
     NOAA-FIMS/FIMS,
     r4ss/r4ss
 Config/roxygen2/version: 8.1.2

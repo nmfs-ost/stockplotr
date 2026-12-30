@@ -37,7 +37,7 @@ Default: TRUE}
 
 \item{interactive}{Logical. TRUE/FALSE; indicate whether the environment is interactive.
 
-Default: \code{FALSE}}
+Default: TRUE}
 
 \item{group}{String, how to group likelihood components. If
 "fleet", sub-header rows for each fleet will be created in the table.
@@ -66,12 +66,12 @@ Default: 2}
 make an automated caption and alternative text in the form of an \code{rda} object. If TRUE,
 the rda will be exported to the folder indicated in the argument "figures_dir".
 
-Default: \code{FALSE}.}
+Default: FALSE.}
 
 \item{tables_dir}{Path. The location of the folder containing the generated table
 rda files ("tables") that will be created if the argument \code{make_rda} = TRUE.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 A table showing the value of likelihood components, optionally
