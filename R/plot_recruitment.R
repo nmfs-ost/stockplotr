@@ -171,6 +171,10 @@ plot_recruitment <- function(
     models_shown <- prepared_data$model |> unique()
     model_count <- length(models_shown)
     multimodel <- ifelse(model_count > 1, TRUE, FALSE)
+
+    rec_colname <- ifelse(caption_label == "recruitment",
+      "predicted_recruitment",
+      "expected_recruitment")
     
     # key quantities for multimodel datasets
     if (multimodel){
@@ -178,13 +182,17 @@ plot_recruitment <- function(
         dplyr::group_by(model) |>
         dplyr::summarise(recruitment.start.year = as.integer(min(year)),
           recruitment.end.year = as.integer(max(year)),
-          recruitment.min = round(min(predicted_recruitment), digits = 3),
-          recruitment.max = round(max(predicted_recruitment), digits = 3))
+          recruitment.min = round(min(.data[[rec_colname]]), digits = 3),
+          recruitment.max = round(max(.data[[rec_colname]]), digits = 3))
       
-      model_colors <- colorjam::closestRcolor(
-        unique(ggplot2::layer_data(final, i = 2)$colour)
+      model_colors <- ifelse(caption_label == "recruitment",
+        colorjam::closestRcolor(unique(ggplot2::layer_data(final, i = 2)$colour)),
+      # LEFT OFF HERE- need option for when caption label = recruitment.comp
+        # Need test dataset to see how lines and colors appear for multiple models
+        # (is this function set up for multiple models if recruitment.comp is true?)
       )
       
+      "Scatter plot showing the assessment model-estimated recruitment in recruitment.units for each year with a red line showing the predicted recruitment in recruitment.units for each year."
       alt_text1 <- paste(
         cli::format_inline("Line graph showing the assessment model-estimated recruitment in {recruitment.units} for each year for {model_count} assessment model{?s}. The x axis shows years and the y axis shows recruitment in {recruitment.units}."),
         paste(glue::glue_data(model_limits, "Model {model} is shown in {model_colors} and spans from {recruitment.start.year} to {recruitment.end.year}."), collapse = " "),
@@ -196,12 +204,14 @@ plot_recruitment <- function(
         style = list("vec-sep2" = " and ", "vec-last" = ", and ")
       )
 
-      caption1 <- cli::format_inline("Estimated recruitment by the {model_count} assessment model{?s} ({model_names}) for each year in {recruitment.units}.")
-
-      # alter insert_kqs() so it can insert the new alt text directly into a new column
+      caption1 <- ifelse(caption_label == "recruitment",
+        cli::format_inline("Estimated recruitment by the {model_count} assessment model{?s} ({model_names}) for each year in {recruitment.units}."),
+        cli::format_inline("Predicted and expected recruitment by the {model_count} assessment model{?s} ({model_names}) for each year in {recruitment.units}.")
+      
+        # alter insert_kqs() so it can insert the new alt text directly into a new column
       insert_kqs(
         multimodel = TRUE,
-        plot_label = "recruitment",
+        plot_label = caption_label,
         multi_caption = caption1,
         multi_alttext = alt_text1)
 
