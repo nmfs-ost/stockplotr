@@ -133,7 +133,7 @@ assign_wham_dimensions <- function(dat) {
             obj <- matrix(
               obj[1], 
               nrow = 1, 
-              dimnames = list("[1]", as.character(dim_list[[dims]]))
+              dimnames = list(as.character(dim_list[[dims]]))
             )
           } else {
             cli::cli_alert_warning("Skipped '{nm}': object is a vector with length > 1, but values are not equal.")
@@ -143,7 +143,7 @@ assign_wham_dimensions <- function(dat) {
           obj <- matrix(
             obj, 
             nrow = 1, 
-            dimnames = list("[1]", as.character(dim_list[[dims]]))
+            dimnames = list(as.character(dim_list[[dims]]))
           )
         names(dimnames(obj)) <- c(dims, "") 
         }
@@ -202,7 +202,7 @@ conout_wham <- function(
   }
 
   # assing dimensions before unpacking
-  output <- assign_wham_dimensions(dat) |> suppressMessages() |> suppressWarnings()
+  output <- assign_wham_dimensions(dat) # |> suppressMessages() |> suppressWarnings()
 
   # TODO: add the following
   # sdrep contains both parameter estimates and standard errors (if do.sdrep = TRUE or do_sdreport(mod))
