@@ -49,7 +49,7 @@ plot_recruitment_deviations <- function(
   check_data(dat)
 
   # Filter data
-  filter_data <- filter_data(
+  prepared_data <- filter_data(
     dat = dat,
     label_name = "recruitment_deviations",
     module = module,
@@ -62,23 +62,23 @@ plot_recruitment_deviations <- function(
   )
   # Process data
   processed_data <- process_data(
-    dat = filter_data,
+    dat = prepared_data,
     group = "none",
     facet = NULL
   )
-  filter_data <- processed_data[[1]]
+  prepared_data <- processed_data[[1]]
   group <- processed_data[[2]]
   facet <- processed_data[[3]]
 
-  if (nrow(filter_data) == 0) {
+  if (nrow(prepared_data) == 0) {
     cli::cli_abort("No recruitment deviations found in data.")
   }
 
   # Create final plot
   final <- plot_error(
-    filter_data,
+    prepared_data,
     geom = "point",
-    facet = if (length(unique(filter_data$model)) > 1) "model" else NULL,
+    facet = if (length(unique(prepared_data$model)) > 1) "model" else NULL,
     xlab = "Year",
     ylab = "Recruitment Deviations",
     # size = 2
@@ -95,11 +95,45 @@ plot_recruitment_deviations <- function(
       selected_dat <- dat
     }
 
-    # Obtain relevant key quantities for captions/alt text
-    recruit.dev.start.year <- min(filter_data$year)
-    recruit.dev.end.year <- max(filter_data$year)
-    recruit.dev.min <- min(filter_data$estimate) |> round(digits = 3)
-    recruit.dev.max <- max(filter_data$estimate) |> round(digits = 3)
+ # key quantities for all datasets (one or more models)
+    models_shown <- prepared_data$model |> unique()
+    model_count <- length(models_shown)
+    multimodel <- ifelse(model_count > 1, TRUE, FALSE)
+
+ # key quantities for multimodel datasets
+    if (multimodel){
+      model_limits <- prepared_data |>
+        dplyr::group_by(model) |>
+        dplyr::summarise(recruit.dev.start.year = as.integer(min(year)),
+          recruit.dev.end.year = as.integer(max(year)),
+          recruit.dev.min = round(min(estimate), digits = 3),
+          recruit.dev.max = round(max(estimate), digits = 3))
+      
+      alt_text1 <- paste(
+        cli::format_inline("Scatterplot showing annual deviations in recruitment. Points have error bars and the dashed horizontal line at 0 represents no deviation from what would be estimated by the stock-recruit relationship. Positive values represent an increase in recruitment that year while negative values represent a decrease. The x axis shows year, and the y axis shows the recruitment deviation on a natural log scale."),
+        paste(glue::glue_data(model_limits, "Model {model} spans from {recruit.dev.start.year} to {recruit.dev.end.year}."), collapse = " "),
+        paste(glue::glue_data(model_limits, "Model {model} recruitment spans from {recruit.dev.min} to {recruit.dev.max}."), collapse = " ")
+      )
+      
+      model_names <- cli::cli_vec(
+        models_shown,
+        style = list("vec-sep2" = " and ", "vec-last" = ", and ")
+      )
+      
+      caption1 <- cli::format_inline("Annual deviations (on natural log scale) in the number of newly recruited fish estimated by the {model_count} assessment model{?s} ({model_names}) for each year.")
+
+      # alter insert_kqs() so it can insert the new alt text directly into a new column
+      insert_kqs(
+        multimodel = TRUE,
+        plot_label = "recruitment_deviations",
+        multi_caption = caption1,
+        multi_alttext = alt_text1)
+      
+    } else {
+    recruit.dev.start.year <- min(prepared_data$year)
+    recruit.dev.end.year <- max(prepared_data$year)
+    recruit.dev.min <- min(prepared_data$estimate) |> round(digits = 3)
+    recruit.dev.max <- max(prepared_data$estimate) |> round(digits = 3)
 
     # calculate & export key quantities
     export_kqs(
@@ -118,6 +152,7 @@ plot_recruitment_deviations <- function(
       recruit.dev.max,
       dir = figures_dir
     )
+  }
 
     create_rda(
       object = final,
@@ -125,9 +160,10 @@ plot_recruitment_deviations <- function(
       topic_label = gsub("plot_", "", utils::tail(as.character(sys.call()[[1]]), n = 1)),
       fig_or_table = "figure",
       dat = selected_dat,
+      multimodel = multimodel,
       dir = figures_dir
     )
-  }
+    }
 
   final
 }
